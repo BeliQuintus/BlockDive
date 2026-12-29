@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csp-nonce" content="{{NONCE}}">
+  {{CSP_META}}
+  <title>Code Flow Explorer</title>
+  {{STYLE_URI}}
+</head>
+<body>
+  <div id="app" class="cfe-app">
+    <header id="toolbar" class="cfe-toolbar" role="toolbar" aria-label="Code Flow Controls">
+      <div class="cfe-toolbar-row cfe-toolbar-top">
+        <div class="cfe-brand">
+          <span class="cfe-brand-dot" aria-hidden="true"></span>
+          <span class="cfe-brand-title">Code Flow Explorer</span>
+          <span id="active-file-label" class="cfe-file-pill" title="Active Python file">No file loaded</span>
+        </div>
+
+        <div id="summary-pills" class="cfe-summary-pills" aria-label="Graph summary"></div>
+
+        <div class="cfe-diff-bar" id="diff-toolbar-group" aria-label="Agent Before and After Diff Controls">
+          <button id="btn-pin-snapshot" class="cfe-btn cfe-btn-snapshot" type="button" title="Pin current file as 'Before' baseline snapshot before an agent edits code">
+            📸 Snapshot
+          </button>
+          <select id="select-diff-mode" class="cfe-select" aria-label="Before vs After diff mode" title="Choose Before vs After comparison source">
+            <option value="off">Diff: Off</option>
+            <option value="snapshot">Diff: vs Snapshot</option>
+            <option value="git">Diff: vs Git HEAD</option>
+          </select>
+          <div id="diff-summary-pills" class="cfe-diff-pills is-hidden"></div>
+          <button id="btn-diff-focus" class="cfe-btn cfe-btn-toggle is-hidden" type="button" aria-pressed="false" title="Dim unchanged blocks to highlight only what the agent added, changed, or deleted">
+            Focus Changes
+          </button>
+        </div>
+
+        <div class="cfe-actions">
+          <button id="btn-follow-imports" class="cfe-btn cfe-btn-toggle" type="button" aria-pressed="false" title="Toggle Single File vs + Project Imports">
+            Single File
+          </button>
+          <button id="btn-fit" class="cfe-btn" type="button" title="Fit diagram to viewport">Fit</button>
+          <button id="btn-refresh" class="cfe-btn" type="button" title="Re-analyze Python source">Refresh</button>
+          <button id="btn-open-file" class="cfe-btn cfe-btn-primary" type="button" title="Open another Python file">Open File</button>
+        </div>
+      </div>
+
+      <div class="cfe-toolbar-row cfe-toolbar-sub">
+        <nav id="breadcrumbs" class="cfe-breadcrumbs" aria-label="Focus breadcrumbs">
+          <button type="button" class="cfe-crumb is-active" data-focus-id="">Root</button>
+        </nav>
+
+        <div class="cfe-sandbox-bar" role="group" aria-label="Box manipulation tools">
+          <button id="btn-snap-grid" class="cfe-btn cfe-btn-toggle" type="button" aria-pressed="false" title="Snap dragged and resized boxes to a 12px grid">
+            ⊞ Snap
+          </button>
+          <button id="btn-add-group" class="cfe-btn" type="button" title="Add a custom draggable visual Group Box to group and move blocks together">
+            + Group
+          </button>
+          <button id="btn-add-note" class="cfe-btn" type="button" title="Add a draggable Sticky Note annotation onto the diagram">
+            + Note
+          </button>
+          <div class="cfe-hidden-wrap">
+            <button id="btn-hidden-pill" class="cfe-btn cfe-btn-hidden-pill is-hidden" type="button" title="View and restore hidden blocks">
+              Hidden: 0
+            </button>
+            <div id="hidden-popover" class="cfe-hidden-popover is-hidden" role="dialog" aria-label="Hidden blocks">
+              <div class="cfe-hidden-pop-head">
+                <span>Hidden Blocks</span>
+                <button id="btn-show-all-hidden" class="cfe-btn cfe-btn-xs cfe-btn-primary" type="button">Show All</button>
+              </div>
+              <div id="hidden-list" class="cfe-hidden-list"></div>
+            </div>
+          </div>
+          <button id="btn-reset-layout" class="cfe-btn" type="button" title="Reset custom box positions and sizes back to clean auto-layout">
+            ↺ Reset Layout
+          </button>
+        </div>
+
+        <div class="cfe-controls-right">
+          <div class="cfe-detail-control" title="Expand or collapse hierarchy depth">
+            <label for="detail-slider" class="cfe-control-label">Detail</label>
+            <input type="range" id="detail-slider" min="1" max="4" value="3" step="1" aria-label="Detail level">
+            <span id="detail-label" class="cfe-detail-value">3 / 4</span>
+          </div>
+
+          <div class="cfe-filter-group" role="group" aria-label="Wire type filters">
+            <button id="filter-library_feed" class="cfe-filter-btn is-active" type="button" data-filter="library_feed" aria-pressed="true" title="Toggle external library feed wires">
+              <span class="cfe-swatch cfe-swatch-lib" aria-hidden="true"></span>Libraries
+            </button>
+            <button id="filter-call_control" class="cfe-filter-btn is-active" type="button" data-filter="call_control" aria-pressed="true" title="Toggle call and control-flow wires">
+              <span class="cfe-swatch cfe-swatch-call" aria-hidden="true"></span>Calls / Control
+            </button>
+            <button id="filter-state_feedback" class="cfe-filter-btn is-active" type="button" data-filter="state_feedback" aria-pressed="true" title="Toggle self.* state and feedback loop wires">
+              <span class="cfe-swatch cfe-swatch-state" aria-hidden="true"></span>self.* State
+            </button>
+            <button id="filter-io" class="cfe-filter-btn is-active" type="button" data-filter="io" aria-pressed="true" title="Toggle external I/O input and sink wires">
+              <span class="cfe-swatch cfe-swatch-io" aria-hidden="true"></span>I/O
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="status-banner" class="cfe-status-banner is-hidden" role="status" aria-live="polite"></div>
+
+    <main id="canvas-wrap" class="cfe-canvas-wrap">
+      <svg id="flow-svg" class="cfe-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive control and data flow diagram">
+        <defs>
+          <marker id="arrow-default" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c8ea6"></path>
+          </marker>
+          <marker id="arrow-incoming" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#22c55e"></path>
+          </marker>
+          <marker id="arrow-outgoing" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f59e0b"></path>
+          </marker>
+          <marker id="arrow-library" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#38bdf8"></path>
+          </marker>
+          <marker id="arrow-feedback" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#c084fc"></path>
+          </marker>
+          <marker id="arrow-io" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#fb923c"></path>
+          </marker>
+          <marker id="arrow-deleted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ef4444"></path>
+          </marker>
+          <marker id="arrow-added" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#22c55e"></path>
+          </marker>
+          <pattern id="ghost-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="rgba(48, 12, 18, 0.78)"></rect>
+            <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(239, 68, 68, 0.22)" stroke-width="3"></line>
+          </pattern>
+          <filter id="glow-highlight" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.5" result="blur"></feGaussianBlur>
+            <feMerge>
+              <feMergeNode in="blur"></feMergeNode>
+              <feMergeNode in="SourceGraphic"></feMergeNode>
+            </feMerge>
+          </filter>
+        </defs>
+        <g id="viewport-transform">
+          <g id="layer-annotations"></g>
+          <g id="layer-containers"></g>
+          <g id="layer-edges"></g>
+          <g id="layer-nodes"></g>
+        </g>
+      </svg>
+
+      <div id="inline-editor-wrap" class="cfe-inline-editor is-hidden">
+        <textarea id="inline-editor-input" class="cfe-inline-textarea" rows="3" aria-label="Edit annotation text"></textarea>
+        <div class="cfe-inline-editor-hint">Ctrl+Enter or click outside to save · Esc to cancel</div>
+      </div>
+
+      <div id="empty-state" class="cfe-empty-state is-hidden">
+        <div class="cfe-empty-title">No Flow Graph Loaded</div>
+        <div class="cfe-empty-subtitle">Open a Python file or click Refresh to analyze control and data flow.</div>
+      </div>
+
+      <div id="canvas-legend" class="cfe-legend" aria-label="Flow legend">
+        <span class="cfe-legend-item"><i class="cfe-dot cfe-dot-in"></i>Incoming</span>
+        <span class="cfe-legend-item"><i class="cfe-dot cfe-dot-out"></i>Outgoing / I/O</span>
+        <span class="cfe-legend-item"><i class="cfe-dot cfe-dot-lib"></i>Library</span>
+        <span class="cfe-legend-item"><i class="cfe-dot cfe-dot-fb"></i>Feedback / self.*</span>
+        <span class="cfe-legend-item"><i class="cfe-dot cfe-dot-del"></i>Deleted Ghost</span>
+        <span class="cfe-legend-sep">|</span>
+        <span class="cfe-legend-hint">Drag boxes to move · Drag corner to resize · Double-click to focus</span>
+      </div>
+
+      <aside id="inspector-card" class="cfe-inspector is-hidden" aria-label="Node Inspector" aria-live="polite">
+        <div id="inspector-header" class="cfe-insp-header" title="Drag to move Inspector · Double-click to dock top-right">
+          <div class="cfe-insp-title-wrap">
+            <div class="cfe-insp-badges">
+              <span id="insp-kind-badge" class="cfe-kind-badge">function</span>
+              <span id="insp-subkind-badge" class="cfe-subkind-badge is-hidden"></span>
+              <span id="insp-diff-badge" class="cfe-diff-badge is-hidden"></span>
+              <span id="insp-importance-badge" class="cfe-imp-badge" title="Node importance">IMP 0.00</span>
+            </div>
+            <h2 id="insp-label" class="cfe-insp-title">Node</h2>
+            <div id="insp-qname" class="cfe-insp-qname"></div>
+            <div id="insp-location" class="cfe-insp-location"></div>
+          </div>
+          <button id="inspector-close" class="cfe-insp-close" type="button" title="Close inspector" aria-label="Close inspector">×</button>
+        </div>
+
+        <div class="cfe-insp-body">
+          <div id="insp-diff-wrap" class="cfe-insp-section cfe-insp-diff-box is-hidden">
+            <div class="cfe-insp-diff-head">
+              <span id="insp-diff-title" class="cfe-insp-sec-title">Agent Change Review</span>
+              <button id="insp-btn-vscode-diff" class="cfe-btn cfe-btn-xs" type="button" title="Open Before vs After in VS Code side-by-side Diff Editor">Side-by-Side Diff</button>
+            </div>
+            <div id="insp-diff-summary" class="cfe-insp-diff-summary"></div>
+            <div id="insp-diff-code" class="cfe-diff-viewer" aria-label="Unified Before vs After code diff"></div>
+            <div class="cfe-insp-diff-actions">
+              <button id="insp-btn-restore" class="cfe-btn cfe-btn-restore is-hidden" type="button">↩ Restore Deleted Code</button>
+              <button id="insp-btn-revert" class="cfe-btn cfe-btn-warn is-hidden" type="button">↩ Revert to Before</button>
+              <button id="insp-btn-remove-added" class="cfe-btn cfe-btn-danger is-hidden" type="button">✕ Remove Added Block</button>
+              <button id="insp-btn-confirm-diff" class="cfe-btn cfe-btn-confirm is-hidden" type="button">✓ Confirm Delete</button>
+            </div>
+          </div>
+
+          <div id="insp-signature-wrap" class="cfe-insp-section is-hidden">
+            <div class="cfe-insp-sec-title">Signature</div>
+            <pre id="insp-signature" class="cfe-insp-code"></pre>
+          </div>
+
+          <div id="insp-docstring-wrap" class="cfe-insp-section is-hidden">
+            <div class="cfe-insp-sec-title">Summary</div>
+            <p id="insp-docstring" class="cfe-insp-doc"></p>
+          </div>
+
+          <div id="insp-io-wrap" class="cfe-insp-section is-hidden">
+            <div class="cfe-insp-sec-title">Typed Inputs &amp; Outputs</div>
+            <div id="insp-inputs" class="cfe-pill-list"></div>
+            <div id="insp-outputs" class="cfe-pill-list"></div>
+          </div>
+
+          <div id="insp-state-wrap" class="cfe-insp-section is-hidden">
+            <div class="cfe-insp-sec-title">self.* State</div>
+            <div id="insp-state-reads" class="cfe-pill-list"></div>
+            <div id="insp-state-writes" class="cfe-pill-list"></div>
+          </div>
+
+          <div id="insp-calls-wrap" class="cfe-insp-section is-hidden">
+            <div class="cfe-insp-sec-title">Calls</div>
+            <div id="insp-calls" class="cfe-pill-list"></div>
+          </div>
+
+          <div class="cfe-insp-section">
+            <div class="cfe-insp-sec-title">Metrics</div>
+            <div id="insp-metrics" class="cfe-metrics-grid"></div>
+          </div>
+        </div>
+
+        <div class="cfe-insp-actions">
+          <button id="insp-btn-jump" class="cfe-btn cfe-btn-primary" type="button">Jump to Code</button>
+          <button id="insp-btn-expand" class="cfe-btn" type="button">Expand</button>
+          <button id="insp-btn-focus" class="cfe-btn" type="button">Focus Inside</button>
+          <button id="insp-btn-hide" class="cfe-btn" type="button" title="Hide this block from the diagram (restore anytime from toolbar)">Hide</button>
+          <button id="insp-btn-reset-node" class="cfe-btn is-hidden" type="button" title="Snap this block back to auto-layout position &amp; size">Unpin</button>
+        </div>
+        <div id="inspector-resize-grip" class="cfe-insp-resize-grip" title="Drag to resize Inspector Card"></div>
+      </aside>
+    </main>
+  </div>
+
+  {{INITIAL_DATA_SCRIPT}}
+  {{SCRIPT_URI}}
+</body>
+</html>

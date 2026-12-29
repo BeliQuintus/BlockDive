@@ -1,0 +1,3942 @@
+{
+  "schemaVersion": "1.0",
+  "language": "python",
+  "rootFile": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+  "analyzedFiles": [
+    "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+  ],
+  "followImports": false,
+  "maxDepthConfigured": 0,
+  "generatedAt": "2026-12-29T12:27:49Z",
+  "diagnostics": [],
+  "nodes": [
+    {
+      "id": "lib:future",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "__future__",
+      "qualifiedName": "__future__",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 3,
+      "endLine": 3,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "External stdlib library '__future__'",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "lib:argparse",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "argparse",
+      "qualifiedName": "argparse",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 5,
+      "endLine": 5,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.1393,
+      "docstring": "External stdlib library 'argparse'",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 2,
+        "externalInDegree": 0,
+        "externalOutDegree": 2
+      },
+      "children": []
+    },
+    {
+      "id": "lib:csv",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "csv",
+      "qualifiedName": "csv",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 6,
+      "endLine": 6,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.1393,
+      "docstring": "External stdlib library 'csv'",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 2,
+        "externalInDegree": 0,
+        "externalOutDegree": 2
+      },
+      "children": []
+    },
+    {
+      "id": "lib:json",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "json",
+      "qualifiedName": "json",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 7,
+      "endLine": 7,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.1956,
+      "docstring": "External stdlib library 'json'",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 3,
+        "externalInDegree": 0,
+        "externalOutDegree": 3
+      },
+      "children": []
+    },
+    {
+      "id": "lib:logging",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "logging",
+      "qualifiedName": "logging",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 8,
+      "endLine": 8,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.1956,
+      "docstring": "External stdlib library 'logging'",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 3,
+        "externalInDegree": 0,
+        "externalOutDegree": 3
+      },
+      "children": []
+    },
+    {
+      "id": "lib:sqlite3",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "sqlite3",
+      "qualifiedName": "sqlite3",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 9,
+      "endLine": 9,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.1393,
+      "docstring": "External stdlib library 'sqlite3'",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 2,
+        "externalInDegree": 0,
+        "externalOutDegree": 2
+      },
+      "children": []
+    },
+    {
+      "id": "lib:pathlib",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "pathlib",
+      "qualifiedName": "pathlib",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 10,
+      "endLine": 10,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "External stdlib library 'pathlib'",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "lib:typing",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "typing",
+      "qualifiedName": "typing",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 11,
+      "endLine": 11,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "External stdlib library 'typing'",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "in:cli_arg:CLI_Args_argparse",
+      "parentId": null,
+      "kind": "ext_input",
+      "subkind": "cli_arg",
+      "label": "CLI Args (argparse)",
+      "qualifiedName": "CLI Args (argparse)",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 18,
+      "endLine": 18,
+      "col": 13,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "argparse.ArgumentParser",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "in:file_read:File_Read_csv_path",
+      "parentId": null,
+      "kind": "ext_input",
+      "subkind": "file_read",
+      "label": "File Read (csv_path)",
+      "qualifiedName": "File Read (csv_path)",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 30,
+      "endLine": 30,
+      "col": 9,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "open(..., 'r')",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "in:file_read:CSV_Input",
+      "parentId": null,
+      "kind": "ext_input",
+      "subkind": "file_read",
+      "label": "CSV Input",
+      "qualifiedName": "CSV Input",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 31,
+      "endLine": 31,
+      "col": 20,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "csv.DictReader",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "in:file_read:File_Read_config_path",
+      "parentId": null,
+      "kind": "ext_input",
+      "subkind": "file_read",
+      "label": "File Read (config_path)",
+      "qualifiedName": "File Read (config_path)",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 33,
+      "endLine": 33,
+      "col": 9,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "open(..., 'r')",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "in:file_read:JSON_Input",
+      "parentId": null,
+      "kind": "ext_input",
+      "subkind": "file_read",
+      "label": "JSON Input",
+      "qualifiedName": "JSON Input",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 34,
+      "endLine": 34,
+      "col": 17,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "json.load",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "in:file_read:File_Read_log_path",
+      "parentId": null,
+      "kind": "ext_input",
+      "subkind": "file_read",
+      "label": "File Read (log_path)",
+      "qualifiedName": "File Read (log_path)",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 36,
+      "endLine": 36,
+      "col": 9,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "open(..., 'r')",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "out:console_out:Logger_Output",
+      "parentId": null,
+      "kind": "ext_output",
+      "subkind": "console_out",
+      "label": "Logger Output",
+      "qualifiedName": "Logger Output",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 62,
+      "endLine": 62,
+      "col": 12,
+      "depth": 0,
+      "importance": 0.1956,
+      "docstring": "LOGGER.warning",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 3,
+        "outDegree": 0,
+        "externalInDegree": 3,
+        "externalOutDegree": 0
+      },
+      "children": []
+    },
+    {
+      "id": "in:db_read:DB_Connection_str_db_path",
+      "parentId": null,
+      "kind": "ext_input",
+      "subkind": "db_read",
+      "label": "DB Connection (str(db_path))",
+      "qualifiedName": "DB Connection (str(db_path))",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 69,
+      "endLine": 69,
+      "col": 11,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "sqlite3.connect",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "out:db_write:SQL_Write_CREATE",
+      "parentId": null,
+      "kind": "ext_output",
+      "subkind": "db_write",
+      "label": "SQL Write (CREATE)",
+      "qualifiedName": "SQL Write (CREATE)",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 72,
+      "endLine": 75,
+      "col": 8,
+      "depth": 0,
+      "importance": 0.0886,
+      "docstring": "cursor.execute",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 4,
+        "complexity": 1,
+        "inDegree": 1,
+        "outDegree": 0,
+        "externalInDegree": 1,
+        "externalOutDegree": 0
+      },
+      "children": []
+    },
+    {
+      "id": "out:db_write:SQL_Write_INSERT",
+      "parentId": null,
+      "kind": "ext_output",
+      "subkind": "db_write",
+      "label": "SQL Write (INSERT)",
+      "qualifiedName": "SQL Write (INSERT)",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 77,
+      "endLine": 81,
+      "col": 12,
+      "depth": 0,
+      "importance": 0.0904,
+      "docstring": "cursor.execute",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 5,
+        "complexity": 1,
+        "inDegree": 1,
+        "outDegree": 0,
+        "externalInDegree": 1,
+        "externalOutDegree": 0
+      },
+      "children": []
+    },
+    {
+      "id": "out:db_write:DB_Commit",
+      "parentId": null,
+      "kind": "ext_output",
+      "subkind": "db_write",
+      "label": "DB Commit",
+      "qualifiedName": "DB Commit",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 82,
+      "endLine": 82,
+      "col": 8,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "conn.commit",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 1,
+        "outDegree": 0,
+        "externalInDegree": 1,
+        "externalOutDegree": 0
+      },
+      "children": []
+    },
+    {
+      "id": "out:file_write:File_Write_summary_path",
+      "parentId": null,
+      "kind": "ext_output",
+      "subkind": "file_write",
+      "label": "File Write (summary_path)",
+      "qualifiedName": "File Write (summary_path)",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 90,
+      "endLine": 90,
+      "col": 9,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "open(..., 'w')",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 1,
+        "outDegree": 0,
+        "externalInDegree": 1,
+        "externalOutDegree": 0
+      },
+      "children": []
+    },
+    {
+      "id": "out:file_write:JSON_Output",
+      "parentId": null,
+      "kind": "ext_output",
+      "subkind": "file_write",
+      "label": "JSON Output",
+      "qualifiedName": "JSON Output",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 91,
+      "endLine": 91,
+      "col": 8,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "json.dump",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 1,
+        "outDegree": 0,
+        "externalInDegree": 1,
+        "externalOutDegree": 0
+      },
+      "children": []
+    },
+    {
+      "id": "out:console_out:Console_Output",
+      "parentId": null,
+      "kind": "ext_output",
+      "subkind": "console_out",
+      "label": "Console Output",
+      "qualifiedName": "Console Output",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 94,
+      "endLine": 94,
+      "col": 4,
+      "depth": 0,
+      "importance": 0.0831,
+      "docstring": "print",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 1,
+        "outDegree": 0,
+        "externalInDegree": 1,
+        "externalOutDegree": 0
+      },
+      "children": []
+    },
+    {
+      "id": "mod:etl_pipeline.py",
+      "parentId": null,
+      "kind": "module",
+      "subkind": null,
+      "label": "etl_pipeline.py",
+      "qualifiedName": "etl_pipeline.py",
+      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "line": 1,
+      "endLine": 109,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.95,
+      "docstring": "Offline CSV/JSON/LOG -> SQLite ETL pipeline fixture.",
+      "signature": "",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [
+        "LOGGER.error",
+        "LOGGER.info",
+        "LOGGER.warning",
+        "argparse.ArgumentParser",
+        "config.get",
+        "conn.close",
+        "conn.commit",
+        "conn.cursor",
+        "csv.DictReader",
+        "cursor.execute",
+        "enumerate",
+        "float",
+        "json.dump",
+        "json.load",
+        "len",
+        "line.strip",
+        "list",
+        "load_sources",
+        "logging.basicConfig",
+        "logging.getLogger",
+        "open",
+        "parse_args",
+        "parser.add_argument",
+        "parser.parse_args",
+        "print",
+        "row.get",
+        "row.get.strip",
+        "row.get.strip.lower",
+        "sqlite3.connect",
+        "str",
+        "transform_records",
+        "transformed.append",
+        "write_outputs"
+      ],
+      "unresolvedCalls": [
+        "config.get",
+        "conn.close",
+        "conn.cursor",
+        "line.strip",
+        "parser.add_argument",
+        "parser.parse_args",
+        "row.get",
+        "row.get.strip",
+        "row.get.strip.lower",
+        "transformed.append"
+      ],
+      "metrics": {
+        "loc": 109,
+        "complexity": 8,
+        "inDegree": 8,
+        "outDegree": 0,
+        "externalInDegree": 22,
+        "externalOutDegree": 9
+      },
+      "children": [
+        {
+          "id": "step:mod:etl_pipeline.py:call_step:1",
+          "parentId": "mod:etl_pipeline.py",
+          "kind": "logic_step",
+          "subkind": "call_step",
+          "label": "LOGGER = logging.getLogger('etl_pipeline')",
+          "qualifiedName": "call#1",
+          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "line": 14,
+          "endLine": 14,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.1393,
+          "docstring": "",
+          "signature": "",
+          "inputs": [],
+          "outputs": [],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [
+            "logging.getLogger"
+          ],
+          "unresolvedCalls": [],
+          "metrics": {
+            "loc": 1,
+            "complexity": 1,
+            "inDegree": 1,
+            "outDegree": 1,
+            "externalInDegree": 1,
+            "externalOutDegree": 1
+          },
+          "children": []
+        },
+        {
+          "id": "fn:etl_pipeline.py:parse_args",
+          "parentId": "mod:etl_pipeline.py",
+          "kind": "function",
+          "subkind": null,
+          "label": "parse_args",
+          "qualifiedName": "parse_args",
+          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "line": 17,
+          "endLine": 24,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.1959,
+          "docstring": "",
+          "signature": "(argv: List[str] | None = None) -> argparse.Namespace",
+          "inputs": [
+            {
+              "name": "argv",
+              "type": "List[str] | None",
+              "default": "None"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "return",
+              "type": "argparse.Namespace",
+              "expr": "parser.parse_args(argv)"
+            }
+          ],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [
+            "argparse.ArgumentParser",
+            "parser.add_argument",
+            "parser.parse_args"
+          ],
+          "unresolvedCalls": [
+            "parser.add_argument",
+            "parser.parse_args"
+          ],
+          "metrics": {
+            "loc": 8,
+            "complexity": 1,
+            "inDegree": 1,
+            "outDegree": 0,
+            "externalInDegree": 3,
+            "externalOutDegree": 0
+          },
+          "children": [
+            {
+              "id": "step:fn:etl_pipeline.py:parse_args:params:1",
+              "parentId": "fn:etl_pipeline.py:parse_args",
+              "kind": "logic_step",
+              "subkind": "params",
+              "label": "params(argv)",
+              "qualifiedName": "parse_args.params",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 17,
+              "endLine": 17,
+              "col": 0,
+              "depth": 2,
+              "importance": 0.0831,
+              "docstring": "",
+              "signature": "",
+              "inputs": [
+                {
+                  "name": "argv",
+                  "type": "List[str] | None",
+                  "default": "None"
+                }
+              ],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 0,
+                "outDegree": 1,
+                "externalInDegree": 0,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:parse_args:call_step:1",
+              "parentId": "fn:etl_pipeline.py:parse_args",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "parser = argparse.ArgumentParser(descript...",
+              "qualifiedName": "parse_args.call#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 18,
+              "endLine": 18,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.2518,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "argparse.ArgumentParser"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 3,
+                "outDegree": 1,
+                "externalInDegree": 3,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:parse_args:call_step:2",
+              "parentId": "fn:etl_pipeline.py:parse_args",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "parser.add_argument('--csv', type=Path, r...",
+              "qualifiedName": "parse_args.call#2",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 19,
+              "endLine": 19,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1393,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "parser.add_argument"
+              ],
+              "unresolvedCalls": [
+                "parser.add_argument"
+              ],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 1,
+                "externalInDegree": 1,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:parse_args:call_step:3",
+              "parentId": "fn:etl_pipeline.py:parse_args",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "parser.add_argument('--config', type=Path...",
+              "qualifiedName": "parse_args.call#3",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 20,
+              "endLine": 20,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1393,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "parser.add_argument"
+              ],
+              "unresolvedCalls": [
+                "parser.add_argument"
+              ],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 1,
+                "externalInDegree": 1,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:parse_args:call_step:4",
+              "parentId": "fn:etl_pipeline.py:parse_args",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "parser.add_argument('--events-log', type=...",
+              "qualifiedName": "parse_args.call#4",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 21,
+              "endLine": 21,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1393,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "parser.add_argument"
+              ],
+              "unresolvedCalls": [
+                "parser.add_argument"
+              ],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 1,
+                "externalInDegree": 1,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:parse_args:call_step:5",
+              "parentId": "fn:etl_pipeline.py:parse_args",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "parser.add_argument('--db', type=Path, re...",
+              "qualifiedName": "parse_args.call#5",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 22,
+              "endLine": 22,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1393,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "parser.add_argument"
+              ],
+              "unresolvedCalls": [
+                "parser.add_argument"
+              ],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 1,
+                "externalInDegree": 1,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:parse_args:call_step:6",
+              "parentId": "fn:etl_pipeline.py:parse_args",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "parser.add_argument('--summary', type=Pat...",
+              "qualifiedName": "parse_args.call#6",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 23,
+              "endLine": 23,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1393,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "parser.add_argument"
+              ],
+              "unresolvedCalls": [
+                "parser.add_argument"
+              ],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 1,
+                "externalInDegree": 1,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:parse_args:return_step:1",
+              "parentId": "fn:etl_pipeline.py:parse_args",
+              "kind": "logic_step",
+              "subkind": "return_step",
+              "label": "return parser.parse_args(argv)",
+              "qualifiedName": "parse_args.return#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 24,
+              "endLine": 24,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.0831,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "parser.parse_args"
+              ],
+              "unresolvedCalls": [
+                "parser.parse_args"
+              ],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 0,
+                "externalInDegree": 1,
+                "externalOutDegree": 0
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "fn:etl_pipeline.py:load_sources",
+          "parentId": "mod:etl_pipeline.py",
+          "kind": "function",
+          "subkind": null,
+          "label": "load_sources",
+          "qualifiedName": "load_sources",
+          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "line": 27,
+          "endLine": 39,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.2301,
+          "docstring": "",
+          "signature": "(csv_path: Path, config_path: Path, log_path: Path) -> tuple[List[Dict[str, str]], Dict[str, Any], List[str]]",
+          "inputs": [
+            {
+              "name": "csv_path",
+              "type": "Path",
+              "default": null
+            },
+            {
+              "name": "config_path",
+              "type": "Path",
+              "default": null
+            },
+            {
+              "name": "log_path",
+              "type": "Path",
+              "default": null
+            }
+          ],
+          "outputs": [
+            {
+              "name": "return",
+              "type": "tuple[List[Dict[str, str]], Dict[str, Any], List[str]]",
+              "expr": "(rows, config, log_lines)"
+            }
+          ],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [
+            "csv.DictReader",
+            "json.load",
+            "line.strip",
+            "list",
+            "open"
+          ],
+          "unresolvedCalls": [
+            "line.strip"
+          ],
+          "metrics": {
+            "loc": 13,
+            "complexity": 2,
+            "inDegree": 1,
+            "outDegree": 0,
+            "externalInDegree": 8,
+            "externalOutDegree": 0
+          },
+          "children": [
+            {
+              "id": "step:fn:etl_pipeline.py:load_sources:params:1",
+              "parentId": "fn:etl_pipeline.py:load_sources",
+              "kind": "logic_step",
+              "subkind": "params",
+              "label": "params(csv_path, config_path, log_path)",
+              "qualifiedName": "load_sources.params",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 27,
+              "endLine": 27,
+              "col": 0,
+              "depth": 2,
+              "importance": 0.0831,
+              "docstring": "",
+              "signature": "",
+              "inputs": [
+                {
+                  "name": "csv_path",
+                  "type": "Path",
+                  "default": null
+                },
+                {
+                  "name": "config_path",
+                  "type": "Path",
+                  "default": null
+                },
+                {
+                  "name": "log_path",
+                  "type": "Path",
+                  "default": null
+                }
+              ],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 0,
+                "outDegree": 1,
+                "externalInDegree": 0,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:load_sources:call_step:1",
+              "parentId": "fn:etl_pipeline.py:load_sources",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "with open(csv_path, 'r', encoding='u...",
+              "qualifiedName": "load_sources.with#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 30,
+              "endLine": 30,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1956,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "open"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 2,
+                "outDegree": 1,
+                "externalInDegree": 2,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:load_sources:call_step:2",
+              "parentId": "fn:etl_pipeline.py:load_sources",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "rows = list(csv.DictReader(csv_fh))",
+              "qualifiedName": "load_sources.call#2",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 31,
+              "endLine": 31,
+              "col": 8,
+              "depth": 2,
+              "importance": 0.2518,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "csv.DictReader",
+                "list"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 3,
+                "outDegree": 1,
+                "externalInDegree": 3,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:load_sources:call_step:3",
+              "parentId": "fn:etl_pipeline.py:load_sources",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "with open(config_path, 'r', encoding...",
+              "qualifiedName": "load_sources.with#3",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 33,
+              "endLine": 33,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1956,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "open"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 2,
+                "outDegree": 1,
+                "externalInDegree": 2,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:load_sources:call_step:4",
+              "parentId": "fn:etl_pipeline.py:load_sources",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "config = json.load(cfg_fh)",
+              "qualifiedName": "load_sources.call#4",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 34,
+              "endLine": 34,
+              "col": 8,
+              "depth": 2,
+              "importance": 0.2518,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "json.load"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 3,
+                "outDegree": 1,
+                "externalInDegree": 3,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:load_sources:call_step:5",
+              "parentId": "fn:etl_pipeline.py:load_sources",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "with open(log_path, 'r', encoding='u...",
+              "qualifiedName": "load_sources.with#5",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 36,
+              "endLine": 36,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1956,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "open"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 2,
+                "outDegree": 1,
+                "externalInDegree": 2,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:load_sources:call_step:6",
+              "parentId": "fn:etl_pipeline.py:load_sources",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "log_lines = [line.strip() for line in log...",
+              "qualifiedName": "load_sources.call#6",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 37,
+              "endLine": 37,
+              "col": 8,
+              "depth": 2,
+              "importance": 0.1393,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "line.strip"
+              ],
+              "unresolvedCalls": [
+                "line.strip"
+              ],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 1,
+                "externalInDegree": 1,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:load_sources:return_step:1",
+              "parentId": "fn:etl_pipeline.py:load_sources",
+              "kind": "logic_step",
+              "subkind": "return_step",
+              "label": "return (rows, config, log_lines)",
+              "qualifiedName": "load_sources.return#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 39,
+              "endLine": 39,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.0831,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 0,
+                "externalInDegree": 1,
+                "externalOutDegree": 0
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "fn:etl_pipeline.py:transform_records",
+          "parentId": "mod:etl_pipeline.py",
+          "kind": "function",
+          "subkind": null,
+          "label": "transform_records",
+          "qualifiedName": "transform_records",
+          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "line": 42,
+          "endLine": 63,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.2966,
+          "docstring": "",
+          "signature": "(rows: List[Dict[str, str]], config: Dict[str, Any], log_lines: List[str]) -> List[Dict[str, Any]]",
+          "inputs": [
+            {
+              "name": "rows",
+              "type": "List[Dict[str, str]]",
+              "default": null
+            },
+            {
+              "name": "config",
+              "type": "Dict[str, Any]",
+              "default": null
+            },
+            {
+              "name": "log_lines",
+              "type": "List[str]",
+              "default": null
+            }
+          ],
+          "outputs": [
+            {
+              "name": "return",
+              "type": "List[Dict[str, Any]]",
+              "expr": "transformed"
+            }
+          ],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [
+            "LOGGER.warning",
+            "config.get",
+            "enumerate",
+            "float",
+            "len",
+            "row.get",
+            "row.get.strip",
+            "row.get.strip.lower",
+            "str",
+            "transformed.append"
+          ],
+          "unresolvedCalls": [
+            "config.get",
+            "row.get",
+            "row.get.strip",
+            "row.get.strip.lower",
+            "transformed.append"
+          ],
+          "metrics": {
+            "loc": 22,
+            "complexity": 4,
+            "inDegree": 1,
+            "outDegree": 0,
+            "externalInDegree": 1,
+            "externalOutDegree": 1
+          },
+          "children": [
+            {
+              "id": "step:fn:etl_pipeline.py:transform_records:params:1",
+              "parentId": "fn:etl_pipeline.py:transform_records",
+              "kind": "logic_step",
+              "subkind": "params",
+              "label": "params(rows, config, log_lines)",
+              "qualifiedName": "transform_records.params",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 42,
+              "endLine": 42,
+              "col": 0,
+              "depth": 2,
+              "importance": 0.0831,
+              "docstring": "",
+              "signature": "",
+              "inputs": [
+                {
+                  "name": "rows",
+                  "type": "List[Dict[str, str]]",
+                  "default": null
+                },
+                {
+                  "name": "config",
+                  "type": "Dict[str, Any]",
+                  "default": null
+                },
+                {
+                  "name": "log_lines",
+                  "type": "List[str]",
+                  "default": null
+                }
+              ],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 0,
+                "outDegree": 1,
+                "externalInDegree": 0,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:transform_records:call_step:1",
+              "parentId": "fn:etl_pipeline.py:transform_records",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "scale = float(config.get('scale', 1.0))",
+              "qualifiedName": "transform_records.call#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 47,
+              "endLine": 47,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1393,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "config.get",
+                "float"
+              ],
+              "unresolvedCalls": [
+                "config.get"
+              ],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 1,
+                "externalInDegree": 1,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:transform_records:compute_group:1",
+              "parentId": "fn:etl_pipeline.py:transform_records",
+              "kind": "logic_step",
+              "subkind": "compute_group",
+              "label": "compute: transformed",
+              "qualifiedName": "transform_records.compute#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 48,
+              "endLine": 48,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1393,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 1,
+                "externalInDegree": 1,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:transform_records:loop:1",
+              "parentId": "fn:etl_pipeline.py:transform_records",
+              "kind": "logic_step",
+              "subkind": "loop",
+              "label": "for (idx, row) in enumerate(rows)",
+              "qualifiedName": "transform_records.loop#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 49,
+              "endLine": 62,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.2944,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "LOGGER.warning",
+                "enumerate",
+                "float",
+                "len",
+                "row.get",
+                "row.get.strip",
+                "row.get.strip.lower",
+                "str",
+                "transformed.append"
+              ],
+              "unresolvedCalls": [
+                "row.get",
+                "row.get.strip",
+                "row.get.strip.lower",
+                "transformed.append"
+              ],
+              "metrics": {
+                "loc": 14,
+                "complexity": 4,
+                "inDegree": 1,
+                "outDegree": 2,
+                "externalInDegree": 1,
+                "externalOutDegree": 2
+              },
+              "children": [
+                {
+                  "id": "step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1",
+                  "parentId": "step:fn:etl_pipeline.py:transform_records:loop:1",
+                  "kind": "logic_step",
+                  "subkind": "try_block",
+                  "label": "try / except",
+                  "qualifiedName": "transform_records.try#1",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 50,
+                  "endLine": 62,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.2676,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [
+                    "LOGGER.warning",
+                    "float",
+                    "len",
+                    "row.get",
+                    "row.get.strip",
+                    "row.get.strip.lower",
+                    "str",
+                    "transformed.append"
+                  ],
+                  "unresolvedCalls": [
+                    "row.get",
+                    "row.get.strip",
+                    "row.get.strip.lower",
+                    "transformed.append"
+                  ],
+                  "metrics": {
+                    "loc": 13,
+                    "complexity": 3,
+                    "inDegree": 1,
+                    "outDegree": 2,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 1
+                  },
+                  "children": [
+                    {
+                      "id": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:1",
+                      "parentId": "step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1",
+                      "kind": "logic_step",
+                      "subkind": "call_step",
+                      "label": "raw_value = float(row.get('amount', '0'))",
+                      "qualifiedName": "transform_records.call#1",
+                      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                      "line": 51,
+                      "endLine": 51,
+                      "col": 12,
+                      "depth": 4,
+                      "importance": 0.1393,
+                      "docstring": "",
+                      "signature": "",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [
+                        "float",
+                        "row.get"
+                      ],
+                      "unresolvedCalls": [
+                        "row.get"
+                      ],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:2",
+                      "parentId": "step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1",
+                      "kind": "logic_step",
+                      "subkind": "call_step",
+                      "label": "category = row.get('category', 'unknown')...",
+                      "qualifiedName": "transform_records.call#2",
+                      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                      "line": 52,
+                      "endLine": 52,
+                      "col": 12,
+                      "depth": 4,
+                      "importance": 0.1393,
+                      "docstring": "",
+                      "signature": "",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [
+                        "row.get",
+                        "row.get.strip",
+                        "row.get.strip.lower"
+                      ],
+                      "unresolvedCalls": [
+                        "row.get",
+                        "row.get.strip",
+                        "row.get.strip.lower"
+                      ],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:3",
+                      "parentId": "step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1",
+                      "kind": "logic_step",
+                      "subkind": "call_step",
+                      "label": "transformed.append({'record_id': row.get(...",
+                      "qualifiedName": "transform_records.call#3",
+                      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                      "line": 53,
+                      "endLine": 60,
+                      "col": 12,
+                      "depth": 4,
+                      "importance": 0.0959,
+                      "docstring": "",
+                      "signature": "",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [
+                        "len",
+                        "row.get",
+                        "str",
+                        "transformed.append"
+                      ],
+                      "unresolvedCalls": [
+                        "row.get",
+                        "transformed.append"
+                      ],
+                      "metrics": {
+                        "loc": 8,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 0,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 0
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:4",
+                      "parentId": "step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1",
+                      "kind": "logic_step",
+                      "subkind": "call_step",
+                      "label": "LOGGER.warning('Skipping malformed row %s...",
+                      "qualifiedName": "transform_records.call#4",
+                      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                      "line": 62,
+                      "endLine": 62,
+                      "col": 12,
+                      "depth": 4,
+                      "importance": 0.1393,
+                      "docstring": "",
+                      "signature": "",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [
+                        "LOGGER.warning"
+                      ],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:transform_records:return_step:1",
+              "parentId": "fn:etl_pipeline.py:transform_records",
+              "kind": "logic_step",
+              "subkind": "return_step",
+              "label": "return transformed",
+              "qualifiedName": "transform_records.return#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 63,
+              "endLine": 63,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.0831,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 0,
+                "externalInDegree": 1,
+                "externalOutDegree": 0
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "fn:etl_pipeline.py:write_outputs",
+          "parentId": "mod:etl_pipeline.py",
+          "kind": "function",
+          "subkind": null,
+          "label": "write_outputs",
+          "qualifiedName": "write_outputs",
+          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "line": 66,
+          "endLine": 95,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.2613,
+          "docstring": "",
+          "signature": "(db_path: Path, summary_path: Path, records: List[Dict[str, Any]]) -> Dict[str, Any]",
+          "inputs": [
+            {
+              "name": "db_path",
+              "type": "Path",
+              "default": null
+            },
+            {
+              "name": "summary_path",
+              "type": "Path",
+              "default": null
+            },
+            {
+              "name": "records",
+              "type": "List[Dict[str, Any]]",
+              "default": null
+            }
+          ],
+          "outputs": [
+            {
+              "name": "return",
+              "type": "Dict[str, Any]",
+              "expr": "summary"
+            }
+          ],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [
+            "LOGGER.info",
+            "conn.close",
+            "conn.commit",
+            "conn.cursor",
+            "cursor.execute",
+            "json.dump",
+            "len",
+            "open",
+            "print",
+            "sqlite3.connect",
+            "str"
+          ],
+          "unresolvedCalls": [
+            "conn.close",
+            "conn.cursor"
+          ],
+          "metrics": {
+            "loc": 30,
+            "complexity": 2,
+            "inDegree": 1,
+            "outDegree": 0,
+            "externalInDegree": 4,
+            "externalOutDegree": 7
+          },
+          "children": [
+            {
+              "id": "step:fn:etl_pipeline.py:write_outputs:params:1",
+              "parentId": "fn:etl_pipeline.py:write_outputs",
+              "kind": "logic_step",
+              "subkind": "params",
+              "label": "params(db_path, summary_path, records)",
+              "qualifiedName": "write_outputs.params",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 66,
+              "endLine": 66,
+              "col": 0,
+              "depth": 2,
+              "importance": 0.0831,
+              "docstring": "",
+              "signature": "",
+              "inputs": [
+                {
+                  "name": "db_path",
+                  "type": "Path",
+                  "default": null
+                },
+                {
+                  "name": "summary_path",
+                  "type": "Path",
+                  "default": null
+                },
+                {
+                  "name": "records",
+                  "type": "List[Dict[str, Any]]",
+                  "default": null
+                }
+              ],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 0,
+                "outDegree": 1,
+                "externalInDegree": 0,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:write_outputs:call_step:1",
+              "parentId": "fn:etl_pipeline.py:write_outputs",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "conn = sqlite3.connect(str(db_path))",
+              "qualifiedName": "write_outputs.call#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 69,
+              "endLine": 69,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.2518,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "sqlite3.connect",
+                "str"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 3,
+                "outDegree": 1,
+                "externalInDegree": 3,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:write_outputs:try_block:1",
+              "parentId": "fn:etl_pipeline.py:write_outputs",
+              "kind": "logic_step",
+              "subkind": "try_block",
+              "label": "try / except",
+              "qualifiedName": "write_outputs.try#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 70,
+              "endLine": 84,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.3025,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "conn.close",
+                "conn.commit",
+                "conn.cursor",
+                "cursor.execute"
+              ],
+              "unresolvedCalls": [
+                "conn.close",
+                "conn.cursor"
+              ],
+              "metrics": {
+                "loc": 15,
+                "complexity": 2,
+                "inDegree": 1,
+                "outDegree": 3,
+                "externalInDegree": 1,
+                "externalOutDegree": 4
+              },
+              "children": [
+                {
+                  "id": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:1",
+                  "parentId": "step:fn:etl_pipeline.py:write_outputs:try_block:1",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "cursor = conn.cursor()",
+                  "qualifiedName": "write_outputs.call#1",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 71,
+                  "endLine": 71,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.1393,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [
+                    "conn.cursor"
+                  ],
+                  "unresolvedCalls": [
+                    "conn.cursor"
+                  ],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 1,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 1
+                  },
+                  "children": []
+                },
+                {
+                  "id": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:2",
+                  "parentId": "step:fn:etl_pipeline.py:write_outputs:try_block:1",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "cursor.execute('CREATE TABLE IF NOT EXIST...",
+                  "qualifiedName": "write_outputs.call#2",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 72,
+                  "endLine": 75,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.2011,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [
+                    "cursor.execute"
+                  ],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 4,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 2,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 2
+                  },
+                  "children": []
+                },
+                {
+                  "id": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:loop:1",
+                  "parentId": "step:fn:etl_pipeline.py:write_outputs:try_block:1",
+                  "kind": "logic_step",
+                  "subkind": "loop",
+                  "label": "for rec in records",
+                  "qualifiedName": "write_outputs.loop#1",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 76,
+                  "endLine": 81,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.2298,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [
+                    "cursor.execute"
+                  ],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 6,
+                    "complexity": 2,
+                    "inDegree": 1,
+                    "outDegree": 2,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 2
+                  },
+                  "children": [
+                    {
+                      "id": "step:step:step:fn:etl_pipeline.py:write_outputs:try_block:1:loop:1:call_step:1",
+                      "parentId": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:loop:1",
+                      "kind": "logic_step",
+                      "subkind": "call_step",
+                      "label": "cursor.execute('INSERT INTO etl_records (...",
+                      "qualifiedName": "write_outputs.call#1",
+                      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                      "line": 77,
+                      "endLine": 81,
+                      "col": 12,
+                      "depth": 4,
+                      "importance": 0.1467,
+                      "docstring": "",
+                      "signature": "",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [
+                        "cursor.execute"
+                      ],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 5,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:3",
+                  "parentId": "step:fn:etl_pipeline.py:write_outputs:try_block:1",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "conn.commit()",
+                  "qualifiedName": "write_outputs.call#3",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 82,
+                  "endLine": 82,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.1393,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [
+                    "conn.commit"
+                  ],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 1,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 1
+                  },
+                  "children": []
+                },
+                {
+                  "id": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:4",
+                  "parentId": "step:fn:etl_pipeline.py:write_outputs:try_block:1",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "conn.close()",
+                  "qualifiedName": "write_outputs.call#4",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 84,
+                  "endLine": 84,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.0831,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [
+                    "conn.close"
+                  ],
+                  "unresolvedCalls": [
+                    "conn.close"
+                  ],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 0,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 0
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:write_outputs:compute_group:1",
+              "parentId": "fn:etl_pipeline.py:write_outputs",
+              "kind": "logic_step",
+              "subkind": "compute_group",
+              "label": "compute: summary",
+              "qualifiedName": "write_outputs.compute#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 86,
+              "endLine": 89,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1448,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 4,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 1,
+                "externalInDegree": 1,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:write_outputs:call_step:2",
+              "parentId": "fn:etl_pipeline.py:write_outputs",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "with open(summary_path, 'w', encodin...",
+              "qualifiedName": "write_outputs.with#2",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 90,
+              "endLine": 90,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1956,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "open"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 2,
+                "externalInDegree": 1,
+                "externalOutDegree": 2
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:write_outputs:call_step:3",
+              "parentId": "fn:etl_pipeline.py:write_outputs",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "json.dump(summary, out_fh, indent=2)",
+              "qualifiedName": "write_outputs.call#3",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 91,
+              "endLine": 91,
+              "col": 8,
+              "depth": 2,
+              "importance": 0.2518,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "json.dump"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 2,
+                "outDegree": 2,
+                "externalInDegree": 2,
+                "externalOutDegree": 2
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:write_outputs:call_step:4",
+              "parentId": "fn:etl_pipeline.py:write_outputs",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "LOGGER.info('Persisted %d records to %s',...",
+              "qualifiedName": "write_outputs.call#4",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 93,
+              "endLine": 93,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1956,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "LOGGER.info",
+                "len"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 2,
+                "externalInDegree": 1,
+                "externalOutDegree": 2
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:write_outputs:call_step:5",
+              "parentId": "fn:etl_pipeline.py:write_outputs",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "print(f'ETL completed: {len(records)} rec...",
+              "qualifiedName": "write_outputs.call#5",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 94,
+              "endLine": 94,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1956,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "len",
+                "print"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 2,
+                "externalInDegree": 1,
+                "externalOutDegree": 2
+              },
+              "children": []
+            },
+            {
+              "id": "step:fn:etl_pipeline.py:write_outputs:return_step:1",
+              "parentId": "fn:etl_pipeline.py:write_outputs",
+              "kind": "logic_step",
+              "subkind": "return_step",
+              "label": "return summary",
+              "qualifiedName": "write_outputs.return#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 95,
+              "endLine": 95,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.0831,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 0,
+                "externalInDegree": 1,
+                "externalOutDegree": 0
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "step:mod:etl_pipeline.py:decision:1",
+          "parentId": "mod:etl_pipeline.py",
+          "kind": "logic_step",
+          "subkind": "decision",
+          "label": "if __name__ == '__main__'",
+          "qualifiedName": "decision#1",
+          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "line": 98,
+          "endLine": 109,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.2095,
+          "docstring": "",
+          "signature": "",
+          "inputs": [],
+          "outputs": [],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [
+            "LOGGER.error",
+            "load_sources",
+            "logging.basicConfig",
+            "parse_args",
+            "transform_records",
+            "write_outputs"
+          ],
+          "unresolvedCalls": [],
+          "metrics": {
+            "loc": 12,
+            "complexity": 3,
+            "inDegree": 1,
+            "outDegree": 1,
+            "externalInDegree": 2,
+            "externalOutDegree": 5
+          },
+          "children": [
+            {
+              "id": "step:step:mod:etl_pipeline.py:decision:1:call_step:1",
+              "parentId": "step:mod:etl_pipeline.py:decision:1",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "logging.basicConfig(level=logging.INFO)",
+              "qualifiedName": "call#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 99,
+              "endLine": 99,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1956,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "logging.basicConfig"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 2,
+                "outDegree": 1,
+                "externalInDegree": 2,
+                "externalOutDegree": 1
+              },
+              "children": []
+            },
+            {
+              "id": "step:step:mod:etl_pipeline.py:decision:1:call_step:2",
+              "parentId": "step:mod:etl_pipeline.py:decision:1",
+              "kind": "logic_step",
+              "subkind": "call_step",
+              "label": "cli_args = parse_args()",
+              "qualifiedName": "call#2",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 100,
+              "endLine": 100,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.1956,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "parse_args"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 1,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 2,
+                "externalInDegree": 1,
+                "externalOutDegree": 2
+              },
+              "children": []
+            },
+            {
+              "id": "step:step:mod:etl_pipeline.py:decision:1:try_block:1",
+              "parentId": "step:mod:etl_pipeline.py:decision:1",
+              "kind": "logic_step",
+              "subkind": "try_block",
+              "label": "try / except",
+              "qualifiedName": "try#1",
+              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "line": 101,
+              "endLine": 109,
+              "col": 4,
+              "depth": 2,
+              "importance": 0.2353,
+              "docstring": "",
+              "signature": "",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "LOGGER.error",
+                "load_sources",
+                "transform_records",
+                "write_outputs"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 9,
+                "complexity": 2,
+                "inDegree": 1,
+                "outDegree": 2,
+                "externalInDegree": 1,
+                "externalOutDegree": 4
+              },
+              "children": [
+                {
+                  "id": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:1",
+                  "parentId": "step:step:mod:etl_pipeline.py:decision:1:try_block:1",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "raw_rows, cfg_data, raw_logs = load_sourc...",
+                  "qualifiedName": "call#1",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 102,
+                  "endLine": 104,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.1993,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [
+                    "load_sources"
+                  ],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 3,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 2,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 2
+                  },
+                  "children": []
+                },
+                {
+                  "id": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:2",
+                  "parentId": "step:step:mod:etl_pipeline.py:decision:1:try_block:1",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "clean_records = transform_records(raw_row...",
+                  "qualifiedName": "call#2",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 105,
+                  "endLine": 105,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.1956,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [
+                    "transform_records"
+                  ],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 2,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 2
+                  },
+                  "children": []
+                },
+                {
+                  "id": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:3",
+                  "parentId": "step:step:mod:etl_pipeline.py:decision:1:try_block:1",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "write_outputs(cli_args.db, cli_args.summa...",
+                  "qualifiedName": "call#3",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 106,
+                  "endLine": 106,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.1393,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [
+                    "write_outputs"
+                  ],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 1,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 1
+                  },
+                  "children": []
+                },
+                {
+                  "id": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:4",
+                  "parentId": "step:step:mod:etl_pipeline.py:decision:1:try_block:1",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "LOGGER.error('ETL execution failed: %s', ...",
+                  "qualifiedName": "call#4",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 108,
+                  "endLine": 108,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.1956,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [
+                    "LOGGER.error"
+                  ],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 2,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 2
+                  },
+                  "children": []
+                },
+                {
+                  "id": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:return_step:1",
+                  "parentId": "step:step:mod:etl_pipeline.py:decision:1:try_block:1",
+                  "kind": "logic_step",
+                  "subkind": "return_step",
+                  "label": "raise",
+                  "qualifiedName": "return#1",
+                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "line": 109,
+                  "endLine": 109,
+                  "col": 8,
+                  "depth": 3,
+                  "importance": 0.0831,
+                  "docstring": "",
+                  "signature": "",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 0,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 0
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge:library_feed:1",
+      "source": "lib:future",
+      "target": "mod:etl_pipeline.py",
+      "kind": "library_feed",
+      "label": "from __future__ import annotations",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 3,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "__future__.annotations"
+      }
+    },
+    {
+      "id": "edge:library_feed:2",
+      "source": "lib:argparse",
+      "target": "mod:etl_pipeline.py",
+      "kind": "library_feed",
+      "label": "import argparse",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 5,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "argparse"
+      }
+    },
+    {
+      "id": "edge:library_feed:3",
+      "source": "lib:csv",
+      "target": "mod:etl_pipeline.py",
+      "kind": "library_feed",
+      "label": "import csv",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 6,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "csv"
+      }
+    },
+    {
+      "id": "edge:library_feed:4",
+      "source": "lib:json",
+      "target": "mod:etl_pipeline.py",
+      "kind": "library_feed",
+      "label": "import json",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 7,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "json"
+      }
+    },
+    {
+      "id": "edge:library_feed:5",
+      "source": "lib:logging",
+      "target": "mod:etl_pipeline.py",
+      "kind": "library_feed",
+      "label": "import logging",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 8,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "logging"
+      }
+    },
+    {
+      "id": "edge:library_feed:6",
+      "source": "lib:sqlite3",
+      "target": "mod:etl_pipeline.py",
+      "kind": "library_feed",
+      "label": "import sqlite3",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 9,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "sqlite3"
+      }
+    },
+    {
+      "id": "edge:library_feed:7",
+      "source": "lib:pathlib",
+      "target": "mod:etl_pipeline.py",
+      "kind": "library_feed",
+      "label": "from pathlib import Path",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 10,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "pathlib.Path"
+      }
+    },
+    {
+      "id": "edge:library_feed:8",
+      "source": "lib:typing",
+      "target": "mod:etl_pipeline.py",
+      "kind": "library_feed",
+      "label": "from typing import Any",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 11,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "typing.Any"
+      }
+    },
+    {
+      "id": "edge:library_feed:9",
+      "source": "lib:logging",
+      "target": "step:mod:etl_pipeline.py:call_step:1",
+      "kind": "library_feed",
+      "label": "logging.getLogger",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 14,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "logging.getLogger"
+      }
+    },
+    {
+      "id": "edge:library_feed:10",
+      "source": "lib:argparse",
+      "target": "step:fn:etl_pipeline.py:parse_args:call_step:1",
+      "kind": "library_feed",
+      "label": "argparse.ArgumentParser",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 18,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "argparse.ArgumentParser"
+      }
+    },
+    {
+      "id": "edge:call_flow:11",
+      "source": "in:cli_arg:CLI_Args_argparse",
+      "target": "step:fn:etl_pipeline.py:parse_args:call_step:1",
+      "kind": "call_flow",
+      "label": "argparse.ArgumentParser",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 18,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "cli_arg"
+      }
+    },
+    {
+      "id": "edge:control_flow:12",
+      "source": "step:fn:etl_pipeline.py:parse_args:call_step:1",
+      "target": "step:fn:etl_pipeline.py:parse_args:call_step:2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 19,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:13",
+      "source": "step:fn:etl_pipeline.py:parse_args:call_step:2",
+      "target": "step:fn:etl_pipeline.py:parse_args:call_step:3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 20,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:14",
+      "source": "step:fn:etl_pipeline.py:parse_args:call_step:3",
+      "target": "step:fn:etl_pipeline.py:parse_args:call_step:4",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 21,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:15",
+      "source": "step:fn:etl_pipeline.py:parse_args:call_step:4",
+      "target": "step:fn:etl_pipeline.py:parse_args:call_step:5",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 22,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:16",
+      "source": "step:fn:etl_pipeline.py:parse_args:call_step:5",
+      "target": "step:fn:etl_pipeline.py:parse_args:call_step:6",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 23,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:17",
+      "source": "step:fn:etl_pipeline.py:parse_args:call_step:6",
+      "target": "step:fn:etl_pipeline.py:parse_args:return_step:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 24,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:18",
+      "source": "step:fn:etl_pipeline.py:parse_args:params:1",
+      "target": "step:fn:etl_pipeline.py:parse_args:call_step:1",
+      "kind": "control_flow",
+      "label": "enter",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 17,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:call_flow:19",
+      "source": "in:file_read:File_Read_csv_path",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:1",
+      "kind": "call_flow",
+      "label": "open(..., 'r')",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 30,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "file_read"
+      }
+    },
+    {
+      "id": "edge:library_feed:20",
+      "source": "lib:csv",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:2",
+      "kind": "library_feed",
+      "label": "csv.DictReader",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 31,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "csv.DictReader"
+      }
+    },
+    {
+      "id": "edge:call_flow:21",
+      "source": "in:file_read:CSV_Input",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:2",
+      "kind": "call_flow",
+      "label": "csv.DictReader",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 31,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "file_read"
+      }
+    },
+    {
+      "id": "edge:control_flow:22",
+      "source": "step:fn:etl_pipeline.py:load_sources:call_step:1",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 31,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:call_flow:23",
+      "source": "in:file_read:File_Read_config_path",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:3",
+      "kind": "call_flow",
+      "label": "open(..., 'r')",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 33,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "file_read"
+      }
+    },
+    {
+      "id": "edge:control_flow:24",
+      "source": "step:fn:etl_pipeline.py:load_sources:call_step:2",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 33,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:library_feed:25",
+      "source": "lib:json",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:4",
+      "kind": "library_feed",
+      "label": "json.load",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 34,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "json.load"
+      }
+    },
+    {
+      "id": "edge:call_flow:26",
+      "source": "in:file_read:JSON_Input",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:4",
+      "kind": "call_flow",
+      "label": "json.load",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 34,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "file_read"
+      }
+    },
+    {
+      "id": "edge:control_flow:27",
+      "source": "step:fn:etl_pipeline.py:load_sources:call_step:3",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:4",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 34,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:call_flow:28",
+      "source": "in:file_read:File_Read_log_path",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:5",
+      "kind": "call_flow",
+      "label": "open(..., 'r')",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 36,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "file_read"
+      }
+    },
+    {
+      "id": "edge:control_flow:29",
+      "source": "step:fn:etl_pipeline.py:load_sources:call_step:4",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:5",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 36,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:30",
+      "source": "step:fn:etl_pipeline.py:load_sources:call_step:5",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:6",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 37,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:31",
+      "source": "step:fn:etl_pipeline.py:load_sources:call_step:6",
+      "target": "step:fn:etl_pipeline.py:load_sources:return_step:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 39,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:32",
+      "source": "step:fn:etl_pipeline.py:load_sources:params:1",
+      "target": "step:fn:etl_pipeline.py:load_sources:call_step:1",
+      "kind": "control_flow",
+      "label": "enter",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 27,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:33",
+      "source": "step:fn:etl_pipeline.py:transform_records:call_step:1",
+      "target": "step:fn:etl_pipeline.py:transform_records:compute_group:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 48,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:34",
+      "source": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:1",
+      "target": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 52,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:35",
+      "source": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:2",
+      "target": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 53,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:36",
+      "source": "step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1",
+      "target": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:1",
+      "kind": "control_flow",
+      "label": "try",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 51,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "branch": "try"
+      }
+    },
+    {
+      "id": "edge:io_sink:37",
+      "source": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:4",
+      "target": "out:console_out:Logger_Output",
+      "kind": "io_sink",
+      "label": "LOGGER.warning",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 62,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "console_out"
+      }
+    },
+    {
+      "id": "edge:control_flow:38",
+      "source": "step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1",
+      "target": "step:step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1:call_step:4",
+      "kind": "control_flow",
+      "label": "except (TypeError, Value...",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 62,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "branch": "except"
+      }
+    },
+    {
+      "id": "edge:control_flow:39",
+      "source": "step:fn:etl_pipeline.py:transform_records:loop:1",
+      "target": "step:step:fn:etl_pipeline.py:transform_records:loop:1:try_block:1",
+      "kind": "control_flow",
+      "label": "loop",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 50,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "branch": "loop"
+      }
+    },
+    {
+      "id": "edge:control_flow:40",
+      "source": "step:fn:etl_pipeline.py:transform_records:compute_group:1",
+      "target": "step:fn:etl_pipeline.py:transform_records:loop:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 49,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:41",
+      "source": "step:fn:etl_pipeline.py:transform_records:loop:1",
+      "target": "step:fn:etl_pipeline.py:transform_records:return_step:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 63,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:42",
+      "source": "step:fn:etl_pipeline.py:transform_records:params:1",
+      "target": "step:fn:etl_pipeline.py:transform_records:call_step:1",
+      "kind": "control_flow",
+      "label": "enter",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 42,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:library_feed:43",
+      "source": "lib:sqlite3",
+      "target": "step:fn:etl_pipeline.py:write_outputs:call_step:1",
+      "kind": "library_feed",
+      "label": "sqlite3.connect",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 69,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "sqlite3.connect"
+      }
+    },
+    {
+      "id": "edge:call_flow:44",
+      "source": "in:db_read:DB_Connection_str_db_path",
+      "target": "step:fn:etl_pipeline.py:write_outputs:call_step:1",
+      "kind": "call_flow",
+      "label": "sqlite3.connect",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 69,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "db_read"
+      }
+    },
+    {
+      "id": "edge:io_sink:45",
+      "source": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:2",
+      "target": "out:db_write:SQL_Write_CREATE",
+      "kind": "io_sink",
+      "label": "cursor.execute",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 72,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "db_write"
+      }
+    },
+    {
+      "id": "edge:control_flow:46",
+      "source": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:1",
+      "target": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 72,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:io_sink:47",
+      "source": "step:step:step:fn:etl_pipeline.py:write_outputs:try_block:1:loop:1:call_step:1",
+      "target": "out:db_write:SQL_Write_INSERT",
+      "kind": "io_sink",
+      "label": "cursor.execute",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 77,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "db_write"
+      }
+    },
+    {
+      "id": "edge:control_flow:48",
+      "source": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:loop:1",
+      "target": "step:step:step:fn:etl_pipeline.py:write_outputs:try_block:1:loop:1:call_step:1",
+      "kind": "control_flow",
+      "label": "loop",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 77,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "branch": "loop"
+      }
+    },
+    {
+      "id": "edge:control_flow:49",
+      "source": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:2",
+      "target": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:loop:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 76,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:io_sink:50",
+      "source": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:3",
+      "target": "out:db_write:DB_Commit",
+      "kind": "io_sink",
+      "label": "conn.commit",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 82,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "db_write"
+      }
+    },
+    {
+      "id": "edge:control_flow:51",
+      "source": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:loop:1",
+      "target": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 82,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:52",
+      "source": "step:fn:etl_pipeline.py:write_outputs:try_block:1",
+      "target": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:1",
+      "kind": "control_flow",
+      "label": "try",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 71,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "branch": "try"
+      }
+    },
+    {
+      "id": "edge:control_flow:53",
+      "source": "step:fn:etl_pipeline.py:write_outputs:try_block:1",
+      "target": "step:step:fn:etl_pipeline.py:write_outputs:try_block:1:call_step:4",
+      "kind": "control_flow",
+      "label": "finally",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 84,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "branch": "finally"
+      }
+    },
+    {
+      "id": "edge:control_flow:54",
+      "source": "step:fn:etl_pipeline.py:write_outputs:call_step:1",
+      "target": "step:fn:etl_pipeline.py:write_outputs:try_block:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 70,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:55",
+      "source": "step:fn:etl_pipeline.py:write_outputs:try_block:1",
+      "target": "step:fn:etl_pipeline.py:write_outputs:compute_group:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 86,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:io_sink:56",
+      "source": "step:fn:etl_pipeline.py:write_outputs:call_step:2",
+      "target": "out:file_write:File_Write_summary_path",
+      "kind": "io_sink",
+      "label": "open(..., 'w')",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 90,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "file_write"
+      }
+    },
+    {
+      "id": "edge:control_flow:57",
+      "source": "step:fn:etl_pipeline.py:write_outputs:compute_group:1",
+      "target": "step:fn:etl_pipeline.py:write_outputs:call_step:2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 90,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:library_feed:58",
+      "source": "lib:json",
+      "target": "step:fn:etl_pipeline.py:write_outputs:call_step:3",
+      "kind": "library_feed",
+      "label": "json.dump",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 91,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "json.dump"
+      }
+    },
+    {
+      "id": "edge:io_sink:59",
+      "source": "step:fn:etl_pipeline.py:write_outputs:call_step:3",
+      "target": "out:file_write:JSON_Output",
+      "kind": "io_sink",
+      "label": "json.dump",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 91,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "file_write"
+      }
+    },
+    {
+      "id": "edge:control_flow:60",
+      "source": "step:fn:etl_pipeline.py:write_outputs:call_step:2",
+      "target": "step:fn:etl_pipeline.py:write_outputs:call_step:3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 91,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:io_sink:61",
+      "source": "step:fn:etl_pipeline.py:write_outputs:call_step:4",
+      "target": "out:console_out:Logger_Output",
+      "kind": "io_sink",
+      "label": "LOGGER.info",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 93,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "console_out"
+      }
+    },
+    {
+      "id": "edge:control_flow:62",
+      "source": "step:fn:etl_pipeline.py:write_outputs:call_step:3",
+      "target": "step:fn:etl_pipeline.py:write_outputs:call_step:4",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 93,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:io_sink:63",
+      "source": "step:fn:etl_pipeline.py:write_outputs:call_step:5",
+      "target": "out:console_out:Console_Output",
+      "kind": "io_sink",
+      "label": "print",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 94,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "console_out"
+      }
+    },
+    {
+      "id": "edge:control_flow:64",
+      "source": "step:fn:etl_pipeline.py:write_outputs:call_step:4",
+      "target": "step:fn:etl_pipeline.py:write_outputs:call_step:5",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 94,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:65",
+      "source": "step:fn:etl_pipeline.py:write_outputs:call_step:5",
+      "target": "step:fn:etl_pipeline.py:write_outputs:return_step:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 95,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:66",
+      "source": "step:fn:etl_pipeline.py:write_outputs:params:1",
+      "target": "step:fn:etl_pipeline.py:write_outputs:call_step:1",
+      "kind": "control_flow",
+      "label": "enter",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 66,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:library_feed:67",
+      "source": "lib:logging",
+      "target": "step:step:mod:etl_pipeline.py:decision:1:call_step:1",
+      "kind": "library_feed",
+      "label": "logging.basicConfig",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 99,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "symbol": "logging.basicConfig"
+      }
+    },
+    {
+      "id": "edge:control_flow:68",
+      "source": "step:step:mod:etl_pipeline.py:decision:1:call_step:1",
+      "target": "step:step:mod:etl_pipeline.py:decision:1:call_step:2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 100,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:69",
+      "source": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:1",
+      "target": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 105,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:70",
+      "source": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:2",
+      "target": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 106,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:71",
+      "source": "step:step:mod:etl_pipeline.py:decision:1:try_block:1",
+      "target": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:1",
+      "kind": "control_flow",
+      "label": "try",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 102,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "branch": "try"
+      }
+    },
+    {
+      "id": "edge:io_sink:72",
+      "source": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:4",
+      "target": "out:console_out:Logger_Output",
+      "kind": "io_sink",
+      "label": "LOGGER.error",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 108,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "boundary": "console_out"
+      }
+    },
+    {
+      "id": "edge:control_flow:73",
+      "source": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:4",
+      "target": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:return_step:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 109,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:74",
+      "source": "step:step:mod:etl_pipeline.py:decision:1:try_block:1",
+      "target": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:4",
+      "kind": "control_flow",
+      "label": "except OSError",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 108,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "branch": "except"
+      }
+    },
+    {
+      "id": "edge:control_flow:75",
+      "source": "step:step:mod:etl_pipeline.py:decision:1:call_step:2",
+      "target": "step:step:mod:etl_pipeline.py:decision:1:try_block:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 101,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:control_flow:76",
+      "source": "step:mod:etl_pipeline.py:decision:1",
+      "target": "step:step:mod:etl_pipeline.py:decision:1:call_step:1",
+      "kind": "control_flow",
+      "label": "true",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 99,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "branch": "then"
+      }
+    },
+    {
+      "id": "edge:control_flow:77",
+      "source": "step:mod:etl_pipeline.py:call_step:1",
+      "target": "step:mod:etl_pipeline.py:decision:1",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 98,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+      }
+    },
+    {
+      "id": "edge:call_flow:78",
+      "source": "step:step:mod:etl_pipeline.py:decision:1:call_step:2",
+      "target": "fn:etl_pipeline.py:parse_args",
+      "kind": "call_flow",
+      "label": "parse_args",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 100,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "callee": "parse_args"
+      }
+    },
+    {
+      "id": "edge:call_flow:79",
+      "source": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:1",
+      "target": "fn:etl_pipeline.py:load_sources",
+      "kind": "call_flow",
+      "label": "load_sources",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 102,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "callee": "load_sources"
+      }
+    },
+    {
+      "id": "edge:call_flow:80",
+      "source": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:2",
+      "target": "fn:etl_pipeline.py:transform_records",
+      "kind": "call_flow",
+      "label": "transform_records",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 105,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "callee": "transform_records"
+      }
+    },
+    {
+      "id": "edge:call_flow:81",
+      "source": "step:step:step:mod:etl_pipeline.py:decision:1:try_block:1:call_step:3",
+      "target": "fn:etl_pipeline.py:write_outputs",
+      "kind": "call_flow",
+      "label": "write_outputs",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 106,
+        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "callee": "write_outputs"
+      }
+    }
+  ],
+  "summary": {
+    "totalFiles": 1,
+    "totalNodes": 78,
+    "totalEdges": 81,
+    "maxDepthObserved": 4,
+    "feedbackEdgeCount": 0,
+    "kindCounts": {
+      "library": 8,
+      "ext_input": 7,
+      "ext_output": 7,
+      "module": 1,
+      "logic_step": 51,
+      "function": 4
+    }
+  }
+}

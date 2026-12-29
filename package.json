@@ -1,0 +1,93 @@
+{
+  "name": "code-flow-explorer",
+  "displayName": "Code Flow Explorer",
+  "description": "Interactive Simulink-style control and data flow diagram explorer for Python codebases.",
+  "publisher": "code-flow-explorer",
+  "version": "0.1.0",
+  "main": "./extension.js",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeFlowExplorer.openPanel",
+        "title": "Code Flow: Open Control & Data Flow Diagram",
+        "icon": {
+          "light": "media/icon.svg",
+          "dark": "media/icon.svg"
+        }
+      },
+      {
+        "command": "codeFlowExplorer.openFolder",
+        "title": "Open Folder in Code Flow Explorer",
+        "icon": {
+          "light": "media/icon.svg",
+          "dark": "media/icon.svg"
+        }
+      },
+      {
+        "command": "codeFlowExplorer.refresh",
+        "title": "Code Flow: Refresh Diagram"
+      },
+      {
+        "command": "codeFlowExplorer.pinSnapshot",
+        "title": "Code Flow: Pin Baseline Snapshot (Before Agent Edit)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "codeFlowExplorer.openPanel",
+          "when": "editorLangId == python",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "codeFlowExplorer.openPanel",
+          "when": "resourceExtname == .py",
+          "group": "navigation"
+        },
+        {
+          "command": "codeFlowExplorer.openFolder",
+          "when": "explorerResourceIsFolder == true",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code Flow Explorer",
+      "properties": {
+        "codeFlowExplorer.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Explicit path to a Python (>= 3.9) executable used for AST analysis."
+        },
+        "codeFlowExplorer.followImportsByDefault": {
+          "type": "boolean",
+          "default": false,
+          "description": "Default state for 'Include Project Imports' when opening the Code Flow diagram."
+        },
+        "codeFlowExplorer.autoRefreshOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically re-analyze and refresh the diagram when saving analyzed Python files."
+        },
+        "codeFlowExplorer.uiEngine": {
+          "type": "string",
+          "enum": [
+            "reactFlow",
+            "legacySvg"
+          ],
+          "default": "reactFlow",
+          "description": "UI engine used to render the Code Flow diagram ('reactFlow' for the v0.2 React Flow + ELK.js canvas, or 'legacySvg' for the classic SVG webview)."
+        }
+      }
+    }
+  }
+}

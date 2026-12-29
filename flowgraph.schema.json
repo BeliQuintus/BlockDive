@@ -1,0 +1,632 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blockdive.dev/schemas/flowgraph.schema.json",
+  "title": "BlockDive FlowGraph v1.0",
+  "description": "Canonical language-agnostic hierarchical control-flow, data-flow, and structural diff IR produced by BlockDive analyzers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "language",
+    "rootFile",
+    "analyzedFiles",
+    "followImports",
+    "maxDepthConfigured",
+    "generatedAt",
+    "diagnostics",
+    "nodes",
+    "edges",
+    "summary"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "language": {
+      "type": "string",
+      "enum": ["python", "c", "cpp"]
+    },
+    "rootFile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analyzedFiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "followImports": {
+      "type": "boolean"
+    },
+    "maxDepthConfigured": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "generatedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      }
+    },
+    "diffMode": {
+      "type": "string",
+      "enum": ["snapshot", "git"]
+    },
+    "strictContracts": {
+      "type": "boolean"
+    },
+    "diffSummary": {
+      "$ref": "#/$defs/DiffSummary"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Edge"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/Summary"
+    }
+  },
+  "$defs": {
+    "Diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "code", "message", "file", "line", "col"],
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": ["error", "warning", "info"]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "col": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      }
+    },
+    "InputParam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "default"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string"
+        },
+        "default": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "OutputParam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "expr"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string"
+        },
+        "expr": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "loc",
+        "complexity",
+        "inDegree",
+        "outDegree",
+        "externalInDegree",
+        "externalOutDegree"
+      ],
+      "properties": {
+        "loc": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complexity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inDegree": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outDegree": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "externalInDegree": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "externalOutDegree": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "Patch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "targetFile"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["insert", "replace", "delete"]
+        },
+        "targetFile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "insertAfterLine": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "beforeStartLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "beforeEndLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "replaceWithPass": {
+          "type": "boolean"
+        },
+        "indent": {
+          "type": "string"
+        },
+        "restoresEnclosingBlock": {
+          "type": "boolean"
+        }
+      }
+    },
+    "NodeDiff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "changedFields", "beforeCode", "afterCode", "unifiedDiff"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["unchanged", "added", "modified", "deleted"]
+        },
+        "changedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hasChildChanges": {
+          "type": "boolean"
+        },
+        "beforeCode": {
+          "type": "string"
+        },
+        "afterCode": {
+          "type": "string"
+        },
+        "unifiedDiff": {
+          "type": "string"
+        },
+        "brokenInCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "brokenOutCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "isBreakingContract": {
+          "type": "boolean"
+        },
+        "isStrictBreakingContract": {
+          "type": "boolean"
+        },
+        "contractChangeKind": {
+          "type": "string",
+          "enum": ["none", "compatible_extension", "breaking"]
+        },
+        "incomingCallerCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "restorePatch": {
+          "anyOf": [
+            { "$ref": "#/$defs/Patch" },
+            { "type": "null" }
+          ]
+        },
+        "revertPatch": {
+          "anyOf": [
+            { "$ref": "#/$defs/Patch" },
+            { "type": "null" }
+          ]
+        },
+        "removePatch": {
+          "anyOf": [
+            { "$ref": "#/$defs/Patch" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "Node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "parentId",
+        "kind",
+        "subkind",
+        "label",
+        "qualifiedName",
+        "file",
+        "line",
+        "endLine",
+        "col",
+        "depth",
+        "importance",
+        "docstring",
+        "signature",
+        "inputs",
+        "outputs",
+        "stateReads",
+        "stateWrites",
+        "calls",
+        "unresolvedCalls",
+        "metrics",
+        "children"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parentId": {
+          "type": ["string", "null"]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "folder",
+            "module",
+            "class",
+            "function",
+            "method",
+            "logic_step",
+            "library",
+            "ext_input",
+            "ext_output"
+          ]
+        },
+        "subkind": {
+          "type": ["string", "null"]
+        },
+        "label": {
+          "type": "string"
+        },
+        "qualifiedName": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "col": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "importance": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "docstring": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InputParam"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OutputParam"
+          }
+        },
+        "stateReads": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stateWrites": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unresolvedCalls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metrics": {
+          "$ref": "#/$defs/Metrics"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Node"
+          }
+        },
+        "isGhostDeleted": {
+          "type": "boolean"
+        },
+        "originalBeforeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "diff": {
+          "$ref": "#/$defs/NodeDiff"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": { "const": "logic_step" }
+            }
+          },
+          "then": {
+            "properties": {
+              "subkind": {
+                "type": "string",
+                "enum": [
+                  "params",
+                  "decision",
+                  "loop",
+                  "try_block",
+                  "call_step",
+                  "state_update",
+                  "compute_group",
+                  "return_step"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": { "const": "folder" }
+            }
+          },
+          "then": {
+            "properties": {
+              "subkind": {
+                "type": "string",
+                "enum": ["package", "directory"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "target",
+        "kind",
+        "label",
+        "is_feedback",
+        "weight",
+        "metadata"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "library_feed",
+            "call_flow",
+            "state_feedback",
+            "io_sink",
+            "control_flow"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "is_feedback": {
+          "type": "boolean"
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "diffStatus": {
+          "type": "string",
+          "enum": ["unchanged", "added", "deleted"]
+        }
+      }
+    },
+    "Summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalFiles",
+        "totalNodes",
+        "totalEdges",
+        "maxDepthObserved",
+        "feedbackEdgeCount",
+        "kindCounts"
+      ],
+      "properties": {
+        "totalFiles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalNodes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalEdges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxDepthObserved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "feedbackEdgeCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kindCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "DiffSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "addedNodes",
+        "modifiedNodes",
+        "deletedNodes",
+        "unchangedNodes",
+        "addedEdges",
+        "deletedEdges",
+        "breakingContractCount",
+        "strictBreakingContractCount",
+        "hasChanges"
+      ],
+      "properties": {
+        "addedNodes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modifiedNodes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deletedNodes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unchangedNodes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "addedEdges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deletedEdges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "breakingContractCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "strictBreakingContractCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hasChanges": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
