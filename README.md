@@ -56,3 +56,43 @@ Includes a local Model Context Protocol server (`python/mcp_server.py`) so AI co
    ```bash
    git clone [https://github.com/BeliQuintus/BlockDive.git](https://github.com/BeliQuintus/BlockDive.git)
    cd BlockDive
+   ```
+
+2. Build the webview UI:
+   ```bash
+   cd webview-ui
+   npm install
+   npm run build
+   cd ..
+   ```
+
+3. Package and install the extension into VS Code (run from the root `BlockDive/` folder):
+   ```bash
+   python scripts/build_vsix.py --install
+   ```
+
+4. Reload VS Code (`Ctrl+Shift+P` → **Developer: Reload Window**).
+
+---
+
+## How to Use
+- **Single File:** Open any `.py`, `.c`, `.cpp`, `.h`, or `.hpp` file, open the Command Palette (`Ctrl+Shift+P`), and run **BlockDive**.
+- **Whole Folder:** Right-click any folder in the VS Code Explorer and select **Open Folder in BlockDive**, or click **Open Folder…** in the BlockDive breadcrumb bar.
+- **Inspect & Jump:** Click any node to scroll through its source code in the Inspector, or click **`↗`** to jump to that line in the editor.
+- **Lenses Drawer:** Press **`G`** inside the BlockDive canvas to toggle Guardrails, Git Churn, Ownership, or Runtime Pulse.
+
+---
+
+## Using the MCP Server (Optional)
+To connect BlockDive's code graph to an MCP-compatible AI coding agent, add the following to your agent's MCP config (e.g., `.agents/mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "blockdive": {
+      "command": "python",
+      "args": ["python/mcp_server.py"]
+    }
+  }
+}
+```
