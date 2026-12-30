@@ -9,6 +9,8 @@ import {
   type ReactFlowState,
 } from '@xyflow/react';
 import { useFlowStore } from '../store/useFlowStore';
+import { requestJumpToSource } from '../bridge/vscodeApi';
+import { getHandlePositions } from '../layout/layoutModes';
 import type {
   AgentSuggestion,
   DiffViewMode,
@@ -83,7 +85,7 @@ export function quantizeZoomTier(zoom: number): SemanticZoomTier {
   return 'close';
 }
 
-const selectZoomTier = (state: ReactFlowState): SemanticZoomTier =>
+export const selectZoomTier = (state: ReactFlowState): SemanticZoomTier =>
   quantizeZoomTier(state.transform[2]);
 
 /**
@@ -278,6 +280,9 @@ function FlowBlockNodeComponent({ data, selected }: NodeProps<FlowBlockRFNode>) 
   const isolationFocusNodeId = useFlowStore((s) => s.isolation.focusNodeId);
   const isolationMode = useFlowStore((s) => s.isolationMode);
   const isFlattened = useFlowStore((s) => s.flattenedFolderIds.includes(nodeId));
+  const activeLens = useFlowStore((s) => s.activeLens);
+  const layoutDirection = useFlowStore((s) => s.layoutDirection);
+  const handlePos = getHandlePositions(layoutDirection);
 
   // v0.2 Diff selectors
   const diffViewMode = useFlowStore((s) => s.diffViewMode);
@@ -429,11 +434,33 @@ function FlowBlockNodeComponent({ data, selected }: NodeProps<FlowBlockRFNode>) 
     [setBlueprintDrawerOpen, setBlueprintDrawerTab]
   );
 
+  const canJumpToCode =
+    !isPlannedGhost &&
+    !customGroup &&
+    Boolean(flowNode.file) &&
+    (flowNode.kind === 'module' ||
+      flowNode.kind === 'class' ||
+      flowNode.kind === 'function' ||
+      flowNode.kind === 'method' ||
+      flowNode.kind === 'logic_step');
+
+  const handleJumpToCode = useCallback(
+    (event: MouseEvent<HTMLButtonElement>) => {
+      event.stopPropagation();
+      if (!canJumpToCode) {
+        return;
+      }
+      requestJumpToSource(flowNode.file, flowNode.line, flowNode.endLine);
+    },
+    [canJumpToCode, flowNode.file, flowNode.line, flowNode.endLine]
+  );
+
   const rootClassNames = [
     'flow-block',
     selected ? 'flow-block--selected' : '',
     isHovered ? 'flow-block--hovered' : '',
     isContainer ? 'flow-block--container' : '',
+    data.isGroupContainer ? 'flow-block--group-container' : '',
     customGroup ? 'flow-block--custom-group' : '',
     isPlannedGhost ? 'flow-block--planned-ghost' : '',
     markedForRemoval ? 'flow-block--marked-removal' : '',
@@ -452,8 +479,54 @@ function FlowBlockNodeComponent({ data, selected }: NodeProps<FlowBlockRFNode>) 
     .filter(Boolean)
     .join(' ');
 
+  const isCppPaired = Boolean(flowNode.declarationFile && flowNode.usr);
+  const gitTel = flowNode.telemetry?.git;
+  const rtTel = flowNode.telemetry?.runtime;
+
+  // Deterministic author hue for ownership lens
+  const ownershipColor = useMemo(() => {
+    const author = gitTel?.primaryAuthor;
+    if (!author) return null;
+    let hash = 0;
+    for (let i = 0; i < author.length; i += 1) {
+      hash = (hash * 31 + author.charCodeAt(i)) >>> 0;
+    }
+    const palette = ['#38bdf8', '#a78bfa', '#34d399', '#fbbf24', '#fb7185', '#22d3ee', '#c084fc'];
+    return palette[hash % palette.length];
+  }, [gitTel?.primaryAuthor]);
+
+  let lensBorderColor: string | undefined;
+  let lensBgTint: string | undefined;
+  let lensPillText: string | null = null;
+  if (activeLens === 'git-churn' && gitTel) {
+    const s = gitTel.churnScore;
+    lensBorderColor = s >= 0.7 ? '#ef4444' : s >= 0.4 ? '#f59e0b' : '#22c55e';
+    lensBgTint =
+      s >= 0.7
+        ? 'rgba(239, 68, 68, 0.14)'
+        : s >= 0.4
+          ? 'rgba(245, 158, 11, 0.11)'
+          : 'rgba(34, 197, 94, 0.08)';
+    lensPillText = `${gitTel.commits}c`;
+  } else if (activeLens === 'ownership' && gitTel && ownershipColor) {
+    lensBorderColor = ownershipColor;
+    lensBgTint = `${ownershipColor}1a`;
+    lensPillText = gitTel.primaryAuthor.split(' ')[0] ?? gitTel.primaryAuthor;
+  } else if (activeLens === 'runtime-pulse' && rtTel) {
+    const h = rtTel.heatScore;
+    lensBorderColor = h >= 0.7 ? '#f43f5e' : h >= 0.3 ? '#f59e0b' : '#06b6d4';
+    lensBgTint =
+      h >= 0.7
+        ? 'rgba(244, 63, 94, 0.16)'
+        : h >= 0.3
+          ? 'rgba(245, 158, 11, 0.12)'
+          : 'rgba(6, 182, 212, 0.10)';
+    lensPillText = `${rtTel.hitCount}×`;
+  }
+
   const rootStyle: CSSProperties = {
-    borderColor: selected ? undefined : badge.accent,
+    borderColor: selected ? undefined : (lensBorderColor ?? badge.accent),
+    ...(lensBgTint ? { backgroundColor: lensBgTint } : {}),
   };
   if (toggleOpacity !== undefined) {
     rootStyle.opacity = toggleOpacity;
@@ -476,6 +549,8 @@ function FlowBlockNodeComponent({ data, selected }: NodeProps<FlowBlockRFNode>) 
       data-isolation-role={effectiveRole ?? undefined}
       data-planned-ghost={isPlannedGhost ? 'true' : undefined}
       data-marked-removal={markedForRemoval ? 'true' : undefined}
+      data-cpp-paired={isCppPaired ? 'true' : undefined}
+      data-active-lens={activeLens !== 'none' ? activeLens : undefined}
       onDoubleClick={handleDoubleClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -549,6 +624,18 @@ function FlowBlockNodeComponent({ data, selected }: NodeProps<FlowBlockRFNode>) 
             </button>
           )}
 
+          {canJumpToCode && (
+            <button
+              type="button"
+              className="flow-node-toolbar__btn"
+              data-action="toolbar-jump-to-code"
+              onClick={handleJumpToCode}
+              title={`Open ${flowNode.file}:${flowNode.line} in VS Code editor`}
+            >
+              <span>Jump to Code</span>
+            </button>
+          )}
+
           <button
             type="button"
             className="flow-node-toolbar__btn flow-node-toolbar__btn--danger"
@@ -560,23 +647,27 @@ function FlowBlockNodeComponent({ data, selected }: NodeProps<FlowBlockRFNode>) 
         </div>
       </NodeToolbar>
 
-      {/* Left-edge Input Port Handles (or fallback default target handle) */}
+      {/* Input Port Handles (or fallback default target handle) */}
       {visibleInputs.length > 0 ? (
         visibleInputs.map((port, idx) => (
           <Handle
             key={`in:${port.name}:${idx}`}
             id={`in:${port.name}`}
             type="target"
-            position={Position.Left}
+            position={handlePos.target}
             className="flow-handle flow-handle--in"
-            style={{ top: `${inputOffsets[idx] ?? 50}%` }}
+            style={
+              handlePos.isVertical
+                ? { left: `${inputOffsets[idx] ?? 50}%` }
+                : { top: `${inputOffsets[idx] ?? 50}%` }
+            }
             title={formatInputPortTooltip(port)}
           />
         ))
       ) : (
         <Handle
           type="target"
-          position={Position.Left}
+          position={handlePos.target}
           className="flow-handle flow-handle--fallback"
         />
       )}
@@ -593,6 +684,34 @@ function FlowBlockNodeComponent({ data, selected }: NodeProps<FlowBlockRFNode>) 
         )}
 
         <div className="flow-block__badges-right">
+          {canJumpToCode && (
+            <button
+              type="button"
+              className="nodrag nopan flow-block__jump-btn"
+              data-action="jump-to-code"
+              onClick={handleJumpToCode}
+              title={`Open ${flowNode.file}:${flowNode.line} in VS Code editor`}
+              aria-label={`Jump to code for ${flowNode.label}`}
+            >
+              ↗
+            </button>
+          )}
+          {isCppPaired && (
+            <span
+              className="flow-block__cpp-badge"
+              title={`Paired declaration: ${flowNode.declarationFile}:${flowNode.declarationLine ?? 1}\nUSR: ${flowNode.usr}`}
+            >
+              H↔CPP
+            </span>
+          )}
+          {lensPillText && (
+            <span
+              className={`flow-block__lens-badge flow-block__lens-badge--${activeLens}`}
+              title={`Active lens (${activeLens}): ${lensPillText}`}
+            >
+              {lensPillText}
+            </span>
+          )}
           {isPlannedGhost && (
             <span className="flow-block__planned-badge" title="Planned ghost block">
               PLANNED
@@ -758,23 +877,27 @@ function FlowBlockNodeComponent({ data, selected }: NodeProps<FlowBlockRFNode>) 
         </div>
       )}
 
-      {/* Right-edge Output Port Handles (or fallback default source handle) */}
+      {/* Output Port Handles (or fallback default source handle) */}
       {visibleOutputs.length > 0 ? (
         visibleOutputs.map((port, idx) => (
           <Handle
             key={`out:${port.name}:${idx}`}
             id={`out:${port.name}`}
             type="source"
-            position={Position.Right}
+            position={handlePos.source}
             className="flow-handle flow-handle--out"
-            style={{ top: `${outputOffsets[idx] ?? 50}%` }}
+            style={
+              handlePos.isVertical
+                ? { left: `${outputOffsets[idx] ?? 50}%` }
+                : { top: `${outputOffsets[idx] ?? 50}%` }
+            }
             title={formatOutputPortTooltip(port)}
           />
         ))
       ) : (
         <Handle
           type="source"
-          position={Position.Right}
+          position={handlePos.source}
           className="flow-handle flow-handle--fallback"
         />
       )}

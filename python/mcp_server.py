@@ -22,12 +22,19 @@ if str(_THIS_DIR) not in sys.path:
     sys.path.insert(0, str(_THIS_DIR))
 
 from ast_analyzer import FlowAnalyzer  # noqa: E402
+from cpp_analyzer import CppFlowAnalyzer, is_cpp_target  # noqa: E402
 from blueprint_engine import (  # noqa: E402
     BLUEPRINT_FILENAME,
     load_blueprint,
     review_blueprint_against_graph,
     save_blueprint,
     verify_blueprint_against_graph,
+)
+from telemetry_lenses import (  # noqa: E402
+    RULES_FILENAME,
+    collect_git_telemetry,
+    evaluate_guardrails,
+    load_rules,
 )
 
 MCP_PROTOCOL_VERSION = "2024-11-05"
@@ -42,7 +49,9 @@ TOOLS_SPEC: List[Dict[str, Any]] = [
             "properties": {
                 "path": {"type": "string", "default": ".", "description": "Relative file or directory path inside workspace root."},
                 "depth": {"type": "integer", "default": 1, "minimum": 0, "description": "Maximum node nesting depth (0 = unlimited)."},
-                "follow_imports": {"type": "boolean", "default": False, "description": "Follow local Python imports when `path` is a file."},
+                "follow_imports": {"type": "boolean", "default": False, "description": "Follow local Python/C++ imports when `path` is a file."},
+                "include_guardrails": {"type": "boolean", "default": True, "description": "Evaluate `.blockdive.rules.json` guardrail rules if present."},
+                "include_git_telemetry": {"type": "boolean", "default": False, "description": "Attach Git churn and ownership telemetry if inside a git repository."},
             },
         },
     },
@@ -167,10 +176,13 @@ class BlockDiveMCPServer:
 
     def _resolve_in_root(self, raw_path: str) -> Path:
         raw = str(raw_path or ".").strip() or "."
+        if "\x00" in raw:
+            raise PermissionError(f"Invalid path (null byte): {raw!r}")
+        root_real = self.root.resolve()
         candidate = Path(raw)
-        resolved = candidate.resolve() if candidate.is_absolute() else (self.root / candidate).resolve()
+        resolved = candidate.resolve() if candidate.is_absolute() else (root_real / candidate).resolve()
         try:
-            resolved.relative_to(self.root)
+            resolved.relative_to(root_real)
         except ValueError as exc:
             raise PermissionError(f"Path escapes workspace root: {raw}") from exc
         if not resolved.exists():
@@ -182,12 +194,20 @@ class BlockDiveMCPServer:
 
     def _analyze(self, raw_path: str = ".", max_depth: int = 0, follow_imports: bool = False) -> Dict[str, Any]:
         target = self._resolve_in_root(raw_path)
-        analyzer = FlowAnalyzer(
-            root_file=target,
-            follow_imports=bool(follow_imports),
-            max_depth=max(0, int(max_depth)),
-            project_root=self.root,
-        )
+        if is_cpp_target(target):
+            analyzer: Any = CppFlowAnalyzer(
+                root_file=target,
+                follow_imports=bool(follow_imports),
+                max_depth=max(0, int(max_depth)),
+                project_root=self.root,
+            )
+        else:
+            analyzer = FlowAnalyzer(
+                root_file=target,
+                follow_imports=bool(follow_imports),
+                max_depth=max(0, int(max_depth)),
+                project_root=self.root,
+            )
         return analyzer.analyze()
 
     def _tool_get_overview(self, args: Dict[str, Any]) -> Dict[str, Any]:
@@ -196,6 +216,10 @@ class BlockDiveMCPServer:
             max_depth=max(0, int(args.get("depth", 1))),
             follow_imports=bool(args.get("follow_imports", False)),
         )
+        if bool(args.get("include_guardrails", True)) and (self.root / RULES_FILENAME).is_file():
+            evaluate_guardrails(graph, load_rules(self.root), repo_root=self.root)
+        if bool(args.get("include_git_telemetry", False)):
+            collect_git_telemetry(graph, self.root)
         by_id = _flatten_nodes(graph.get("nodes", []))
         nodes = [_compact_node(n) for n in by_id.values()]
         edges = [
@@ -207,15 +231,22 @@ class BlockDiveMCPServer:
                 "label": e.get("label"),
                 "weight": e.get("weight", 1),
                 "is_feedback": bool(e.get("is_feedback", False)),
+                **({"violation": e["violation"]} if "violation" in e else {}),
             }
             for e in graph.get("edges", [])
         ]
-        return {
+        result: Dict[str, Any] = {
+            "language": graph.get("language", "python"),
             "summary": graph.get("summary", {}),
             "diagnostics": graph.get("diagnostics", []),
             "nodes": nodes,
             "edges": edges,
         }
+        if "guardrails" in graph:
+            result["guardrails"] = graph["guardrails"]
+        if "telemetrySummary" in graph:
+            result["telemetrySummary"] = graph["telemetrySummary"]
+        return result
 
     def _tool_drill_into(self, args: Dict[str, Any]) -> Dict[str, Any]:
         node_id = str(args.get("node_id", "")).strip()

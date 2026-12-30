@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "language": "python",
-  "rootFile": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+  "rootFile": "<workspace-root>/tests/fixtures/etl_pipeline.py",
   "analyzedFiles": [
-    "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+    "<workspace-root>/tests/fixtures/etl_pipeline.py"
   ],
   "followImports": false,
   "maxDepthConfigured": 0,
@@ -17,7 +17,7 @@
       "subkind": "stdlib",
       "label": "__future__",
       "qualifiedName": "__future__",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 3,
       "endLine": 3,
       "col": 0,
@@ -48,7 +48,7 @@
       "subkind": "stdlib",
       "label": "argparse",
       "qualifiedName": "argparse",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 5,
       "endLine": 5,
       "col": 0,
@@ -79,7 +79,7 @@
       "subkind": "stdlib",
       "label": "csv",
       "qualifiedName": "csv",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 6,
       "endLine": 6,
       "col": 0,
@@ -110,7 +110,7 @@
       "subkind": "stdlib",
       "label": "json",
       "qualifiedName": "json",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 7,
       "endLine": 7,
       "col": 0,
@@ -141,7 +141,7 @@
       "subkind": "stdlib",
       "label": "logging",
       "qualifiedName": "logging",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 8,
       "endLine": 8,
       "col": 0,
@@ -172,7 +172,7 @@
       "subkind": "stdlib",
       "label": "sqlite3",
       "qualifiedName": "sqlite3",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 9,
       "endLine": 9,
       "col": 0,
@@ -203,7 +203,7 @@
       "subkind": "stdlib",
       "label": "pathlib",
       "qualifiedName": "pathlib",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 10,
       "endLine": 10,
       "col": 0,
@@ -234,7 +234,7 @@
       "subkind": "stdlib",
       "label": "typing",
       "qualifiedName": "typing",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 11,
       "endLine": 11,
       "col": 0,
@@ -265,7 +265,7 @@
       "subkind": "cli_arg",
       "label": "CLI Args (argparse)",
       "qualifiedName": "CLI Args (argparse)",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 18,
       "endLine": 18,
       "col": 13,
@@ -296,7 +296,7 @@
       "subkind": "file_read",
       "label": "File Read (csv_path)",
       "qualifiedName": "File Read (csv_path)",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 30,
       "endLine": 30,
       "col": 9,
@@ -327,7 +327,7 @@
       "subkind": "file_read",
       "label": "CSV Input",
       "qualifiedName": "CSV Input",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 31,
       "endLine": 31,
       "col": 20,
@@ -358,7 +358,7 @@
       "subkind": "file_read",
       "label": "File Read (config_path)",
       "qualifiedName": "File Read (config_path)",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 33,
       "endLine": 33,
       "col": 9,
@@ -389,7 +389,7 @@
       "subkind": "file_read",
       "label": "JSON Input",
       "qualifiedName": "JSON Input",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 34,
       "endLine": 34,
       "col": 17,
@@ -420,7 +420,7 @@
       "subkind": "file_read",
       "label": "File Read (log_path)",
       "qualifiedName": "File Read (log_path)",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 36,
       "endLine": 36,
       "col": 9,
@@ -451,7 +451,7 @@
       "subkind": "console_out",
       "label": "Logger Output",
       "qualifiedName": "Logger Output",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 62,
       "endLine": 62,
       "col": 12,
@@ -482,7 +482,7 @@
       "subkind": "db_read",
       "label": "DB Connection (str(db_path))",
       "qualifiedName": "DB Connection (str(db_path))",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 69,
       "endLine": 69,
       "col": 11,
@@ -513,7 +513,7 @@
       "subkind": "db_write",
       "label": "SQL Write (CREATE)",
       "qualifiedName": "SQL Write (CREATE)",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 72,
       "endLine": 75,
       "col": 8,
@@ -544,7 +544,7 @@
       "subkind": "db_write",
       "label": "SQL Write (INSERT)",
       "qualifiedName": "SQL Write (INSERT)",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 77,
       "endLine": 81,
       "col": 12,
@@ -575,7 +575,7 @@
       "subkind": "db_write",
       "label": "DB Commit",
       "qualifiedName": "DB Commit",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 82,
       "endLine": 82,
       "col": 8,
@@ -606,7 +606,7 @@
       "subkind": "file_write",
       "label": "File Write (summary_path)",
       "qualifiedName": "File Write (summary_path)",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 90,
       "endLine": 90,
       "col": 9,
@@ -637,7 +637,7 @@
       "subkind": "file_write",
       "label": "JSON Output",
       "qualifiedName": "JSON Output",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 91,
       "endLine": 91,
       "col": 8,
@@ -668,7 +668,7 @@
       "subkind": "console_out",
       "label": "Console Output",
       "qualifiedName": "Console Output",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 94,
       "endLine": 94,
       "col": 4,
@@ -699,7 +699,7 @@
       "subkind": null,
       "label": "etl_pipeline.py",
       "qualifiedName": "etl_pipeline.py",
-      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
       "line": 1,
       "endLine": 109,
       "col": 0,
@@ -774,7 +774,7 @@
           "subkind": "call_step",
           "label": "LOGGER = logging.getLogger('etl_pipeline')",
           "qualifiedName": "call#1",
-          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
           "line": 14,
           "endLine": 14,
           "col": 0,
@@ -807,7 +807,7 @@
           "subkind": null,
           "label": "parse_args",
           "qualifiedName": "parse_args",
-          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
           "line": 17,
           "endLine": 24,
           "col": 0,
@@ -856,7 +856,7 @@
               "subkind": "params",
               "label": "params(argv)",
               "qualifiedName": "parse_args.params",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 17,
               "endLine": 17,
               "col": 0,
@@ -893,7 +893,7 @@
               "subkind": "call_step",
               "label": "parser = argparse.ArgumentParser(descript...",
               "qualifiedName": "parse_args.call#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 18,
               "endLine": 18,
               "col": 4,
@@ -926,7 +926,7 @@
               "subkind": "call_step",
               "label": "parser.add_argument('--csv', type=Path, r...",
               "qualifiedName": "parse_args.call#2",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 19,
               "endLine": 19,
               "col": 4,
@@ -961,7 +961,7 @@
               "subkind": "call_step",
               "label": "parser.add_argument('--config', type=Path...",
               "qualifiedName": "parse_args.call#3",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 20,
               "endLine": 20,
               "col": 4,
@@ -996,7 +996,7 @@
               "subkind": "call_step",
               "label": "parser.add_argument('--events-log', type=...",
               "qualifiedName": "parse_args.call#4",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 21,
               "endLine": 21,
               "col": 4,
@@ -1031,7 +1031,7 @@
               "subkind": "call_step",
               "label": "parser.add_argument('--db', type=Path, re...",
               "qualifiedName": "parse_args.call#5",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 22,
               "endLine": 22,
               "col": 4,
@@ -1066,7 +1066,7 @@
               "subkind": "call_step",
               "label": "parser.add_argument('--summary', type=Pat...",
               "qualifiedName": "parse_args.call#6",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 23,
               "endLine": 23,
               "col": 4,
@@ -1101,7 +1101,7 @@
               "subkind": "return_step",
               "label": "return parser.parse_args(argv)",
               "qualifiedName": "parse_args.return#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 24,
               "endLine": 24,
               "col": 4,
@@ -1138,7 +1138,7 @@
           "subkind": null,
           "label": "load_sources",
           "qualifiedName": "load_sources",
-          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
           "line": 27,
           "endLine": 39,
           "col": 0,
@@ -1198,7 +1198,7 @@
               "subkind": "params",
               "label": "params(csv_path, config_path, log_path)",
               "qualifiedName": "load_sources.params",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 27,
               "endLine": 27,
               "col": 0,
@@ -1245,7 +1245,7 @@
               "subkind": "call_step",
               "label": "with open(csv_path, 'r', encoding='u...",
               "qualifiedName": "load_sources.with#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 30,
               "endLine": 30,
               "col": 4,
@@ -1278,7 +1278,7 @@
               "subkind": "call_step",
               "label": "rows = list(csv.DictReader(csv_fh))",
               "qualifiedName": "load_sources.call#2",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 31,
               "endLine": 31,
               "col": 8,
@@ -1312,7 +1312,7 @@
               "subkind": "call_step",
               "label": "with open(config_path, 'r', encoding...",
               "qualifiedName": "load_sources.with#3",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 33,
               "endLine": 33,
               "col": 4,
@@ -1345,7 +1345,7 @@
               "subkind": "call_step",
               "label": "config = json.load(cfg_fh)",
               "qualifiedName": "load_sources.call#4",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 34,
               "endLine": 34,
               "col": 8,
@@ -1378,7 +1378,7 @@
               "subkind": "call_step",
               "label": "with open(log_path, 'r', encoding='u...",
               "qualifiedName": "load_sources.with#5",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 36,
               "endLine": 36,
               "col": 4,
@@ -1411,7 +1411,7 @@
               "subkind": "call_step",
               "label": "log_lines = [line.strip() for line in log...",
               "qualifiedName": "load_sources.call#6",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 37,
               "endLine": 37,
               "col": 8,
@@ -1446,7 +1446,7 @@
               "subkind": "return_step",
               "label": "return (rows, config, log_lines)",
               "qualifiedName": "load_sources.return#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 39,
               "endLine": 39,
               "col": 4,
@@ -1479,7 +1479,7 @@
           "subkind": null,
           "label": "transform_records",
           "qualifiedName": "transform_records",
-          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
           "line": 42,
           "endLine": 63,
           "col": 0,
@@ -1548,7 +1548,7 @@
               "subkind": "params",
               "label": "params(rows, config, log_lines)",
               "qualifiedName": "transform_records.params",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 42,
               "endLine": 42,
               "col": 0,
@@ -1595,7 +1595,7 @@
               "subkind": "call_step",
               "label": "scale = float(config.get('scale', 1.0))",
               "qualifiedName": "transform_records.call#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 47,
               "endLine": 47,
               "col": 4,
@@ -1631,7 +1631,7 @@
               "subkind": "compute_group",
               "label": "compute: transformed",
               "qualifiedName": "transform_records.compute#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 48,
               "endLine": 48,
               "col": 4,
@@ -1662,7 +1662,7 @@
               "subkind": "loop",
               "label": "for (idx, row) in enumerate(rows)",
               "qualifiedName": "transform_records.loop#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 49,
               "endLine": 62,
               "col": 4,
@@ -1707,7 +1707,7 @@
                   "subkind": "try_block",
                   "label": "try / except",
                   "qualifiedName": "transform_records.try#1",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 50,
                   "endLine": 62,
                   "col": 8,
@@ -1751,7 +1751,7 @@
                       "subkind": "call_step",
                       "label": "raw_value = float(row.get('amount', '0'))",
                       "qualifiedName": "transform_records.call#1",
-                      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                       "line": 51,
                       "endLine": 51,
                       "col": 12,
@@ -1787,7 +1787,7 @@
                       "subkind": "call_step",
                       "label": "category = row.get('category', 'unknown')...",
                       "qualifiedName": "transform_records.call#2",
-                      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                       "line": 52,
                       "endLine": 52,
                       "col": 12,
@@ -1826,7 +1826,7 @@
                       "subkind": "call_step",
                       "label": "transformed.append({'record_id': row.get(...",
                       "qualifiedName": "transform_records.call#3",
-                      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                       "line": 53,
                       "endLine": 60,
                       "col": 12,
@@ -1865,7 +1865,7 @@
                       "subkind": "call_step",
                       "label": "LOGGER.warning('Skipping malformed row %s...",
                       "qualifiedName": "transform_records.call#4",
-                      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                       "line": 62,
                       "endLine": 62,
                       "col": 12,
@@ -1902,7 +1902,7 @@
               "subkind": "return_step",
               "label": "return transformed",
               "qualifiedName": "transform_records.return#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 63,
               "endLine": 63,
               "col": 4,
@@ -1935,7 +1935,7 @@
           "subkind": null,
           "label": "write_outputs",
           "qualifiedName": "write_outputs",
-          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
           "line": 66,
           "endLine": 95,
           "col": 0,
@@ -2002,7 +2002,7 @@
               "subkind": "params",
               "label": "params(db_path, summary_path, records)",
               "qualifiedName": "write_outputs.params",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 66,
               "endLine": 66,
               "col": 0,
@@ -2049,7 +2049,7 @@
               "subkind": "call_step",
               "label": "conn = sqlite3.connect(str(db_path))",
               "qualifiedName": "write_outputs.call#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 69,
               "endLine": 69,
               "col": 4,
@@ -2083,7 +2083,7 @@
               "subkind": "try_block",
               "label": "try / except",
               "qualifiedName": "write_outputs.try#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 70,
               "endLine": 84,
               "col": 4,
@@ -2121,7 +2121,7 @@
                   "subkind": "call_step",
                   "label": "cursor = conn.cursor()",
                   "qualifiedName": "write_outputs.call#1",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 71,
                   "endLine": 71,
                   "col": 8,
@@ -2156,7 +2156,7 @@
                   "subkind": "call_step",
                   "label": "cursor.execute('CREATE TABLE IF NOT EXIST...",
                   "qualifiedName": "write_outputs.call#2",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 72,
                   "endLine": 75,
                   "col": 8,
@@ -2189,7 +2189,7 @@
                   "subkind": "loop",
                   "label": "for rec in records",
                   "qualifiedName": "write_outputs.loop#1",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 76,
                   "endLine": 81,
                   "col": 8,
@@ -2221,7 +2221,7 @@
                       "subkind": "call_step",
                       "label": "cursor.execute('INSERT INTO etl_records (...",
                       "qualifiedName": "write_outputs.call#1",
-                      "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                      "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                       "line": 77,
                       "endLine": 81,
                       "col": 12,
@@ -2256,7 +2256,7 @@
                   "subkind": "call_step",
                   "label": "conn.commit()",
                   "qualifiedName": "write_outputs.call#3",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 82,
                   "endLine": 82,
                   "col": 8,
@@ -2289,7 +2289,7 @@
                   "subkind": "call_step",
                   "label": "conn.close()",
                   "qualifiedName": "write_outputs.call#4",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 84,
                   "endLine": 84,
                   "col": 8,
@@ -2326,7 +2326,7 @@
               "subkind": "compute_group",
               "label": "compute: summary",
               "qualifiedName": "write_outputs.compute#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 86,
               "endLine": 89,
               "col": 4,
@@ -2357,7 +2357,7 @@
               "subkind": "call_step",
               "label": "with open(summary_path, 'w', encodin...",
               "qualifiedName": "write_outputs.with#2",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 90,
               "endLine": 90,
               "col": 4,
@@ -2390,7 +2390,7 @@
               "subkind": "call_step",
               "label": "json.dump(summary, out_fh, indent=2)",
               "qualifiedName": "write_outputs.call#3",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 91,
               "endLine": 91,
               "col": 8,
@@ -2423,7 +2423,7 @@
               "subkind": "call_step",
               "label": "LOGGER.info('Persisted %d records to %s',...",
               "qualifiedName": "write_outputs.call#4",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 93,
               "endLine": 93,
               "col": 4,
@@ -2457,7 +2457,7 @@
               "subkind": "call_step",
               "label": "print(f'ETL completed: {len(records)} rec...",
               "qualifiedName": "write_outputs.call#5",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 94,
               "endLine": 94,
               "col": 4,
@@ -2491,7 +2491,7 @@
               "subkind": "return_step",
               "label": "return summary",
               "qualifiedName": "write_outputs.return#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 95,
               "endLine": 95,
               "col": 4,
@@ -2524,7 +2524,7 @@
           "subkind": "decision",
           "label": "if __name__ == '__main__'",
           "qualifiedName": "decision#1",
-          "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+          "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
           "line": 98,
           "endLine": 109,
           "col": 0,
@@ -2561,7 +2561,7 @@
               "subkind": "call_step",
               "label": "logging.basicConfig(level=logging.INFO)",
               "qualifiedName": "call#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 99,
               "endLine": 99,
               "col": 4,
@@ -2594,7 +2594,7 @@
               "subkind": "call_step",
               "label": "cli_args = parse_args()",
               "qualifiedName": "call#2",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 100,
               "endLine": 100,
               "col": 4,
@@ -2627,7 +2627,7 @@
               "subkind": "try_block",
               "label": "try / except",
               "qualifiedName": "try#1",
-              "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+              "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
               "line": 101,
               "endLine": 109,
               "col": 4,
@@ -2662,7 +2662,7 @@
                   "subkind": "call_step",
                   "label": "raw_rows, cfg_data, raw_logs = load_sourc...",
                   "qualifiedName": "call#1",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 102,
                   "endLine": 104,
                   "col": 8,
@@ -2695,7 +2695,7 @@
                   "subkind": "call_step",
                   "label": "clean_records = transform_records(raw_row...",
                   "qualifiedName": "call#2",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 105,
                   "endLine": 105,
                   "col": 8,
@@ -2728,7 +2728,7 @@
                   "subkind": "call_step",
                   "label": "write_outputs(cli_args.db, cli_args.summa...",
                   "qualifiedName": "call#3",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 106,
                   "endLine": 106,
                   "col": 8,
@@ -2761,7 +2761,7 @@
                   "subkind": "call_step",
                   "label": "LOGGER.error('ETL execution failed: %s', ...",
                   "qualifiedName": "call#4",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 108,
                   "endLine": 108,
                   "col": 8,
@@ -2794,7 +2794,7 @@
                   "subkind": "return_step",
                   "label": "raise",
                   "qualifiedName": "return#1",
-                  "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+                  "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
                   "line": 109,
                   "endLine": 109,
                   "col": 8,
@@ -2836,7 +2836,7 @@
       "weight": 1,
       "metadata": {
         "line": 3,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "__future__.annotations"
       }
     },
@@ -2850,7 +2850,7 @@
       "weight": 1,
       "metadata": {
         "line": 5,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "argparse"
       }
     },
@@ -2864,7 +2864,7 @@
       "weight": 1,
       "metadata": {
         "line": 6,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "csv"
       }
     },
@@ -2878,7 +2878,7 @@
       "weight": 1,
       "metadata": {
         "line": 7,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "json"
       }
     },
@@ -2892,7 +2892,7 @@
       "weight": 1,
       "metadata": {
         "line": 8,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "logging"
       }
     },
@@ -2906,7 +2906,7 @@
       "weight": 1,
       "metadata": {
         "line": 9,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "sqlite3"
       }
     },
@@ -2920,7 +2920,7 @@
       "weight": 1,
       "metadata": {
         "line": 10,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "pathlib.Path"
       }
     },
@@ -2934,7 +2934,7 @@
       "weight": 1,
       "metadata": {
         "line": 11,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "typing.Any"
       }
     },
@@ -2948,7 +2948,7 @@
       "weight": 1,
       "metadata": {
         "line": 14,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "logging.getLogger"
       }
     },
@@ -2962,7 +2962,7 @@
       "weight": 1,
       "metadata": {
         "line": 18,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "argparse.ArgumentParser"
       }
     },
@@ -2976,7 +2976,7 @@
       "weight": 1,
       "metadata": {
         "line": 18,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "cli_arg"
       }
     },
@@ -2990,7 +2990,7 @@
       "weight": 1,
       "metadata": {
         "line": 19,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3003,7 +3003,7 @@
       "weight": 1,
       "metadata": {
         "line": 20,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3016,7 +3016,7 @@
       "weight": 1,
       "metadata": {
         "line": 21,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3029,7 +3029,7 @@
       "weight": 1,
       "metadata": {
         "line": 22,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3042,7 +3042,7 @@
       "weight": 1,
       "metadata": {
         "line": 23,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3055,7 +3055,7 @@
       "weight": 1,
       "metadata": {
         "line": 24,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3068,7 +3068,7 @@
       "weight": 1,
       "metadata": {
         "line": 17,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3081,7 +3081,7 @@
       "weight": 1,
       "metadata": {
         "line": 30,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "file_read"
       }
     },
@@ -3095,7 +3095,7 @@
       "weight": 1,
       "metadata": {
         "line": 31,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "csv.DictReader"
       }
     },
@@ -3109,7 +3109,7 @@
       "weight": 1,
       "metadata": {
         "line": 31,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "file_read"
       }
     },
@@ -3123,7 +3123,7 @@
       "weight": 1,
       "metadata": {
         "line": 31,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3136,7 +3136,7 @@
       "weight": 1,
       "metadata": {
         "line": 33,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "file_read"
       }
     },
@@ -3150,7 +3150,7 @@
       "weight": 1,
       "metadata": {
         "line": 33,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3163,7 +3163,7 @@
       "weight": 1,
       "metadata": {
         "line": 34,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "json.load"
       }
     },
@@ -3177,7 +3177,7 @@
       "weight": 1,
       "metadata": {
         "line": 34,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "file_read"
       }
     },
@@ -3191,7 +3191,7 @@
       "weight": 1,
       "metadata": {
         "line": 34,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3204,7 +3204,7 @@
       "weight": 1,
       "metadata": {
         "line": 36,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "file_read"
       }
     },
@@ -3218,7 +3218,7 @@
       "weight": 1,
       "metadata": {
         "line": 36,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3231,7 +3231,7 @@
       "weight": 1,
       "metadata": {
         "line": 37,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3244,7 +3244,7 @@
       "weight": 1,
       "metadata": {
         "line": 39,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3257,7 +3257,7 @@
       "weight": 1,
       "metadata": {
         "line": 27,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3270,7 +3270,7 @@
       "weight": 1,
       "metadata": {
         "line": 48,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3283,7 +3283,7 @@
       "weight": 1,
       "metadata": {
         "line": 52,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3296,7 +3296,7 @@
       "weight": 1,
       "metadata": {
         "line": 53,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3309,7 +3309,7 @@
       "weight": 1,
       "metadata": {
         "line": 51,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "branch": "try"
       }
     },
@@ -3323,7 +3323,7 @@
       "weight": 1,
       "metadata": {
         "line": 62,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "console_out"
       }
     },
@@ -3337,7 +3337,7 @@
       "weight": 1,
       "metadata": {
         "line": 62,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "branch": "except"
       }
     },
@@ -3351,7 +3351,7 @@
       "weight": 1,
       "metadata": {
         "line": 50,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "branch": "loop"
       }
     },
@@ -3365,7 +3365,7 @@
       "weight": 1,
       "metadata": {
         "line": 49,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3378,7 +3378,7 @@
       "weight": 1,
       "metadata": {
         "line": 63,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3391,7 +3391,7 @@
       "weight": 1,
       "metadata": {
         "line": 42,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3404,7 +3404,7 @@
       "weight": 1,
       "metadata": {
         "line": 69,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "sqlite3.connect"
       }
     },
@@ -3418,7 +3418,7 @@
       "weight": 1,
       "metadata": {
         "line": 69,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "db_read"
       }
     },
@@ -3432,7 +3432,7 @@
       "weight": 1,
       "metadata": {
         "line": 72,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "db_write"
       }
     },
@@ -3446,7 +3446,7 @@
       "weight": 1,
       "metadata": {
         "line": 72,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3459,7 +3459,7 @@
       "weight": 1,
       "metadata": {
         "line": 77,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "db_write"
       }
     },
@@ -3473,7 +3473,7 @@
       "weight": 1,
       "metadata": {
         "line": 77,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "branch": "loop"
       }
     },
@@ -3487,7 +3487,7 @@
       "weight": 1,
       "metadata": {
         "line": 76,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3500,7 +3500,7 @@
       "weight": 1,
       "metadata": {
         "line": 82,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "db_write"
       }
     },
@@ -3514,7 +3514,7 @@
       "weight": 1,
       "metadata": {
         "line": 82,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3527,7 +3527,7 @@
       "weight": 1,
       "metadata": {
         "line": 71,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "branch": "try"
       }
     },
@@ -3541,7 +3541,7 @@
       "weight": 1,
       "metadata": {
         "line": 84,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "branch": "finally"
       }
     },
@@ -3555,7 +3555,7 @@
       "weight": 1,
       "metadata": {
         "line": 70,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3568,7 +3568,7 @@
       "weight": 1,
       "metadata": {
         "line": 86,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3581,7 +3581,7 @@
       "weight": 1,
       "metadata": {
         "line": 90,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "file_write"
       }
     },
@@ -3595,7 +3595,7 @@
       "weight": 1,
       "metadata": {
         "line": 90,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3608,7 +3608,7 @@
       "weight": 1,
       "metadata": {
         "line": 91,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "json.dump"
       }
     },
@@ -3622,7 +3622,7 @@
       "weight": 1,
       "metadata": {
         "line": 91,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "file_write"
       }
     },
@@ -3636,7 +3636,7 @@
       "weight": 1,
       "metadata": {
         "line": 91,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3649,7 +3649,7 @@
       "weight": 1,
       "metadata": {
         "line": 93,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "console_out"
       }
     },
@@ -3663,7 +3663,7 @@
       "weight": 1,
       "metadata": {
         "line": 93,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3676,7 +3676,7 @@
       "weight": 1,
       "metadata": {
         "line": 94,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "console_out"
       }
     },
@@ -3690,7 +3690,7 @@
       "weight": 1,
       "metadata": {
         "line": 94,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3703,7 +3703,7 @@
       "weight": 1,
       "metadata": {
         "line": 95,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3716,7 +3716,7 @@
       "weight": 1,
       "metadata": {
         "line": 66,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3729,7 +3729,7 @@
       "weight": 1,
       "metadata": {
         "line": 99,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "symbol": "logging.basicConfig"
       }
     },
@@ -3743,7 +3743,7 @@
       "weight": 1,
       "metadata": {
         "line": 100,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3756,7 +3756,7 @@
       "weight": 1,
       "metadata": {
         "line": 105,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3769,7 +3769,7 @@
       "weight": 1,
       "metadata": {
         "line": 106,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3782,7 +3782,7 @@
       "weight": 1,
       "metadata": {
         "line": 102,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "branch": "try"
       }
     },
@@ -3796,7 +3796,7 @@
       "weight": 1,
       "metadata": {
         "line": 108,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "boundary": "console_out"
       }
     },
@@ -3810,7 +3810,7 @@
       "weight": 1,
       "metadata": {
         "line": 109,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3823,7 +3823,7 @@
       "weight": 1,
       "metadata": {
         "line": 108,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "branch": "except"
       }
     },
@@ -3837,7 +3837,7 @@
       "weight": 1,
       "metadata": {
         "line": 101,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3850,7 +3850,7 @@
       "weight": 1,
       "metadata": {
         "line": 99,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "branch": "then"
       }
     },
@@ -3864,7 +3864,7 @@
       "weight": 1,
       "metadata": {
         "line": 98,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py"
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py"
       }
     },
     {
@@ -3877,7 +3877,7 @@
       "weight": 1,
       "metadata": {
         "line": 100,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "callee": "parse_args"
       }
     },
@@ -3891,7 +3891,7 @@
       "weight": 1,
       "metadata": {
         "line": 102,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "callee": "load_sources"
       }
     },
@@ -3905,7 +3905,7 @@
       "weight": 1,
       "metadata": {
         "line": 105,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "callee": "transform_records"
       }
     },
@@ -3919,7 +3919,7 @@
       "weight": 1,
       "metadata": {
         "line": 106,
-        "file": "C:/Users/45301/OneDrive/Skrivebord/projects/code_flow_explorer/tests/fixtures/etl_pipeline.py",
+        "file": "<workspace-root>/tests/fixtures/etl_pipeline.py",
         "callee": "write_outputs"
       }
     }

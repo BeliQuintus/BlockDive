@@ -75,15 +75,23 @@ export function FlowCanvas({
   const dismissedDiffNodeIds = useFlowStore((s) => s.dismissedDiffNodeIds);
   const designMode = useFlowStore((s) => s.designMode);
   const blueprint = useFlowStore((s) => s.blueprint);
+  const layoutDirection = useFlowStore((s) => s.layoutDirection);
+  const layoutSpacing = useFlowStore((s) => s.layoutSpacing);
+  const visibleKinds = useFlowStore((s) => s.visibleKinds);
+  const navigationEpoch = useFlowStore((s) => s.navigationEpoch);
 
   const setNodePosition = useFlowStore((s) => s.setNodePosition);
   const saveViewport = useFlowStore((s) => s.saveViewport);
   const getViewport = useFlowStore((s) => s.getViewport);
   const selectNode = useFlowStore((s) => s.selectNode);
+  const selectEdge = useFlowStore((s) => s.selectEdge);
+  const resetEdgeOffset = useFlowStore((s) => s.resetEdgeOffset);
   const setHoveredNode = useFlowStore((s) => s.setHoveredNode);
   const setHoveredEdge = useFlowStore((s) => s.setHoveredEdge);
   const drillInto = useFlowStore((s) => s.drillInto);
   const addPlannedEdge = useFlowStore((s) => s.addPlannedEdge);
+  const deleteGhostBlock = useFlowStore((s) => s.deleteGhostBlock);
+  const deletePlannedEdge = useFlowStore((s) => s.deletePlannedEdge);
 
   const [baseNodes, setBaseNodes] = useState<FlowCanvasNode[]>([]);
   const [rfNodes, setRfNodes] = useState<FlowCanvasNode[]>([]);
@@ -93,7 +101,10 @@ export function FlowCanvas({
 
   const rfInstanceRef = useRef<ReactFlowInstance<FlowCanvasNode, FlowCanvasEdge> | null>(null);
   const [rfReady, setRfReady] = useState(false);
-  const lastFittedLayerRef = useRef<string | null>(null);
+  const layoutSeqRef = useRef(0);
+  const lastFittedEpochRef = useRef<number>(-1);
+  const lastDirectionRef = useRef(layoutDirection);
+  const lastFittedHorizonRef = useRef(depthHorizon);
 
   const layerKey = layerKeyOf(activeLayerId);
   const layerOverrides = layoutOverrides[layerKey];
@@ -122,6 +133,7 @@ export function FlowCanvas({
       diffChangesOnly,
       strictContracts,
       blueprint,
+      visibleKinds,
       isolation: isolation.active
         ? {
             active: true,
@@ -144,15 +156,18 @@ export function FlowCanvas({
     diffChangesOnly,
     strictContracts,
     blueprint,
+    visibleKinds,
     isolation,
     isolationFullChain,
     isolationMode,
     expandLargeLayer,
   ]);
 
-  // Run Web Worker ELK layout when projected layer or manual node sizes change
+  // Run Web Worker ELK layout unconditionally on every level/depth/direction/spacing change
+  // with a monotonic request ID so stale async layouts can never overwrite newer navigation state.
   useEffect(() => {
     let cancelled = false;
+    const reqId = ++layoutSeqRef.current;
     setLayoutError(null);
 
     const sizeOnlyOverrides = Object.fromEntries(
@@ -161,15 +176,39 @@ export function FlowCanvas({
         .map(([id, entry]) => [id, { width: entry.width, height: entry.height }])
     );
 
-    computeElkLayoutAsync(projected, sizeOnlyOverrides, { edgeType: 'flowEdge' })
+    computeElkLayoutAsync(projected, sizeOnlyOverrides, {
+      edgeType: 'flowEdge',
+      layoutDirection,
+      layoutSpacing,
+    })
       .then((result) => {
-        if (!cancelled) {
-          setBaseNodes(result.nodes);
-          setRfEdges(result.edges);
+        if (cancelled || reqId !== layoutSeqRef.current) {
+          return;
+        }
+        setBaseNodes(result.nodes);
+        setRfEdges(result.edges);
+
+        const epochChanged = lastFittedEpochRef.current !== navigationEpoch;
+        const directionChanged = lastDirectionRef.current !== layoutDirection;
+        const horizonChanged = lastFittedHorizonRef.current !== depthHorizon;
+        if (epochChanged || directionChanged || horizonChanged) {
+          lastFittedEpochRef.current = navigationEpoch;
+          lastDirectionRef.current = layoutDirection;
+          lastFittedHorizonRef.current = depthHorizon;
+          const saved = !directionChanged && !horizonChanged ? getViewport(activeLayerId) : undefined;
+          requestAnimationFrame(() => {
+            const instance = rfInstanceRef.current;
+            if (!instance || result.nodes.length === 0) return;
+            if (saved) {
+              void instance.setViewport(saved, { duration: 0 });
+            } else {
+              void instance.fitView({ padding: 0.16, duration: 180 });
+            }
+          });
         }
       })
       .catch((err: unknown) => {
-        if (!cancelled && !isLayoutCancelledError(err)) {
+        if (!cancelled && reqId === layoutSeqRef.current && !isLayoutCancelledError(err)) {
           setLayoutError(err instanceof Error ? err.message : String(err));
         }
       });
@@ -179,7 +218,7 @@ export function FlowCanvas({
     };
     // `sizeSignature` captures all size-related changes in `layerOverrides`
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projected, sizeSignature]);
+  }, [projected, sizeSignature, layoutDirection, layoutSpacing, navigationEpoch, depthHorizon, activeLayerId, getViewport]);
 
   // Precompute neighbor IDs per node for hover dimming in FlowBlockNode
   const connectedByNodeId = useMemo(() => {
@@ -226,24 +265,22 @@ export function FlowCanvas({
     });
   }, [baseNodes, layerOverrides, selectedNodeId, connectedByNodeId]);
 
-  // Restore saved viewport for active layer, or fitView when entering a new layer
+  // Ensure initial mount fits once React Flow instance is ready
   useEffect(() => {
     const instance = rfInstanceRef.current;
     if (!rfReady || !instance || baseNodes.length === 0) {
       return;
     }
-    if (lastFittedLayerRef.current === layerKey) {
-      return;
+    if (lastFittedEpochRef.current < 0) {
+      lastFittedEpochRef.current = navigationEpoch;
+      const saved = getViewport(activeLayerId);
+      if (saved) {
+        void instance.setViewport(saved, { duration: 0 });
+      } else {
+        void instance.fitView({ padding: 0.16, duration: 0 });
+      }
     }
-    lastFittedLayerRef.current = layerKey;
-
-    const saved = getViewport(activeLayerId);
-    if (saved) {
-      void instance.setViewport(saved, { duration: 0 });
-    } else {
-      void instance.fitView({ padding: 0.16, duration: 0 });
-    }
-  }, [rfReady, activeLayerId, layerKey, baseNodes, getViewport]);
+  }, [rfReady, activeLayerId, baseNodes, navigationEpoch, getViewport]);
 
   // Fit current layer on explicit keyboard shortcut (`F`)
   useEffect(() => {
@@ -256,8 +293,68 @@ export function FlowCanvas({
     }
   }, [fitTrigger]);
 
-  const handleNodesChange = useCallback((changes: NodeChange<FlowCanvasNode>[]) => {
-    setRfNodes((prev) => applyNodeChanges(changes, prev));
+  const handleNodesChange = useCallback(
+    (changes: NodeChange<FlowCanvasNode>[]) => {
+      const ghostIds = new Set(useFlowStore.getState().blueprint.ghostBlocks.map((g) => g.id));
+      const allowedChanges: NodeChange<FlowCanvasNode>[] = [];
+      for (const ch of changes) {
+        if (ch.type === 'remove') {
+          if (ghostIds.has(ch.id)) {
+            deleteGhostBlock(ch.id);
+            allowedChanges.push(ch);
+          }
+          // Ignore React Flow 'remove' for real (non-ghost) code nodes so store stays in sync
+          continue;
+        }
+        allowedChanges.push(ch);
+      }
+      if (allowedChanges.length > 0) {
+        setRfNodes((prev) => applyNodeChanges(allowedChanges, prev));
+      }
+    },
+    [deleteGhostBlock]
+  );
+
+  const handleEdgesDelete = useCallback(
+    (edges: FlowCanvasEdge[]) => {
+      const plannedIds = new Set(useFlowStore.getState().blueprint.plannedEdges.map((e) => e.id));
+      for (const edge of edges) {
+        if (plannedIds.has(edge.id)) {
+          deletePlannedEdge(edge.id);
+        }
+      }
+    },
+    [deletePlannedEdge]
+  );
+
+  // Intercept Delete/Backspace in capture phase when a planned ghost block is selected
+  // so App.tsx's Backspace -> navigateUp() does not hijack planned-block deletion.
+  useEffect(() => {
+    const onKeyDownCapture = (event: KeyboardEvent) => {
+      if (event.key !== 'Delete' && event.key !== 'Backspace') {
+        return;
+      }
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const state = useFlowStore.getState();
+      const selId = state.selectedNodeId;
+      if (!selId) return;
+      if (state.blueprint.ghostBlocks.some((g) => g.id === selId)) {
+        event.preventDefault();
+        event.stopPropagation();
+        state.deleteGhostBlock(selId);
+      }
+    };
+    window.addEventListener('keydown', onKeyDownCapture, true);
+    return () => window.removeEventListener('keydown', onKeyDownCapture, true);
   }, []);
 
   const handleConnect = useCallback(
@@ -347,18 +444,32 @@ export function FlowCanvas({
           setRfReady(true);
         }}
         onNodesChange={handleNodesChange}
+        onEdgesDelete={handleEdgesDelete}
+        deleteKeyCode={['Delete', 'Backspace']}
         onConnect={designMode ? handleConnect : undefined}
         onNodeDragStop={handleNodeDragStop}
         onNodeDoubleClick={handleNodeDoubleClick}
         onSelectionChange={handleSelectionChange}
         onMoveEnd={handleMoveEnd}
-        onNodeClick={(_event, node) => selectNode(node.id)}
+        onNodeClick={(_event, node) => {
+          selectEdge(null);
+          selectNode(node.id);
+        }}
+        onEdgeClick={(_event, edge) => {
+          if (!designMode) {
+            selectEdge(edge.id);
+          }
+        }}
+        onEdgeDoubleClick={(_event, edge) => {
+          resetEdgeOffset(edge.id);
+        }}
         onNodeMouseEnter={(_event, node) => setHoveredNode(node.id)}
         onNodeMouseLeave={() => setHoveredNode(null)}
         onEdgeMouseEnter={(_event, edge) => setHoveredEdge(edge.id)}
         onEdgeMouseLeave={() => setHoveredEdge(null)}
         onPaneClick={() => {
           selectNode(null);
+          selectEdge(null);
           setHoveredNode(null);
           setHoveredEdge(null);
         }}

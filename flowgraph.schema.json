@@ -64,6 +64,15 @@
     "diffSummary": {
       "$ref": "#/$defs/DiffSummary"
     },
+    "guardrails": {
+      "$ref": "#/$defs/GuardrailsSummary"
+    },
+    "telemetrySummary": {
+      "$ref": "#/$defs/TelemetrySummary"
+    },
+    "prDiffMeta": {
+      "$ref": "#/$defs/PrDiffMeta"
+    },
     "nodes": {
       "type": "array",
       "items": {
@@ -440,6 +449,20 @@
         },
         "diff": {
           "$ref": "#/$defs/NodeDiff"
+        },
+        "usr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declarationFile": {
+          "type": "string"
+        },
+        "declarationLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "telemetry": {
+          "$ref": "#/$defs/NodeTelemetry"
         }
       },
       "allOf": [
@@ -536,6 +559,13 @@
         "diffStatus": {
           "type": "string",
           "enum": ["unchanged", "added", "deleted"]
+        },
+        "violation": {
+          "$ref": "#/$defs/RuleViolation"
+        },
+        "runtimeCount": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     },
@@ -626,6 +656,101 @@
         "hasChanges": {
           "type": "boolean"
         }
+      }
+    },
+    "RuleViolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ruleId", "severity", "message", "fromPattern", "toPattern"],
+      "properties": {
+        "ruleId": { "type": "string", "minLength": 1 },
+        "severity": { "type": "string", "enum": ["error", "warning"] },
+        "message": { "type": "string" },
+        "fromPattern": { "type": "string" },
+        "toPattern": { "type": "string" }
+      }
+    },
+    "GitChurnTelemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commits", "linesAdded", "linesDeleted", "churnScore", "primaryAuthor", "lastModified", "authorCount"],
+      "properties": {
+        "commits": { "type": "integer", "minimum": 0 },
+        "linesAdded": { "type": "integer", "minimum": 0 },
+        "linesDeleted": { "type": "integer", "minimum": 0 },
+        "churnScore": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "primaryAuthor": { "type": "string" },
+        "lastModified": { "type": "string" },
+        "authorCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "RuntimeTelemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hitCount", "totalMs", "avgMs", "heatScore"],
+      "properties": {
+        "hitCount": { "type": "integer", "minimum": 0 },
+        "totalMs": { "type": "number", "minimum": 0.0 },
+        "avgMs": { "type": "number", "minimum": 0.0 },
+        "heatScore": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "NodeTelemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "git": { "$ref": "#/$defs/GitChurnTelemetry" },
+        "runtime": { "$ref": "#/$defs/RuntimeTelemetry" }
+      }
+    },
+    "GuardrailsSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ruleCount", "violationCount", "errorCount", "warningCount", "rulesFile"],
+      "properties": {
+        "ruleCount": { "type": "integer", "minimum": 0 },
+        "violationCount": { "type": "integer", "minimum": 0 },
+        "errorCount": { "type": "integer", "minimum": 0 },
+        "warningCount": { "type": "integer", "minimum": 0 },
+        "rulesFile": { "type": "string" }
+      }
+    },
+    "TelemetrySummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "git": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commitsScanned", "filesWithHistory", "topAuthors"],
+          "properties": {
+            "commitsScanned": { "type": "integer", "minimum": 0 },
+            "filesWithHistory": { "type": "integer", "minimum": 0 },
+            "topAuthors": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "totalCalls", "matchedNodes", "maxHitCount"],
+          "properties": {
+            "source": { "type": "string" },
+            "totalCalls": { "type": "integer", "minimum": 0 },
+            "matchedNodes": { "type": "integer", "minimum": 0 },
+            "maxHitCount": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "PrDiffMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseRef", "headRef", "repoRoot", "generatedAt"],
+      "properties": {
+        "baseRef": { "type": "string" },
+        "headRef": { "type": "string" },
+        "repoRoot": { "type": "string" },
+        "generatedAt": { "type": "string" }
       }
     }
   }

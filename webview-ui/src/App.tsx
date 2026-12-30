@@ -6,6 +6,7 @@ import { DesignModeToolbar } from './components/DesignModeToolbar';
 import { DiagnosticsDrawer } from './components/DiagnosticsDrawer';
 import { DiffToolbarBanner } from './components/DiffToolbarBanner';
 import { FlowCanvas } from './components/FlowCanvas';
+import { LensesDrawer } from './components/LensesDrawer';
 import { QuickSearchModal } from './components/QuickSearchModal';
 import { SideBySideDiffCanvas } from './components/SideBySideDiffCanvas';
 import { ToolbarControls } from './components/ToolbarControls';
@@ -14,9 +15,11 @@ import { useFlowStore } from './store/useFlowStore';
 import sampleFixture from './fixtures/etl_pipeline.flowgraph.json';
 import type {
   AgentSuggestion,
+  ArchRulesConfig,
   BlockDiveBlueprint,
   BlockDiveLayoutFile,
   BlueprintVerificationReport,
+  FileSourcePayload,
   FlowGraph,
   HostStateMeta,
 } from './types';
@@ -61,6 +64,9 @@ export function App() {
   const setBlueprintVerification = useFlowStore((s) => s.setBlueprintVerification);
   const setBlueprintDrawerOpen = useFlowStore((s) => s.setBlueprintDrawerOpen);
   const setBlueprintDrawerTab = useFlowStore((s) => s.setBlueprintDrawerTab);
+  const setGuardrailRules = useFlowStore((s) => s.setGuardrailRules);
+  const setFileSourceLoaded = useFlowStore((s) => s.setFileSourceLoaded);
+  const setFileSourceError = useFlowStore((s) => s.setFileSourceError);
 
   const canvasContainerRef = useRef<HTMLDivElement | null>(null);
   const [fitTrigger, setFitTrigger] = useState(0);
@@ -118,6 +124,17 @@ export function App() {
         .catch(() => {
           // Non-fatal if no .blockdive.blueprint.json exists yet
         });
+
+      void fetch(`${apiBase}/api/rules`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data: { exists?: boolean; config?: ArchRulesConfig | null } | null) => {
+          if (data && data.exists && data.config) {
+            setGuardrailRules(data.config, false);
+          }
+        })
+        .catch(() => {
+          // Non-fatal if no .blockdive.rules.json exists yet
+        });
     }
 
     const onMessage = (event: MessageEvent) => {
@@ -164,6 +181,16 @@ export function App() {
         setBlueprintVerification(msg.payload as BlueprintVerificationReport);
         setBlueprintDrawerTab('verify');
         setBlueprintDrawerOpen(true);
+      } else if (msg.type === 'fileSourceLoaded' && msg.payload) {
+        const src = msg.payload as unknown as FileSourcePayload;
+        if (src && typeof src.file === 'string' && typeof src.content === 'string') {
+          setFileSourceLoaded(src);
+        }
+      } else if (msg.type === 'fileSourceError' && msg.payload) {
+        const errP = msg.payload as unknown as { file?: string; error?: string };
+        if (errP && typeof errP.file === 'string') {
+          setFileSourceError(errP.file, errP.error || 'Failed to read source file.');
+        }
       } else if (msg.type === 'analysisError') {
         setLoadingFile(null);
         setAnalysisError({
@@ -185,6 +212,9 @@ export function App() {
     setBlueprintVerification,
     setBlueprintDrawerOpen,
     setBlueprintDrawerTab,
+    setGuardrailRules,
+    setFileSourceLoaded,
+    setFileSourceError,
   ]);
 
   // Global keyboard shortcuts
@@ -221,6 +251,11 @@ export function App() {
         if (state.blueprintDrawerOpen) {
           event.preventDefault();
           state.setBlueprintDrawerOpen(false);
+          return;
+        }
+        if (state.lensesDrawerOpen) {
+          event.preventDefault();
+          state.setLensesDrawerOpen(false);
           return;
         }
         if (state.isolation.active) {
@@ -285,6 +320,13 @@ export function App() {
       if (key.toLowerCase() === 'd') {
         event.preventDefault();
         state.toggleDesignMode();
+        return;
+      }
+
+      // G: toggle Guardrails & Telemetry Lenses drawer
+      if (key.toLowerCase() === 'g') {
+        event.preventDefault();
+        state.setLensesDrawerOpen(!state.lensesDrawerOpen);
         return;
       }
 
@@ -361,6 +403,7 @@ export function App() {
         <DiagnosticsDrawer />
         <CodePreviewDrawer />
         <BlueprintReviewDrawer />
+        <LensesDrawer />
       </main>
       <QuickSearchModal />
     </div>

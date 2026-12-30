@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { requestOpenFolder } from '../bridge/vscodeApi';
 import { useFlowStore } from '../store/useFlowStore';
 
 export interface BreadcrumbSegment {
@@ -162,6 +163,16 @@ export function BreadcrumbBar() {
       </div>
 
       <div className="bd-breadcrumb-controls">
+        <button
+          type="button"
+          className="bd-btn"
+          data-action="open-folder"
+          onClick={() => requestOpenFolder()}
+          title="Open a workspace or folder as a multi-file architecture map"
+        >
+          Open Folder…
+        </button>
+
         {isolation.active && (
           <div className="bd-isolation-pill" role="region" aria-label="Isolation mode controls">
             <span className="bd-isolation-pill__label" title={isolatedNodeLabel}>
@@ -171,6 +182,7 @@ export function BreadcrumbBar() {
               <button
                 type="button"
                 className={`bd-seg-btn${!isolationFullChain ? ' bd-seg-btn--active' : ''}`}
+                title="Show only direct 1-hop neighbors"
                 onClick={() => {
                   setIsolationFullChain(false);
                   setIsolationHops(1);
@@ -181,6 +193,7 @@ export function BreadcrumbBar() {
               <button
                 type="button"
                 className={`bd-seg-btn${isolationFullChain ? ' bd-seg-btn--active' : ''}`}
+                title="Trace the full upstream and downstream chain"
                 onClick={() => setIsolationFullChain(true)}
               >
                 Full Chain
@@ -190,6 +203,7 @@ export function BreadcrumbBar() {
               <button
                 type="button"
                 className={`bd-seg-btn${isolationMode === 'dim' ? ' bd-seg-btn--active' : ''}`}
+                title="Dim unrelated blocks while keeping context visible"
                 onClick={() => setIsolationMode('dim')}
               >
                 Dim
@@ -197,6 +211,7 @@ export function BreadcrumbBar() {
               <button
                 type="button"
                 className={`bd-seg-btn${isolationMode === 'solo' ? ' bd-seg-btn--active' : ''}`}
+                title="Hide unrelated blocks and arrange flow cleanly"
                 onClick={() => setIsolationMode('solo')}
               >
                 Solo
@@ -223,6 +238,7 @@ export function BreadcrumbBar() {
             value={Math.min(4, Math.max(1, depthHorizon))}
             onChange={(e) => setDepthHorizon(Number(e.target.value))}
             aria-label="Depth Horizon"
+            title="Expand nested hierarchy depth (1 to 4 levels)"
           />
           <span className="bd-horizon-value">{Math.min(4, Math.max(1, depthHorizon))}</span>
         </label>

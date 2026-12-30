@@ -270,7 +270,7 @@ describe('useFlowStore', () => {
   });
 
   it('clamps depthHorizon to 1..6 and ignores non-finite values', () => {
-    expect(useFlowStore.getState().depthHorizon).toBe(1);
+    expect(useFlowStore.getState().depthHorizon).toBe(2);
     useFlowStore.getState().setDepthHorizon(3);
     expect(useFlowStore.getState().depthHorizon).toBe(3);
     useFlowStore.getState().setDepthHorizon(0);

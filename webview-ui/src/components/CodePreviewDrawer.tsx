@@ -3,6 +3,7 @@ import {
   requestJumpToSource,
   requestOpenVscodeDiff,
 } from '../bridge/vscodeApi';
+import { CodePeekPanel } from './CodePeekPanel';
 import { useFlowStore } from '../store/useFlowStore';
 
 export type UnifiedDiffLineKind = 'header' | 'hunk' | 'add' | 'del' | 'context';
@@ -114,7 +115,34 @@ export function CodePreviewDrawer() {
                   Jump to Definition
                 </button>
               </div>
+              {selectedNode.declarationFile && (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 6 }}>
+                  <span className="bd-diag-code">
+                    {selectedNode.declarationFile}:{selectedNode.declarationLine ?? 1}
+                  </span>
+                  <button
+                    type="button"
+                    className="bd-btn"
+                    onClick={() =>
+                      requestJumpToSource(
+                        selectedNode.declarationFile!,
+                        selectedNode.declarationLine ?? 1,
+                        selectedNode.declarationLine ?? 1
+                      )
+                    }
+                  >
+                    Jump to Header
+                  </button>
+                </div>
+              )}
+              {selectedNode.usr && (
+                <div className="bd-muted" style={{ fontSize: 11, marginTop: 4, wordBreak: 'break-all' }}>
+                  USR: <code>{selectedNode.usr}</code>
+                </div>
+              )}
             </div>
+
+            <CodePeekPanel node={selectedNode} />
 
             {hasActionableDiff && diff && (
               <div className="bd-code-section bd-diff-review" aria-label="Agent diff review">
@@ -315,6 +343,42 @@ export function CodePreviewDrawer() {
                     ))}
                   </div>
                 )}
+              </div>
+            )}
+
+            {(selectedNode.telemetry?.git || selectedNode.telemetry?.runtime) && (
+              <div className="bd-code-section">
+                <div className="bd-code-section__title">Telemetry</div>
+                <div className="bd-chip-list">
+                  {selectedNode.telemetry?.git && (
+                    <>
+                      <span className="bd-chip">
+                        {selectedNode.telemetry.git.commits} commits (+
+                        {selectedNode.telemetry.git.linesAdded}/-
+                        {selectedNode.telemetry.git.linesDeleted})
+                      </span>
+                      <span className="bd-chip">
+                        Owner: {selectedNode.telemetry.git.primaryAuthor}
+                      </span>
+                      <span className="bd-chip">
+                        Churn: {Math.round(selectedNode.telemetry.git.churnScore * 100)}%
+                      </span>
+                    </>
+                  )}
+                  {selectedNode.telemetry?.runtime && (
+                    <>
+                      <span className="bd-chip">
+                        Hits: {selectedNode.telemetry.runtime.hitCount}
+                      </span>
+                      <span className="bd-chip">
+                        Total: {selectedNode.telemetry.runtime.totalMs.toFixed(2)} ms
+                      </span>
+                      <span className="bd-chip">
+                        Avg: {selectedNode.telemetry.runtime.avgMs.toFixed(3)} ms
+                      </span>
+                    </>
+                  )}
+                </div>
               </div>
             )}
 

@@ -671,12 +671,17 @@ class FlowAnalyzer:
 
     def _discover_directory_python_files(self) -> List[Path]:
         """Recursively discover all non-ignored .py files under self.root_path."""
+        always_skip = {".git", "__pycache__", "node_modules"}
+        default_skip = always_skip | {"dist", ".venv", "venv", "build", "test_repos", "previews"}
+        skip_set = default_skip if self.use_ignore_files else always_skip
         discovered: List[Path] = []
         for dirpath, dirnames, filenames in os.walk(self.root_path, topdown=True):
             cur_dir = Path(dirpath)
             # Prune ignored directories early so .venv / node_modules / build are never descended into
             kept_dirs: List[str] = []
             for dname in sorted(dirnames):
+                if dname in skip_set:
+                    continue
                 d_path = cur_dir / dname
                 if not self.ignore_matcher.is_ignored(d_path, is_dir=True):
                     kept_dirs.append(dname)
@@ -715,9 +720,7 @@ class FlowAnalyzer:
             )
 
             try:
-                source = cur_path.read_text(encoding="utf-8-sig")
-            except UnicodeDecodeError:
-                source = cur_path.read_text(encoding="utf-8", errors="replace")
+                source = cur_path.read_text(encoding="utf-8-sig", errors="replace")
             except OSError as exc:
                 self._add_diagnostic(
                     "error",
@@ -2294,14 +2297,18 @@ class FlowAnalyzer:
         class_id: Optional[str] = None,
         var_types: Optional[Dict[str, str]] = None,
         _depth: int = 0,
+        _seen: Optional[Set[Tuple[str, str]]] = None,
     ) -> Optional[str]:
-        if not type_name or _depth > 2:
+        if not type_name or _depth > 3:
             return None
+        seen = _seen if _seen is not None else set()
         target_id = self._resolve_symbol_target(
             mod_info,
             class_id,
             type_name,
             var_types=var_types if _depth == 0 else None,
+            _depth=_depth + 1,
+            _seen=seen,
         )
         if target_id is None:
             return None
@@ -2316,7 +2323,12 @@ class FlowAnalyzer:
             if owner_mod is not None:
                 ret_type = owner_mod.func_return_types.get(target_id)
                 if ret_type:
-                    return self._resolve_type_to_class_id(owner_mod, ret_type, _depth=_depth + 1)
+                    return self._resolve_type_to_class_id(
+                        owner_mod,
+                        ret_type,
+                        _depth=_depth + 1,
+                        _seen=seen,
+                    )
         return None
 
     def _resolve_symbol_target(
@@ -2325,8 +2337,18 @@ class FlowAnalyzer:
         class_id: Optional[str],
         call_name: str,
         var_types: Optional[Dict[str, str]] = None,
+        _depth: int = 0,
+        _seen: Optional[Set[Tuple[str, str]]] = None,
     ) -> Optional[str]:
         """Resolve a call expression name to a target node ID if local."""
+        if _depth > 4:
+            return None
+        seen = _seen if _seen is not None else set()
+        visit_key = (mod_info.posix_path, call_name)
+        if visit_key in seen:
+            return None
+        seen.add(visit_key)
+
         parts = call_name.split(".")
         # 1. self.method(...) or cls.method(...) or chained self.attr1.attr2.method(...)
         if len(parts) >= 2 and parts[0] in ("self", "cls") and class_id is not None:
@@ -2377,6 +2399,8 @@ class FlowAnalyzer:
                     vtype,
                     class_id=class_id,
                     var_types=var_types,
+                    _depth=_depth + 1,
+                    _seen=seen,
                 )
                 if cls_target:
                     if len(parts) >= 2:
@@ -2722,8 +2746,14 @@ def _parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         description="Analyze a Python file or directory into canonical FlowGraph v1.0 JSON.",
     )
     parser.add_argument(
+        "target",
+        nargs="?",
+        default="",
+        help="Optional positional path to the target Python (.py) file or project directory.",
+    )
+    parser.add_argument(
         "--file",
-        required=True,
+        default="",
         help="Path to the target Python (.py) file or project directory.",
     )
     parser.add_argument(
@@ -2751,6 +2781,10 @@ def _parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         help="Pretty-print JSON output with 2-space indentation.",
     )
     args = parser.parse_args(argv)
+    if not args.file:
+        args.file = args.target
+    if not args.file:
+        parser.error("the following arguments are required: --file (or positional target)")
     if args.max_depth < 0:
         parser.error("--max-depth must be >= 0")
     return args

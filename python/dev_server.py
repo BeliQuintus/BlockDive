@@ -24,6 +24,7 @@ if str(_THIS_DIR) not in sys.path:
     sys.path.insert(0, str(_THIS_DIR))
 
 from ast_analyzer import FlowAnalyzer  # noqa: E402
+from cpp_analyzer import CppFlowAnalyzer, is_cpp_target  # noqa: E402
 from blueprint_engine import (  # noqa: E402
     BLUEPRINT_FILENAME,
     empty_blueprint,
@@ -34,6 +35,17 @@ from blueprint_engine import (  # noqa: E402
     verify_blueprint_against_graph,
 )
 from graph_diff import FlowGraphDiffer, apply_patch_to_source  # noqa: E402
+from telemetry_lenses import (  # noqa: E402
+    RULES_FILENAME,
+    TRACE_FILENAME,
+    apply_runtime_trace,
+    collect_git_telemetry,
+    evaluate_guardrails,
+    export_pr_snapshot_html,
+    generate_pr_diff,
+    load_rules,
+    save_rules,
+)
 
 
 DEFAULT_DIST_DIR = _THIS_DIR.parent / "webview-ui" / "dist"
@@ -106,6 +118,34 @@ class BlockDiveDevHandler(SimpleHTTPRequestHandler):
     def _blueprint_path(self) -> Path:
         return (self.workspace_root / BLUEPRINT_FILENAME).resolve()
 
+    def _rules_path(self) -> Path:
+        return (self.workspace_root / RULES_FILENAME).resolve()
+
+    def _run_analyzer(self, target: Path, follow_imports: bool = False, max_depth: int = 0) -> Dict[str, Any]:
+        if is_cpp_target(target):
+            graph = CppFlowAnalyzer(
+                root_file=target,
+                follow_imports=follow_imports,
+                max_depth=max_depth,
+                project_root=self.workspace_root,
+            ).analyze()
+        else:
+            graph = FlowAnalyzer(
+                root_file=target,
+                follow_imports=follow_imports,
+                max_depth=max_depth,
+                project_root=self.workspace_root,
+            ).analyze()
+        if self._rules_path().is_file():
+            evaluate_guardrails(graph, load_rules(self.workspace_root), repo_root=self.workspace_root)
+        trace_p = (self.workspace_root / TRACE_FILENAME).resolve()
+        if trace_p.is_file():
+            try:
+                apply_runtime_trace(graph, json.loads(trace_p.read_text(encoding="utf-8")))
+            except Exception:
+                pass
+        return graph
+
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
         req_path = parsed.path
@@ -154,6 +194,17 @@ class BlockDiveDevHandler(SimpleHTTPRequestHandler):
             self._send_json(HTTPStatus.OK, {"exists": True, "blueprint": bp_data})
             return
 
+        if req_path == "/api/rules":
+            rules_file = self._rules_path()
+            self._send_json(
+                HTTPStatus.OK,
+                {
+                    "exists": rules_file.is_file(),
+                    "config": load_rules(self.workspace_root, rules_file),
+                },
+            )
+            return
+
         if req_path.startswith("/api/"):
             self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {req_path}"})
             return
@@ -198,6 +249,22 @@ class BlockDiveDevHandler(SimpleHTTPRequestHandler):
             self._handle_verify_blueprint(body)
             return
 
+        if req_path == "/api/rules":
+            self._handle_save_rules(body)
+            return
+
+        if req_path == "/api/telemetry/git":
+            self._handle_git_telemetry(body)
+            return
+
+        if req_path == "/api/telemetry/trace":
+            self._handle_runtime_trace(body)
+            return
+
+        if req_path == "/api/pr-diff":
+            self._handle_pr_diff(body)
+            return
+
         self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {req_path}"})
 
     def _handle_analyze(self, body: Dict[str, Any]) -> None:
@@ -220,13 +287,11 @@ class BlockDiveDevHandler(SimpleHTTPRequestHandler):
             return
 
         try:
-            analyzer = FlowAnalyzer(
-                root_file=target,
+            graph = self._run_analyzer(
+                target=target,
                 follow_imports=follow_imports,
                 max_depth=max_depth,
-                project_root=self.workspace_root,
             )
-            graph = analyzer.analyze()
         except Exception as exc:  # pragma: no cover - surfaced to caller
             self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": f"Analysis failed: {exc}"})
             return
@@ -430,6 +495,75 @@ class BlockDiveDevHandler(SimpleHTTPRequestHandler):
             return
 
         self._send_json(HTTPStatus.OK, report)
+
+    def _handle_save_rules(self, body: Dict[str, Any]) -> None:
+        cfg = body.get("config", body)
+        if not isinstance(cfg, dict) or not isinstance(cfg.get("rules", []), list):
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Rules config must include a 'rules' array."})
+            return
+        saved_path = save_rules(self.workspace_root, cfg, self._rules_path())
+        saved_cfg = load_rules(self.workspace_root, saved_path)
+        graph = body.get("graph")
+        if isinstance(graph, dict) and isinstance(graph.get("nodes"), list):
+            evaluate_guardrails(graph, saved_cfg, repo_root=self.workspace_root)
+            self._send_json(HTTPStatus.OK, {"ok": True, "path": str(saved_path), "config": saved_cfg, "graph": graph})
+            return
+        self._send_json(HTTPStatus.OK, {"ok": True, "path": str(saved_path), "config": saved_cfg})
+
+    def _handle_git_telemetry(self, body: Dict[str, Any]) -> None:
+        graph = body.get("graph")
+        max_commits = max(1, int(body.get("maxCommits", 200) or 200))
+        if not isinstance(graph, dict) or not isinstance(graph.get("nodes"), list):
+            raw_path = str(body.get("path", ".") or ".")
+            try:
+                target = _resolve_in_root(raw_path, self.workspace_root)
+                graph = self._run_analyzer(target=target, follow_imports=bool(body.get("followImports", False)))
+            except PermissionError as exc:
+                self._send_json(HTTPStatus.FORBIDDEN, {"error": str(exc)})
+                return
+            except Exception as exc:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                return
+        collect_git_telemetry(graph, self.workspace_root, max_commits=max_commits)
+        self._send_json(HTTPStatus.OK, graph)
+
+    def _handle_runtime_trace(self, body: Dict[str, Any]) -> None:
+        graph = body.get("graph")
+        trace = body.get("trace")
+        if not isinstance(graph, dict) or not isinstance(graph.get("nodes"), list):
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Request must include a valid 'graph' object."})
+            return
+        if not isinstance(trace, dict):
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Request must include a 'trace' object."})
+            return
+        apply_runtime_trace(graph, trace)
+        self._send_json(HTTPStatus.OK, graph)
+
+    def _handle_pr_diff(self, body: Dict[str, Any]) -> None:
+        base_ref = str(body.get("baseRef") or "HEAD~1")
+        head_ref = str(body.get("headRef") or "HEAD")
+        target_rel = str(body.get("target") or ".")
+        strict_contracts = bool(body.get("strictContracts", False))
+        try:
+            diff_graph = generate_pr_diff(
+                repo_root=self.workspace_root,
+                base_ref=base_ref,
+                head_ref=head_ref,
+                target_rel=target_rel,
+                strict_contracts=strict_contracts,
+            )
+            html_out = body.get("htmlOut")
+            if html_out:
+                out_p = _resolve_in_root(str(html_out), self.workspace_root)
+                export_pr_snapshot_html(diff_graph, out_p)
+                diff_graph["prSnapshotHtmlPath"] = str(out_p)
+        except PermissionError as exc:
+            self._send_json(HTTPStatus.FORBIDDEN, {"error": str(exc)})
+            return
+        except Exception as exc:
+            self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": f"PR diff failed: {exc}"})
+            return
+        self._send_json(HTTPStatus.OK, diff_graph)
 
     def _serve_static(self, req_path: str) -> None:
         if not self.dist_dir.is_dir():

@@ -7,6 +7,7 @@ import {
 } from '../bridge/vscodeApi';
 import etlFixture from '../fixtures/etl_pipeline.flowgraph.json';
 import pidAgentDiffFixture from '../fixtures/pid_agent_diff.flowgraph.json';
+import cppFlightFixture from '../fixtures/cpp_flight_controller.flowgraph.json';
 import { useFlowStore } from '../store/useFlowStore';
 import type { DiffSourceMode, DiffViewMode, FlowGraph, FlowNode } from '../types';
 
@@ -98,7 +99,12 @@ export function DiffToolbarBanner() {
 
   const liveBridge = hasLiveBridge();
   const diffSummary = graph?.diffSummary ?? null;
-  const activeFixture: 'etl' | 'pid-diff' = diffSummary ? 'pid-diff' : 'etl';
+  const activeFixture: 'etl' | 'pid-diff' | 'cpp-flight' =
+    graph?.language === 'cpp' || graph?.language === 'c'
+      ? 'cpp-flight'
+      : diffSummary
+        ? 'pid-diff'
+        : 'etl';
 
   const breakingContracts = useMemo(
     () => collectActiveBreakingContracts(nodeById, strictContracts, dismissedDiffNodeIds),
@@ -112,10 +118,12 @@ export function DiffToolbarBanner() {
     }
   };
 
-  const handleLoadFixture = (which: 'etl' | 'pid-diff') => {
+  const handleLoadFixture = (which: 'etl' | 'pid-diff' | 'cpp-flight') => {
     resetDismissedDiffNodes();
     if (which === 'pid-diff') {
       setGraph(pidAgentDiffFixture as unknown as FlowGraph);
+    } else if (which === 'cpp-flight') {
+      setGraph(cppFlightFixture as unknown as FlowGraph);
     } else {
       setGraph(etlFixture as unknown as FlowGraph);
     }
@@ -145,6 +153,7 @@ export function DiffToolbarBanner() {
                   }`}
                   aria-pressed={(hostMeta?.diffMode ?? 'off') === opt.value}
                   onClick={() => requestSetDiffMode(opt.value)}
+                  title={`Compare current graph against: ${opt.label}`}
                 >
                   {opt.label}
                 </button>
@@ -163,6 +172,7 @@ export function DiffToolbarBanner() {
                 className={`bd-seg-btn${activeFixture === 'etl' ? ' bd-seg-btn--active' : ''}`}
                 aria-pressed={activeFixture === 'etl'}
                 onClick={() => handleLoadFixture('etl')}
+                title="Load standalone Python ETL Pipeline demo graph"
               >
                 ETL Pipeline
               </button>
@@ -171,8 +181,18 @@ export function DiffToolbarBanner() {
                 className={`bd-seg-btn${activeFixture === 'pid-diff' ? ' bd-seg-btn--active' : ''}`}
                 aria-pressed={activeFixture === 'pid-diff'}
                 onClick={() => handleLoadFixture('pid-diff')}
+                title="Load standalone PID Controller Agent Diff demo graph"
               >
                 PID Agent Diff
+              </button>
+              <button
+                type="button"
+                className={`bd-seg-btn${activeFixture === 'cpp-flight' ? ' bd-seg-btn--active' : ''}`}
+                aria-pressed={activeFixture === 'cpp-flight'}
+                onClick={() => handleLoadFixture('cpp-flight')}
+                title="Load standalone C++ Flight Controller demo graph (H↔CPP pairing, guardrails & telemetry)"
+              >
+                Flight Controller (C++)
               </button>
             </div>
           </div>
@@ -192,6 +212,7 @@ export function DiffToolbarBanner() {
                     }`}
                     aria-pressed={diffViewMode === mode.value}
                     onClick={() => setDiffViewMode(mode.value)}
+                    title={`Render structural diff in ${mode.label} view`}
                   >
                     {mode.label}
                   </button>
@@ -204,6 +225,7 @@ export function DiffToolbarBanner() {
                     type="button"
                     className={`bd-seg-btn${diffSliderValue === 0 ? ' bd-seg-btn--active' : ''}`}
                     onClick={() => setDiffSliderValue(0)}
+                    title="Show only the Before baseline graph"
                   >
                     Before
                   </button>
@@ -215,11 +237,13 @@ export function DiffToolbarBanner() {
                     value={diffSliderValue}
                     onChange={(e) => setDiffSliderValue(Number(e.target.value))}
                     aria-label="Before to After blend percentage"
+                    title="Cross-fade between Before (0%) and After (100%)"
                   />
                   <button
                     type="button"
                     className={`bd-seg-btn${diffSliderValue === 100 ? ' bd-seg-btn--active' : ''}`}
                     onClick={() => setDiffSliderValue(100)}
+                    title="Show only the After updated graph"
                   >
                     After
                   </button>

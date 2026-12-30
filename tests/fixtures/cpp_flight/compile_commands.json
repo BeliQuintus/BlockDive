@@ -1,0 +1,17 @@
+[
+  {
+    "directory": ".",
+    "command": "clang++ -std=c++17 -Iinclude -c src/pid.cpp -o build/pid.o",
+    "file": "src/pid.cpp"
+  },
+  {
+    "directory": ".",
+    "command": "clang++ -std=c++17 -Iinclude -c src/telemetry_db.cpp -o build/telemetry_db.o",
+    "file": "src/telemetry_db.cpp"
+  },
+  {
+    "directory": ".",
+    "command": "clang++ -std=c++17 -Iinclude -c src/flight_loop.cpp -o build/flight_loop.o",
+    "file": "src/flight_loop.cpp"
+  }
+]

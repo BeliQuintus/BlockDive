@@ -1,16 +1,41 @@
-import { memo, useCallback, useMemo, type CSSProperties } from 'react';
+import { memo, useCallback, useMemo, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import {
   BaseEdge,
   EdgeLabelRenderer,
-  getBezierPath,
-  getSmoothStepPath,
+  useStore,
   type Edge,
   type EdgeProps,
+  type ReactFlowState,
 } from '@xyflow/react';
 import { useFlowStore } from '../store/useFlowStore';
-import type { EdgeDiffStatus, EdgeKind } from '../types';
-import { computeDiffToggleOpacity } from './FlowBlockNode';
+import type { EdgeDiffStatus, EdgeKind, RuleViolation, SemanticZoomTier } from '../types';
+import { computeRoutedEdgePath } from '../utils/edgeRouting';
+import { computeDiffToggleOpacity, selectZoomTier } from './FlowBlockNode';
 import '../styles/canvas.css';
+
+const selectZoomFactor = (state: ReactFlowState): number => state.transform[2] || 1;
+
+export interface ShouldShowEdgeLabelInput {
+  displayLabel: string | null | undefined;
+  zoomTier: SemanticZoomTier;
+  isHovered: boolean;
+  isSelected: boolean;
+  highlightViolation?: boolean;
+  highlightPulse?: boolean;
+}
+
+export function shouldShowEdgeLabel(input: ShouldShowEdgeLabelInput): boolean {
+  if (!input.displayLabel) {
+    return false;
+  }
+  return (
+    input.zoomTier !== 'far' ||
+    input.isHovered ||
+    input.isSelected ||
+    Boolean(input.highlightViolation) ||
+    Boolean(input.highlightPulse)
+  );
+}
 
 export type EdgeIsolationRole = 'upstream' | 'downstream' | 'unrelated';
 
@@ -29,6 +54,8 @@ export interface FlowEdgeData extends Record<string, unknown> {
   strictContracts?: boolean;
   isPlannedEdge?: boolean;
   markedForRemoval?: boolean;
+  violation?: RuleViolation;
+  runtimeCount?: number;
 }
 
 export type FlowCustomRFEdge = Edge<FlowEdgeData>;
@@ -113,20 +140,6 @@ export function resolveEdgeStrokeColor(options: {
   }
 }
 
-function buildSelfLoopPath(
-  sourceX: number,
-  sourceY: number,
-  targetX: number,
-  targetY: number
-): [path: string, labelX: number, labelY: number] {
-  const loopHeight = 52;
-  const loopSpread = 44;
-  const midX = (sourceX + targetX) / 2;
-  const topY = Math.min(sourceY, targetY) - loopHeight;
-  const path = `M ${sourceX} ${sourceY} C ${sourceX + loopSpread} ${topY}, ${targetX - loopSpread} ${topY}, ${targetX} ${targetY}`;
-  return [path, midX, topY - 4];
-}
-
 function FlowEdgeComponent({
   id,
   source,
@@ -146,6 +159,7 @@ function FlowEdgeComponent({
   // Narrow Zustand selectors (strict 60 FPS rule)
   const setHoveredEdge = useFlowStore((s) => s.setHoveredEdge);
   const isHovered = useFlowStore((s) => s.hoveredEdgeId === id);
+  const isStoreSelected = useFlowStore((s) => s.selectedEdgeId === id);
   const hoveredNodeId = useFlowStore((s) => s.hoveredNodeId);
   const isolationActive = useFlowStore((s) => s.isolation.active);
   const isolationMode = useFlowStore((s) => s.isolationMode);
@@ -157,6 +171,17 @@ function FlowEdgeComponent({
   const designMode = useFlowStore((s) => s.designMode);
   const toggleRemovalMarkEdge = useFlowStore((s) => s.toggleRemovalMarkEdge);
   const deletePlannedEdge = useFlowStore((s) => s.deletePlannedEdge);
+  const activeLens = useFlowStore((s) => s.activeLens);
+  const edgeStyleMode = useFlowStore((s) => s.edgeStyle);
+  const edgeOffset = useFlowStore((s) => s.edgeOffsets[id]);
+  const setEdgeOffset = useFlowStore((s) => s.setEdgeOffset);
+  const resetEdgeOffset = useFlowStore((s) => s.resetEdgeOffset);
+  const selectEdge = useFlowStore((s) => s.selectEdge);
+  const zoomTier = useStore(selectZoomTier);
+  const zoomFactor = useStore(selectZoomFactor);
+
+  const isEdgeSelected = Boolean(selected) || isStoreSelected;
+  const dragRef = useRef<{ startX: number; startY: number; origDx: number; origDy: number } | null>(null);
 
   const kind: EdgeKind = data?.kind ?? 'call_flow';
   const isFeedback = Boolean(data?.isFeedback ?? data?.is_feedback ?? kind === 'state_feedback');
@@ -164,61 +189,73 @@ function FlowEdgeComponent({
   const diffStatus = data?.diffStatus;
   const isPlannedEdge = Boolean(data?.isPlannedEdge);
   const markedForRemoval = Boolean(data?.markedForRemoval);
+  const violation = data?.violation;
+  const runtimeCount = typeof data?.runtimeCount === 'number' ? data.runtimeCount : 0;
+  const highlightViolation = Boolean(violation && (activeLens === 'guardrails' || activeLens === 'none'));
+  const highlightPulse = activeLens === 'runtime-pulse' && runtimeCount > 0;
   const isolationRole = data?.isolationRole;
   const throttleAnimations = Boolean(data?.throttleAnimations);
   const diffChangesOnly = data?.diffChangesOnly ?? storeDiffChangesOnly;
 
-  const [edgePath, labelX, labelY] = useMemo(() => {
-    if (source === target) {
-      return buildSelfLoopPath(sourceX, sourceY, targetX, targetY);
-    }
-    if (isFeedback) {
-      return getBezierPath({
+  const [edgePath, labelX, labelY] = useMemo(
+    () =>
+      computeRoutedEdgePath({
+        style: edgeStyleMode,
         sourceX,
         sourceY,
-        sourcePosition,
         targetX,
         targetY,
+        sourcePosition,
         targetPosition,
-        curvature: 0.42,
-      });
-    }
-    return getSmoothStepPath({
+        isSelfLoop: source === target,
+        isFeedback,
+        offset: edgeOffset,
+      }),
+    [
+      edgeStyleMode,
+      source,
+      target,
       sourceX,
       sourceY,
-      sourcePosition,
       targetX,
       targetY,
+      sourcePosition,
       targetPosition,
-      borderRadius: 10,
-    });
-  }, [source, target, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, isFeedback]);
+      isFeedback,
+      edgeOffset,
+    ]
+  );
 
   const strokeColor = useMemo(
     () =>
-      markedForRemoval
+      highlightViolation || markedForRemoval
         ? '#ef4444'
-        : isPlannedEdge
-          ? '#06b6d4'
-          : resolveEdgeStrokeColor({
-              kind,
-              isFeedback,
-              diffStatus,
-              isolationRole,
-              isolationActive,
-            }),
-    [kind, isFeedback, diffStatus, isolationRole, isolationActive, isPlannedEdge, markedForRemoval]
+        : highlightPulse
+          ? '#f43f5e'
+          : isPlannedEdge
+            ? '#06b6d4'
+            : resolveEdgeStrokeColor({
+                kind,
+                isFeedback,
+                diffStatus,
+                isolationRole,
+                isolationActive,
+              }),
+    [kind, isFeedback, diffStatus, isolationRole, isolationActive, isPlannedEdge, markedForRemoval, highlightViolation, highlightPulse]
   );
 
-  const strokeWidth = useMemo(
-    () => computeEdgeStrokeWidth(weight, isHovered || Boolean(selected)),
-    [weight, isHovered, selected]
-  );
+  const strokeWidth = useMemo(() => {
+    const base = computeEdgeStrokeWidth(weight, isHovered || isEdgeSelected);
+    if (highlightPulse) {
+      return Math.min(5.5, base + Math.log10(runtimeCount + 1) * 0.9);
+    }
+    return highlightViolation ? base + 0.8 : base;
+  }, [weight, isHovered, isEdgeSelected, highlightPulse, runtimeCount, highlightViolation]);
 
   const animated = shouldAnimateEdge({
     throttleAnimations,
     isHovered,
-    isSelected: Boolean(selected),
+    isSelected: isEdgeSelected,
     isolationRole,
     diffStatus,
   });
@@ -233,7 +270,12 @@ function FlowEdgeComponent({
 
   const rawLabel =
     typeof data?.label === 'string' ? data.label : typeof label === 'string' ? label : undefined;
-  const displayLabel = useMemo(() => formatEdgeLabel(rawLabel, weight), [rawLabel, weight]);
+  const baseDisplayLabel = useMemo(() => formatEdgeLabel(rawLabel, weight), [rawLabel, weight]);
+  const displayLabel = highlightViolation
+    ? `⛔ NO-GO${baseDisplayLabel ? ` · ${baseDisplayLabel}` : ''}`
+    : highlightPulse
+      ? `⚡ ${runtimeCount}×${baseDisplayLabel ? ` · ${baseDisplayLabel}` : ''}`
+      : baseDisplayLabel;
 
   const strokeDasharray =
     diffStatus === 'deleted' || markedForRemoval
@@ -248,8 +290,9 @@ function FlowEdgeComponent({
 
   const pathClassName = [
     'flow-edge-path',
-    animated ? 'flow-edge-path--animated' : '',
+    animated || highlightPulse ? 'flow-edge-path--animated' : '',
     isFeedback ? 'flow-edge-path--feedback' : '',
+    highlightViolation ? 'flow-edge-path--violation' : '',
     isDimmed ? 'flow-edge-path--dimmed' : isUnchangedDimmed ? 'flow-edge-path--diff-unchanged-dim' : '',
     isHovered ? 'flow-edge-path--hovered' : '',
   ]
@@ -259,12 +302,15 @@ function FlowEdgeComponent({
   const labelClassName = [
     'flow-edge-label',
     isFeedback ? 'flow-edge-label--feedback' : '',
+    highlightViolation ? 'flow-edge-label--violation' : '',
+    highlightPulse ? 'flow-edge-label--pulse' : '',
     diffStatus === 'added' ? 'flow-edge-label--added' : '',
     diffStatus === 'deleted' ? 'flow-edge-label--deleted' : '',
     isolationActive && isolationRole === 'upstream' ? 'flow-edge-label--upstream' : '',
     isolationActive && isolationRole === 'downstream' ? 'flow-edge-label--downstream' : '',
     isDimmed ? 'flow-edge-label--dimmed' : isUnchangedDimmed ? 'flow-edge-label--diff-unchanged-dim' : '',
     isHovered ? 'flow-edge-label--hovered' : '',
+    isEdgeSelected ? 'flow-edge-label--selected' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -298,13 +344,65 @@ function FlowEdgeComponent({
   }, [setHoveredEdge]);
 
   const handleEdgeClick = useCallback(() => {
-    if (!designMode) return;
-    if (isPlannedEdge) {
-      deletePlannedEdge(id);
-    } else {
-      toggleRemovalMarkEdge(id);
+    if (designMode) {
+      if (isPlannedEdge) {
+        deletePlannedEdge(id);
+      } else {
+        toggleRemovalMarkEdge(id);
+      }
+      return;
     }
-  }, [designMode, isPlannedEdge, deletePlannedEdge, toggleRemovalMarkEdge, id]);
+    selectEdge(id);
+  }, [designMode, isPlannedEdge, deletePlannedEdge, toggleRemovalMarkEdge, selectEdge, id]);
+
+  const handleEdgeDoubleClick = useCallback(() => {
+    resetEdgeOffset(id);
+  }, [resetEdgeOffset, id]);
+
+  const handleDragPointerDown = useCallback(
+    (event: ReactPointerEvent<HTMLButtonElement>) => {
+      event.stopPropagation();
+      event.preventDefault();
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+      dragRef.current = {
+        startX: event.clientX,
+        startY: event.clientY,
+        origDx: edgeOffset?.dx ?? 0,
+        origDy: edgeOffset?.dy ?? 0,
+      };
+    },
+    [edgeOffset]
+  );
+
+  const handleDragPointerMove = useCallback(
+    (event: ReactPointerEvent<HTMLButtonElement>) => {
+      if (!dragRef.current) return;
+      event.stopPropagation();
+      const dx = dragRef.current.origDx + (event.clientX - dragRef.current.startX) / zoomFactor;
+      const dy = dragRef.current.origDy + (event.clientY - dragRef.current.startY) / zoomFactor;
+      setEdgeOffset(id, { dx, dy });
+    },
+    [id, setEdgeOffset, zoomFactor]
+  );
+
+  const handleDragPointerUp = useCallback((event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (!dragRef.current) return;
+    event.stopPropagation();
+    dragRef.current = null;
+  }, []);
+
+  const showEdgeLabel = shouldShowEdgeLabel({
+    displayLabel,
+    zoomTier,
+    isHovered,
+    isSelected: isEdgeSelected,
+    highlightViolation,
+    highlightPulse,
+  });
+
+  const labelTooltip = violation
+    ? `[${violation.ruleId}] ${violation.message}${baseDisplayLabel ? ` · ${baseDisplayLabel}` : ''}`
+    : (displayLabel ?? undefined);
 
   return (
     <>
@@ -315,29 +413,56 @@ function FlowEdgeComponent({
         className={pathClassName}
         style={edgeStyle}
       />
-      {/* Wide transparent hit area for reliable hover detection */}
+      {/* Wide transparent hit area for reliable hover, selection, and double-click reset */}
       <path
         d={edgePath}
         className="flow-edge-interaction"
         style={{
-          cursor: designMode ? 'pointer' : undefined,
+          cursor: 'pointer',
           ...(toggleOpacity !== undefined && toggleOpacity <= 0.02 ? { pointerEvents: 'none' } : {}),
         }}
         onClick={handleEdgeClick}
+        onDoubleClick={handleEdgeDoubleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       />
-      {displayLabel && (
+      {showEdgeLabel && (
         <EdgeLabelRenderer>
           <div
             className={labelClassName}
             style={labelStyle}
+            onClick={handleEdgeClick}
+            onDoubleClick={handleEdgeDoubleClick}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
             data-edge-id={id}
+            data-rule-violation={violation ? 'true' : undefined}
+            title={labelTooltip}
           >
             {displayLabel}
           </div>
+        </EdgeLabelRenderer>
+      )}
+      {isEdgeSelected && !designMode && (
+        <EdgeLabelRenderer>
+          <button
+            type="button"
+            className="nodrag nopan flow-edge-drag-handle"
+            data-edge-drag-handle={id}
+            style={{
+              transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY + (showEdgeLabel ? 18 : 0)}px)`,
+            }}
+            title="Drag to reroute arrow (double-click to reset)"
+            aria-label="Drag to reroute edge"
+            onPointerDown={handleDragPointerDown}
+            onPointerMove={handleDragPointerMove}
+            onPointerUp={handleDragPointerUp}
+            onPointerCancel={handleDragPointerUp}
+            onDoubleClick={(e) => {
+              e.stopPropagation();
+              resetEdgeOffset(id);
+            }}
+          />
         </EdgeLabelRenderer>
       )}
     </>

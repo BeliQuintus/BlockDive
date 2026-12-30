@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import sampleFixture from '../fixtures/etl_pipeline.flowgraph.json';
-import { projectLayerGraph } from '../layout/elkLayout';
+import { computeElkLayout, projectLayerGraph } from '../layout/elkLayout';
 import { createDefaultNoiseFilters, useFlowStore } from '../store/useFlowStore';
 import { createEmptyBlueprint, type FlowGraph } from '../types';
 import { reviewBlueprintLocally, verifyBlueprintLocally } from '../utils/blueprintLocal';
@@ -172,6 +172,45 @@ describe('BlockDive v0.3 Design Mode & Blueprints', () => {
     expect(report.summary.passed).toBe(false);
     expect(report.summary.missingBlocks).toBe(2);
     expect(report.summary.missingEdges).toBe(1);
+  });
+
+  it('permanently removes a planned ghost block, child ghosts, and incident planned edges across re-layout', async () => {
+    const store = useFlowStore.getState();
+    const parentId = store.addGhostBlock('class', 'DraftService');
+    const siblingId = useFlowStore.getState().addGhostBlock('function', 'OtherStep');
+    const bpWithChild = useFlowStore.getState().exportBlueprint();
+    const childId = 'ghost:fn:draft_step';
+    bpWithChild.ghostBlocks.push({
+      id: childId,
+      parentId,
+      kind: 'function',
+      label: 'draft_step',
+      qualifiedName: 'DraftService.draft_step',
+      inputs: [],
+      outputs: [],
+      notes: [],
+    });
+    useFlowStore.getState().importBlueprint(bpWithChild);
+    useFlowStore.getState().addPlannedEdge(parentId, siblingId, 'calls');
+    useFlowStore.getState().addIntentNote(parentId, 'Remove me');
+    useFlowStore.getState().selectNode(parentId);
+
+    useFlowStore.getState().deleteGhostBlock(parentId);
+
+    const after = useFlowStore.getState();
+    expect(after.blueprint.ghostBlocks.some((g) => g.id === parentId)).toBe(false);
+    expect(after.blueprint.ghostBlocks.some((g) => g.id === childId)).toBe(false);
+    expect(after.blueprint.plannedEdges).toHaveLength(0);
+    expect(after.blueprint.intentNotes[parentId]).toBeUndefined();
+    expect(after.selectedNodeId).toBeNull();
+
+    const projected = projectLayerGraph(sampleGraph, null, createDefaultNoiseFilters(), {
+      blueprint: after.blueprint,
+    });
+    const laidOut = await computeElkLayout(projected);
+    expect(laidOut.nodes.some((n) => n.id === parentId)).toBe(false);
+    expect(laidOut.nodes.some((n) => n.id === childId)).toBe(false);
+    expect(laidOut.nodes.some((n) => n.id === siblingId)).toBe(true);
   });
 });
 

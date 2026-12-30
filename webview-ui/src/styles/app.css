@@ -99,66 +99,6 @@ body,
   color: var(--bd-text);
 }
 
-.app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 40px;
-  padding: 4px 12px;
-  background: var(--bd-surface);
-  border-bottom: 1px solid var(--bd-border);
-  flex-shrink: 0;
-  flex-wrap: wrap;
-}
-
-.app-header__title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.app-header__brand {
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--bd-accent);
-}
-
-.app-header__meta {
-  color: var(--bd-muted);
-  font-size: 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.app-header__actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.app-header__actions button {
-  background: var(--bd-bg);
-  color: var(--bd-text);
-  border: 1px solid var(--bd-border);
-  border-radius: 4px;
-  padding: 3px 10px;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.app-header__actions button:hover:not(:disabled) {
-  background: var(--bd-surface-hover);
-  border-color: var(--bd-border-strong);
-}
-
-.app-header__actions button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 .app-main {
   flex: 1;
   min-height: 0;

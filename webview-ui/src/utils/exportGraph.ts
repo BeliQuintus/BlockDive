@@ -38,7 +38,7 @@ export function parseBlockDiveLayout(raw: string): BlockDiveLayoutFile {
   return record as unknown as BlockDiveLayoutFile;
 }
 
-export function downloadTextFile(
+function downloadTextFile(
   filename: string,
   content: string,
   mimeType = 'application/json;charset=utf-8'
@@ -97,7 +97,7 @@ function escapeXml(value: string): string {
  * canvas (edges + block cards) that can be downloaded directly or rasterized
  * onto an offscreen canvas for PNG export without CORS/taint issues.
  */
-export function buildStandaloneSvg(container: HTMLElement): string | null {
+function buildStandaloneSvg(container: HTMLElement): string | null {
   const root =
     (container.classList.contains('react-flow')
       ? container

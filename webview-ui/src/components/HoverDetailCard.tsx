@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
 import { useFlowStore } from '../store/useFlowStore';
-import type { EdgeDiffStatus, EdgeKind, FlowNode } from '../types';
+import type { EdgeDiffStatus, EdgeKind, FlowNode, RuleViolation } from '../types';
 import { getKindBadge, resolveBreakingContract } from './FlowBlockNode';
 import type { FlowCustomRFEdge } from './FlowEdge';
 import '../styles/canvas.css';
@@ -25,6 +25,8 @@ export interface ResolvedHoverEdge {
   weight: number;
   isFeedback: boolean;
   diffStatus?: EdgeDiffStatus;
+  violation?: RuleViolation;
+  runtimeCount?: number;
 }
 
 export function formatSourceLocation(node: Pick<FlowNode, 'file' | 'line' | 'endLine'>): string | null {
@@ -86,6 +88,8 @@ function resolveHoveredEdge(
       weight,
       isFeedback,
       diffStatus: rendered.data?.diffStatus,
+      violation: rendered.data?.violation,
+      runtimeCount: rendered.data?.runtimeCount,
     };
   }
 
@@ -192,6 +196,16 @@ function HoverDetailCardComponent({ edges }: HoverDetailCardProps) {
         <div className="hover-detail-card__title">{hoveredNode.label}</div>
 
         {location && <div className="hover-detail-card__location">{location}</div>}
+        {hoveredNode.declarationFile && (
+          <div className="hover-detail-card__location" data-cpp-decl="true">
+            Decl: {hoveredNode.declarationFile}:{hoveredNode.declarationLine ?? 1}
+          </div>
+        )}
+        {hoveredNode.usr && (
+          <div className="hover-detail-card__location" style={{ opacity: 0.72 }}>
+            USR: {hoveredNode.usr}
+          </div>
+        )}
 
         {isBreaking && diff && (
           <div className="hover-detail-card__breaking-banner" data-breaking-contract="true">
@@ -290,6 +304,27 @@ function HoverDetailCardComponent({ edges }: HoverDetailCardProps) {
           </div>
         )}
 
+        {(hoveredNode.telemetry?.git || hoveredNode.telemetry?.runtime) && (
+          <div className="hover-detail-card__unresolved">
+            <div className="hover-detail-card__unresolved-title">Telemetry</div>
+            <ul className="hover-detail-card__unresolved-list">
+              {hoveredNode.telemetry?.git && (
+                <li>
+                  Git: {hoveredNode.telemetry.git.commits} commits (+
+                  {hoveredNode.telemetry.git.linesAdded}/-{hoveredNode.telemetry.git.linesDeleted})
+                  · {hoveredNode.telemetry.git.primaryAuthor}
+                </li>
+              )}
+              {hoveredNode.telemetry?.runtime && (
+                <li>
+                  Runtime: {hoveredNode.telemetry.runtime.hitCount} hits ·{' '}
+                  {hoveredNode.telemetry.runtime.totalMs.toFixed(2)} ms total
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
+
         {(blueprint.intentNotes[hoveredNode.id]?.length ?? 0) > 0 && (
           <div className="hover-detail-card__unresolved">
             <div className="hover-detail-card__unresolved-title">
@@ -356,7 +391,27 @@ function HoverDetailCardComponent({ edges }: HoverDetailCardProps) {
         <span className="hover-detail-card__pill">
           Feedback: {hoveredEdge!.isFeedback ? 'Yes' : 'No'}
         </span>
+        {typeof hoveredEdge!.runtimeCount === 'number' && hoveredEdge!.runtimeCount > 0 && (
+          <span className="hover-detail-card__pill">
+            ⚡ {hoveredEdge!.runtimeCount} runtime hits
+          </span>
+        )}
       </div>
+
+      {hoveredEdge!.violation && (
+        <div className="hover-detail-card__breaking-banner" data-rule-violation="true">
+          <div className="hover-detail-card__breaking-title">
+            <span>⛔ Architectural Rule Violation</span>
+            <span>({hoveredEdge!.violation.ruleId})</span>
+          </div>
+          <div className="hover-detail-card__breaking-meta">
+            <div>{hoveredEdge!.violation.message}</div>
+            <div>
+              {hoveredEdge!.violation.fromPattern} → {hoveredEdge!.violation.toPattern}
+            </div>
+          </div>
+        </div>
+      )}
     </aside>
   );
 }

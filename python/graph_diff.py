@@ -32,9 +32,7 @@ if str(_THIS_DIR) not in sys.path:
     sys.path.insert(0, str(_THIS_DIR))
 
 from ast_analyzer import FlowAnalyzer, LANGUAGE, SCHEMA_VERSION, _is_docstring_stmt, _now_utc_iso  # noqa: E402
-
-
-_SPANS_DOC = """AST span helpers accounting for leading decorators."""
+from cpp_analyzer import CppFlowAnalyzer, is_cpp_target  # noqa: E402
 
 
 def _build_decorator_aware_spans(source: str, filename: str = "<source>") -> Tuple[Dict[int, Tuple[int, int]], Dict[int, int]]:
@@ -428,22 +426,38 @@ class FlowGraphDiffer:
         return (self.after_root / rel).resolve().as_posix()
 
     def diff(self) -> Dict[str, Any]:
-        before_analyzer = FlowAnalyzer(
-            root_file=self.before_file,
-            follow_imports=self.follow_imports,
-            max_depth=self.max_depth,
-            use_ignore_files=self.use_ignore_files,
-            project_root=self._explicit_before_root or (self.before_file if self.before_file.is_dir() else None),
-        )
+        is_cpp_mode = is_cpp_target(self.after_file) or is_cpp_target(self.before_file)
+        if is_cpp_mode:
+            before_analyzer: Any = CppFlowAnalyzer(
+                root_file=self.before_file,
+                follow_imports=self.follow_imports,
+                max_depth=self.max_depth,
+                use_ignore_files=self.use_ignore_files,
+                project_root=self._explicit_before_root or (self.before_file if self.before_file.is_dir() else None),
+            )
+            after_analyzer: Any = CppFlowAnalyzer(
+                root_file=self.after_file,
+                follow_imports=self.follow_imports,
+                max_depth=self.max_depth,
+                use_ignore_files=self.use_ignore_files,
+                project_root=self._explicit_after_root or (self.after_file if self.after_file.is_dir() else None),
+            )
+        else:
+            before_analyzer = FlowAnalyzer(
+                root_file=self.before_file,
+                follow_imports=self.follow_imports,
+                max_depth=self.max_depth,
+                use_ignore_files=self.use_ignore_files,
+                project_root=self._explicit_before_root or (self.before_file if self.before_file.is_dir() else None),
+            )
+            after_analyzer = FlowAnalyzer(
+                root_file=self.after_file,
+                follow_imports=self.follow_imports,
+                max_depth=self.max_depth,
+                use_ignore_files=self.use_ignore_files,
+                project_root=self._explicit_after_root or (self.after_file if self.after_file.is_dir() else None),
+            )
         before_graph = before_analyzer.analyze()
-
-        after_analyzer = FlowAnalyzer(
-            root_file=self.after_file,
-            follow_imports=self.follow_imports,
-            max_depth=self.max_depth,
-            use_ignore_files=self.use_ignore_files,
-            project_root=self._explicit_after_root or (self.after_file if self.after_file.is_dir() else None),
-        )
         after_graph = after_analyzer.analyze()
 
         before_sources: Dict[str, str] = {
@@ -454,16 +468,16 @@ class FlowGraphDiffer:
         }
 
         before_spans: Dict[str, Dict[int, Tuple[int, int]]] = {}
-        for posix, src in before_sources.items():
-            spans, _ = _build_decorator_aware_spans(src, posix)
-            before_spans[posix] = spans
-
         after_spans: Dict[str, Dict[int, Tuple[int, int]]] = {}
         after_body_inserts: Dict[str, Dict[int, int]] = {}
-        for posix, src in after_sources.items():
-            spans, body_ins = _build_decorator_aware_spans(src, posix)
-            after_spans[posix] = spans
-            after_body_inserts[posix] = body_ins
+        if not is_cpp_mode:
+            for posix, src in before_sources.items():
+                spans, _ = _build_decorator_aware_spans(src, posix)
+                before_spans[posix] = spans
+            for posix, src in after_sources.items():
+                spans, body_ins = _build_decorator_aware_spans(src, posix)
+                after_spans[posix] = spans
+                after_body_inserts[posix] = body_ins
 
         def get_true_span(node: Dict[str, Any], side: str) -> Tuple[int, int]:
             f = node.get("file", "")
@@ -563,7 +577,12 @@ class FlowGraphDiffer:
             s_ln, e_ln = get_true_span(node, "after")
             a_file = node.get("file", self.after_file.as_posix())
             a_src = after_sources.get(a_file, "")
-            needs_pass, indent = _would_empty_parent_suite(a_src, s_ln, e_ln)
+            if is_cpp_mode:
+                a_lines = a_src.splitlines()
+                indent = _leading_indent(a_lines[s_ln - 1]) if 1 <= s_ln <= len(a_lines) else ""
+                needs_pass = False
+            else:
+                needs_pass, indent = _would_empty_parent_suite(a_src, s_ln, e_ln)
             remove_patch = None
             if node.get("kind") not in ("folder", "module", "library", "ext_input", "ext_output") and not (
                 node.get("kind") == "logic_step" and node.get("subkind") == "params"
@@ -674,16 +693,35 @@ class FlowGraphDiffer:
             b_logic_idxs = [i for i, n in enumerate(before_list) if n.get("kind") == "logic_step"]
             a_logic_idxs = [i for i, n in enumerate(after_list) if n.get("kind") == "logic_step"]
 
-            # 1. Named / container / boundary nodes: match by primary key then fallback key
+            # 1. Named / container / boundary nodes: match by USR (C/C++), then primary key, then fallback key
             b_named_idxs = [i for i in range(len(before_list)) if i not in b_logic_idxs]
             a_named_idxs = [i for i in range(len(after_list)) if i not in a_logic_idxs]
 
+            a_buckets_usr: Dict[str, List[int]] = {}
+            for ai in a_named_idxs:
+                usr = after_list[ai].get("usr")
+                if isinstance(usr, str) and usr:
+                    a_buckets_usr.setdefault(usr, []).append(ai)
+
+            for bi in b_named_idxs:
+                usr = before_list[bi].get("usr")
+                if isinstance(usr, str) and usr:
+                    bucket = a_buckets_usr.get(usr)
+                    if bucket:
+                        ai = bucket.pop(0)
+                        matched_b_to_a[bi] = ai
+                        matched_a_to_b[ai] = bi
+
             a_buckets_primary: Dict[Tuple[str, str, str, str], List[int]] = {}
             for ai in a_named_idxs:
+                if ai in matched_a_to_b:
+                    continue
                 k = match_key_primary(after_list[ai], "after")
                 a_buckets_primary.setdefault(k, []).append(ai)
 
             for bi in b_named_idxs:
+                if bi in matched_b_to_a:
+                    continue
                 k = match_key_primary(before_list[bi], "before")
                 bucket = a_buckets_primary.get(k)
                 if bucket:
@@ -750,18 +788,21 @@ class FlowGraphDiffer:
                 pf = after_parent.get("file", "")
                 p_line = int(after_parent.get("line", 1) or 1)
                 if after_parent.get("kind") == "module":
-                    # After module docstring if present, else 0
-                    p_src = after_sources.get(pf, "")
-                    try:
-                        p_tree = ast.parse(p_src) if p_src else None
-                    except SyntaxError:
-                        p_tree = None
-                    if p_tree and p_tree.body and _is_docstring_stmt(p_tree.body[0]):
-                        default_insert_after = int(
-                            getattr(p_tree.body[0], "end_lineno", p_tree.body[0].lineno) or 0
-                        )
-                    else:
+                    if is_cpp_mode:
                         default_insert_after = 0
+                    else:
+                        # After module docstring if present, else 0
+                        p_src = after_sources.get(pf, "")
+                        try:
+                            p_tree = ast.parse(p_src) if p_src else None
+                        except SyntaxError:
+                            p_tree = None
+                        if p_tree and p_tree.body and _is_docstring_stmt(p_tree.body[0]):
+                            default_insert_after = int(
+                                getattr(p_tree.body[0], "end_lineno", p_tree.body[0].lineno) or 0
+                            )
+                        else:
+                            default_insert_after = 0
                 else:
                     default_insert_after = after_body_inserts.get(pf, {}).get(p_line, p_line)
 

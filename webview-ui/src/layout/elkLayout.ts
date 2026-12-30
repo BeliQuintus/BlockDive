@@ -16,7 +16,21 @@ import {
   type IsolationMode,
   type LayerLayoutOverrides,
   type NoiseFilters,
+  type RuleViolation,
 } from '../types';
+import {
+  DEFAULT_LAYOUT_DIRECTION,
+  DEFAULT_LAYOUT_SPACING,
+  buildElkLayoutOptions,
+  type LayoutDirection,
+} from './layoutModes';
+import {
+  expandNodesWithKindVisibility,
+  isContainerKindGroup,
+  nodeKindToGroup,
+  resolveKindVisibility,
+  type KindVisibilityMap,
+} from '../utils/kindVisibility';
 
 export type IsolationRole = 'target' | 'upstream' | 'downstream' | 'unrelated';
 export type EdgeIsolationRole = 'upstream' | 'downstream' | 'unrelated';
@@ -54,6 +68,8 @@ export interface ProjectLayerOptions {
   strictContracts?: boolean;
   /** Optional v0.3 Design Mode blueprint overlay (ghost blocks, planned edges, removal marks, suggestions). */
   blueprint?: BlockDiveBlueprint | null;
+  /** Optional per-kind visibility map (container kinds unwrap children; leaf kinds hide). */
+  visibleKinds?: Partial<KindVisibilityMap>;
 }
 
 export interface FlowBlockNodeData extends Record<string, unknown> {
@@ -88,6 +104,9 @@ export interface FlowCanvasEdgeData extends Record<string, unknown> {
   /** v0.3 Design Mode metadata */
   isPlannedEdge?: boolean;
   markedForRemoval?: boolean;
+  /** v0.4 Guardrails & telemetry */
+  violation?: RuleViolation;
+  runtimeCount?: number;
 }
 
 export type FlowCanvasNode = Node<FlowBlockNodeData, 'flowBlock'>;
@@ -127,9 +146,6 @@ export interface ProjectedLayer {
   suggestionsByNodeId?: Record<string, AgentSuggestion[]>;
 }
 
-/** Alias matching architecture docs and worker brief. */
-export type ProjectedLayerGraph = ProjectedLayer;
-
 /** Minimal input accepted by `computeElkLayout` (backwards-compatible with `{ nodes, edges }`). */
 export type ProjectedLayerInput = Pick<ProjectedLayer, 'nodes' | 'edges'> &
   Partial<Omit<ProjectedLayer, 'nodes' | 'edges'>>;
@@ -137,6 +153,10 @@ export type ProjectedLayerInput = Pick<ProjectedLayer, 'nodes' | 'edges'> &
 export interface ComputeElkLayoutOptions {
   /** React Flow edge type to assign (defaults to `'smoothstep'`; pass `'flowEdge'` when registered). */
   edgeType?: string;
+  /** Layout direction / algorithm mode (`'RIGHT' | 'DOWN' | 'UP' | 'FORCE'`). */
+  layoutDirection?: LayoutDirection;
+  /** Spacing / gravity multiplier (`0.5`–`2.5`, default `1.0`). */
+  layoutSpacing?: number;
 }
 
 export interface ElkLayoutResult {
@@ -149,7 +169,9 @@ export const EDGE_ANIMATION_THROTTLE_THRESHOLD = 50;
 
 const DEFAULT_NODE_WIDTH = 220;
 const DEFAULT_NODE_HEIGHT = 76;
-const CONTAINER_PADDING = '[top=48,left=20,bottom=20,right=20]';
+const CONTAINER_MIN_HEADER_Y = 40;
+const CONTAINER_SIDE_PAD = 18;
+const CONTAINER_PADDING = '[top=52,left=18,bottom=18,right=18]';
 
 const elk = new ELK();
 
@@ -439,12 +461,21 @@ function applyCustomGroups(
 
 function buildHierarchicalAncestorMap(
   visibleNodes: FlowNode[],
-  visibleSet: Set<string>
+  visibleSet: Set<string>,
+  visibleKinds?: KindVisibilityMap | null
 ): Map<string, string> {
   const descendantToVisible = new Map<string, string>();
 
   function assign(node: FlowNode, nearestVisibleId: string): void {
-    const activeVisible = visibleSet.has(node.id) ? node.id : nearestVisibleId;
+    const isVisible = visibleSet.has(node.id);
+    if (!isVisible && visibleKinds) {
+      const grp = nodeKindToGroup(node.kind);
+      if (!visibleKinds[grp] && !isContainerKindGroup(grp)) {
+        // Hidden leaf kind: do not lift its edges onto an ancestor
+        return;
+      }
+    }
+    const activeVisible = isVisible ? node.id : nearestVisibleId;
     descendantToVisible.set(node.id, activeVisible);
     for (const child of node.children) {
       assign(child, activeVisible);
@@ -665,8 +696,11 @@ export function projectLayerGraph(
     }
   }
 
-  // 1. Expand flattened folders at the current layer
-  const expandedTopNodes = expandFlattenedNodes(rawTopNodes, flattenedSet);
+  // 1. Expand flattened folders & per-kind visibility at the current layer
+  const resolvedKinds = options.visibleKinds ? resolveKindVisibility(options.visibleKinds) : null;
+  const expandedTopNodes = resolvedKinds
+    ? expandNodesWithKindVisibility(rawTopNodes, resolvedKinds, flattenedSet)
+    : expandFlattenedNodes(rawTopNodes, flattenedSet);
 
   // 2. Apply noise filters & diff slicing at the top level
   const filteredTopNodes = expandedTopNodes.filter(
@@ -708,7 +742,9 @@ export function projectLayerGraph(
       }
 
       if (currentDepth < depthHorizon && node.children.length > 0) {
-        const expandedChildren = expandFlattenedNodes(node.children, flattenedSet);
+        const expandedChildren = resolvedKinds
+          ? expandNodesWithKindVisibility(node.children, resolvedKinds, flattenedSet)
+          : expandFlattenedNodes(node.children, flattenedSet);
         const visibleChildren = expandedChildren.filter(
           (child) => !shouldHideNode(child, noiseFilters, hiddenSet, diffFilter, dismissedSet)
         );
@@ -774,7 +810,8 @@ export function projectLayerGraph(
   const activeContainers = new Set<string>(Object.values(parentByNodeId));
 
   // 6. Build ancestor map for edge lifting
-  const ancestorMap = buildHierarchicalAncestorMap(finalNodes, finalNodeIdSet);
+  const ancestorMap = buildHierarchicalAncestorMap(finalNodes, finalNodeIdSet, resolvedKinds);
+  const finalNodeById = new Map(finalNodes.map((n) => [n.id, n]));
 
   // 7. Lift & merge edges
   const mergedEdges = new Map<string, FlowEdge>();
@@ -803,6 +840,14 @@ export function projectLayerGraph(
       if (!existing.label && edge.label) {
         existing.label = edge.label;
       }
+      if (edge.violation) {
+        if (!existing.violation || (existing.violation.severity !== 'error' && edge.violation.severity === 'error')) {
+          existing.violation = edge.violation;
+        }
+      }
+      if (typeof edge.runtimeCount === 'number' && edge.runtimeCount > 0) {
+        existing.runtimeCount = (existing.runtimeCount ?? 0) + edge.runtimeCount;
+      }
     } else {
       mergedEdges.set(mergeKey, {
         ...edge,
@@ -813,7 +858,24 @@ export function projectLayerGraph(
     }
   }
 
-  let finalEdges = Array.from(mergedEdges.values());
+  let finalEdges = Array.from(mergedEdges.values()).map((edge) => {
+    const srcNode = finalNodeById.get(edge.source);
+    const tgtNode = finalNodeById.get(edge.target);
+    const isFileOrFolderPair =
+      srcNode &&
+      tgtNode &&
+      (srcNode.kind === 'module' || srcNode.kind === 'folder') &&
+      (tgtNode.kind === 'module' || tgtNode.kind === 'folder');
+    if (isFileOrFolderPair && edge.weight > 1) {
+      if (edge.kind === 'call_flow') {
+        return { ...edge, label: `${edge.weight} calls` };
+      }
+      if (edge.kind === 'library_feed') {
+        return { ...edge, label: `${edge.weight} imports` };
+      }
+    }
+    return edge;
+  });
 
   // 7b. Inject v0.3 planned edges whose endpoints are visible (or lift into visible ancestors)
   const plannedEdgeIdSet = new Set<string>();
@@ -990,13 +1052,16 @@ function edgeColor(kind: EdgeKind, isFeedback: boolean): string {
  */
 export function buildElkGraph(
   projected: ProjectedLayerInput,
-  overrides: LayerLayoutOverrides = {}
+  overrides: LayerLayoutOverrides = {},
+  options: ComputeElkLayoutOptions = {}
 ): ElkNode {
   const parentByNodeId = projected.parentByNodeId ?? {};
   const containerSet = new Set(projected.containerNodeIds ?? Object.values(parentByNodeId));
   const hasHierarchy = containerSet.size > 0;
   const isSoloIsolation = projected.isolationMode === 'solo';
   const nodeRoles = projected.nodeIsolationRoles ?? {};
+  const direction = options.layoutDirection ?? DEFAULT_LAYOUT_DIRECTION;
+  const spacing = options.layoutSpacing ?? DEFAULT_LAYOUT_SPACING;
 
   // Group children by their projected parent
   const childrenByParent = new Map<string | null, FlowNode[]>();
@@ -1007,6 +1072,8 @@ export function buildElkGraph(
     childrenByParent.set(parentId, list);
   }
 
+  const projectedNodeById = new Map(projected.nodes.map((n) => [n.id, n]));
+
   function toElkNode(node: FlowNode): ElkNode {
     const manual = overrides[node.id];
     const nestedChildren = childrenByParent.get(node.id) ?? [];
@@ -1014,22 +1081,35 @@ export function buildElkGraph(
     if (nestedChildren.length > 0) {
       return {
         id: node.id,
-        layoutOptions: {
-          'elk.padding': CONTAINER_PADDING,
-          'elk.algorithm': 'layered',
-          'elk.direction': 'RIGHT',
-          'elk.spacing.nodeNode': '24',
-          'elk.layered.spacing.nodeNodeBetweenLayers': '60',
-        },
+        layoutOptions: buildElkLayoutOptions({
+          direction,
+          spacing,
+          isSoloIsolation,
+          isContainer: true,
+          padding: CONTAINER_PADDING,
+        }),
         children: nestedChildren.map(toElkNode),
       };
     }
 
-    return {
+    const leafOpts: Record<string, string> = {};
+    if (direction !== 'FORCE') {
+      if (node.kind === 'ext_input') {
+        leafOpts['elk.layered.layering.layerConstraint'] = 'FIRST_SEPARATE';
+      } else if (node.kind === 'ext_output') {
+        leafOpts['elk.layered.layering.layerConstraint'] = 'LAST_SEPARATE';
+      }
+    }
+
+    const elkNode: ElkNode = {
       id: node.id,
       width: manual?.width ?? DEFAULT_NODE_WIDTH,
       height: manual?.height ?? DEFAULT_NODE_HEIGHT,
     };
+    if (Object.keys(leafOpts).length > 0) {
+      elkNode.layoutOptions = leafOpts;
+    }
+    return elkNode;
   }
 
   const topLevelNodes = childrenByParent.get(null) ?? [];
@@ -1037,6 +1117,7 @@ export function buildElkGraph(
 
   // Filter edges for ELK rank assignment:
   // - Exclude self-loops (ELK layered handles non-self-loops cleanest)
+  // - Orient edges as IN -> consumer and producer -> OUT for strict layering
   // - In solo isolation mode, omit feedback/reverse edges so left-to-right rank
   //   strictly orders Inputs (upstream) -> Selected Block (target) -> Outputs (downstream).
   const elkEdges: ElkExtendedEdge[] = projected.edges
@@ -1059,24 +1140,36 @@ export function buildElkGraph(
       }
       return true;
     })
-    .map((edge) => ({
-      id: edge.id,
-      sources: [edge.source],
-      targets: [edge.target],
-    }));
+    .map((edge) => {
+      const srcNode = projectedNodeById.get(edge.source);
+      const tgtNode = projectedNodeById.get(edge.target);
+      const shouldReverse =
+        (srcNode?.kind === 'ext_output' && tgtNode?.kind !== 'ext_output') ||
+        (tgtNode?.kind === 'ext_input' && srcNode?.kind !== 'ext_input');
+      const e: ElkExtendedEdge = {
+        id: edge.id,
+        sources: [shouldReverse ? edge.target : edge.source],
+        targets: [shouldReverse ? edge.source : edge.target],
+      };
+      if (edge.label) {
+        e.labels = [
+          {
+            text: edge.label,
+            width: Math.min(180, Math.max(36, edge.label.length * 6 + 16)),
+            height: 20,
+          },
+        ];
+      }
+      return e;
+    });
 
-  const rootLayoutOptions: Record<string, string> = {
-    'elk.algorithm': 'layered',
-    'elk.direction': 'RIGHT',
-    'elk.spacing.nodeNode': '32',
-    'elk.layered.spacing.nodeNodeBetweenLayers': isSoloIsolation ? '100' : '80',
-    'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
-    'elk.edgeRouting': 'ORTHOGONAL',
-  };
-
-  if (hasHierarchy) {
-    rootLayoutOptions['elk.hierarchyHandling'] = 'INCLUDE_CHILDREN';
-  }
+  const rootLayoutOptions = buildElkLayoutOptions({
+    direction,
+    spacing,
+    isSoloIsolation,
+    hasHierarchy,
+    isContainer: false,
+  });
 
   return {
     id: 'root',
@@ -1185,10 +1278,113 @@ export function materializeElkLayout(
 
     if (parentId) {
       rfNode.parentId = parentId;
+      rfNode.extent = 'parent';
     }
 
     return rfNode;
   });
+
+  // Post-pass: guarantee every child node sits strictly inside its parent container
+  // below the header bar (x >= 0, y >= 40, x + w <= parent.w, y + h <= parent.h).
+  const rfById = new Map(rfNodes.map((n) => [n.id, n]));
+  const childrenMap = new Map<string, FlowCanvasNode[]>();
+  for (const n of rfNodes) {
+    if (n.parentId && rfById.has(n.parentId)) {
+      const list = childrenMap.get(n.parentId) ?? [];
+      list.push(n);
+      childrenMap.set(n.parentId, list);
+    }
+  }
+  const visitedPad = new Set<string>();
+  function enforceParentBounds(nodeId: string): void {
+    if (visitedPad.has(nodeId)) return;
+    visitedPad.add(nodeId);
+    const kids = childrenMap.get(nodeId);
+    const parent = rfById.get(nodeId);
+    if (!kids || !parent || kids.length === 0) return;
+    for (const k of kids) {
+      enforceParentBounds(k.id);
+    }
+    let minX = Infinity;
+    let minY = Infinity;
+    for (const k of kids) {
+      minX = Math.min(minX, k.position.x);
+      minY = Math.min(minY, k.position.y);
+    }
+    const shiftX = minX < 0 ? -minX + CONTAINER_SIDE_PAD : 0;
+    const shiftY = minY < CONTAINER_MIN_HEADER_Y ? CONTAINER_MIN_HEADER_Y - minY : 0;
+    let maxRight = 0;
+    let maxBottom = 0;
+    for (const k of kids) {
+      if (shiftX !== 0 || shiftY !== 0) {
+        k.position = {
+          x: k.position.x + shiftX,
+          y: k.position.y + shiftY,
+        };
+      }
+      const kw = typeof k.style?.width === 'number' ? k.style.width : DEFAULT_NODE_WIDTH;
+      const kh =
+        typeof k.style?.height === 'number'
+          ? k.style.height
+          : typeof k.style?.minHeight === 'number'
+            ? k.style.minHeight
+            : DEFAULT_NODE_HEIGHT;
+      maxRight = Math.max(maxRight, k.position.x + kw + CONTAINER_SIDE_PAD);
+      maxBottom = Math.max(maxBottom, k.position.y + kh + CONTAINER_SIDE_PAD);
+    }
+    const curW = typeof parent.style?.width === 'number' ? parent.style.width : DEFAULT_NODE_WIDTH;
+    const curH = typeof parent.style?.height === 'number' ? parent.style.height : DEFAULT_NODE_HEIGHT;
+    parent.style = {
+      ...parent.style,
+      width: Math.max(curW, maxRight),
+      height: Math.max(curH, maxBottom),
+    };
+  }
+  for (const parentId of childrenMap.keys()) {
+    enforceParentBounds(parentId);
+  }
+
+  // Top-level sibling overlap guard (guarantees no two MOD/DIR/top-level boxes overlap)
+  const direction = options.layoutDirection ?? DEFAULT_LAYOUT_DIRECTION;
+  const spacing = options.layoutSpacing ?? DEFAULT_LAYOUT_SPACING;
+  const overlapGap = Math.max(16, Math.round(32 * spacing));
+  const topNodes = rfNodes
+    .filter((n) => !n.parentId)
+    .sort((a, b) => a.position.x - b.position.x || a.position.y - b.position.y || a.id.localeCompare(b.id));
+
+  const nodeSize = (n: FlowCanvasNode) => ({
+    w: typeof n.style?.width === 'number' ? n.style.width : DEFAULT_NODE_WIDTH,
+    h:
+      typeof n.style?.height === 'number'
+        ? n.style.height
+        : typeof n.style?.minHeight === 'number'
+          ? n.style.minHeight
+          : DEFAULT_NODE_HEIGHT,
+  });
+
+  const pushVertical = direction === 'RIGHT' || direction === 'FORCE';
+  for (let pass = 0; pass < 8; pass += 1) {
+    let moved = false;
+    for (let i = 0; i < topNodes.length; i += 1) {
+      const a = topNodes[i]!;
+      const sa = nodeSize(a);
+      for (let j = i + 1; j < topNodes.length; j += 1) {
+        const b = topNodes[j]!;
+        const sb = nodeSize(b);
+        const overlapX = a.position.x < b.position.x + sb.w + overlapGap && a.position.x + sa.w + overlapGap > b.position.x;
+        const overlapY = a.position.y < b.position.y + sb.h + overlapGap && a.position.y + sa.h + overlapGap > b.position.y;
+        if (overlapX && overlapY) {
+          if (pushVertical) {
+            b.position = { x: b.position.x, y: a.position.y + sa.h + overlapGap };
+          } else {
+            b.position = { x: a.position.x + sa.w + overlapGap, y: b.position.y };
+          }
+          moved = true;
+        }
+      }
+    }
+    if (!moved) break;
+  }
 
   const rfEdges: FlowCanvasEdge[] = projected.edges.map((flowEdge) => {
     const stroke = edgeColor(flowEdge.kind, flowEdge.is_feedback);
@@ -1234,6 +1430,8 @@ export function materializeElkLayout(
         strictContracts,
         isPlannedEdge: plannedEdgeSet.has(flowEdge.id) || undefined,
         markedForRemoval: markedRemovalEdgeSet.has(flowEdge.id) || undefined,
+        violation: flowEdge.violation,
+        runtimeCount: flowEdge.runtimeCount,
       },
     };
   });
@@ -1254,7 +1452,7 @@ export async function computeElkLayout(
     return { nodes: [], edges: [] };
   }
 
-  const elkGraph = buildElkGraph(projected, overrides);
+  const elkGraph = buildElkGraph(projected, overrides, options);
   const laidOut = await elk.layout(elkGraph);
   return materializeElkLayout(projected, laidOut, overrides, options);
 }

@@ -1,0 +1,2746 @@
+{
+  "schemaVersion": "1.0",
+  "language": "cpp",
+  "rootFile": "<workspace-root>/tests/fixtures/cpp_flight",
+  "analyzedFiles": [
+    "<workspace-root>/tests/fixtures/cpp_flight/include/pid.hpp",
+    "<workspace-root>/tests/fixtures/cpp_flight/include/telemetry_db.hpp",
+    "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+    "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+    "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp"
+  ],
+  "followImports": true,
+  "maxDepthConfigured": 0,
+  "generatedAt": "2026-12-29T17:02:00Z",
+  "diagnostics": [
+    {
+      "severity": "info",
+      "code": "CPP_FALLBACK_PARSER",
+      "message": "Clang/libclang not found on PATH; analyzed with BlockDive built-in stdlib C/C++ parser.",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight",
+      "line": null,
+      "col": null
+    },
+    {
+      "severity": "error",
+      "code": "ARCH_RULE_VIOLATION",
+      "message": "[no-db-in-flight-loop] Real-time flight loop must not call TelemetryDB directly; publish to ring buffer. (run_tick -> record_sample)",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+      "line": 8,
+      "col": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "folder:include",
+      "parentId": null,
+      "kind": "folder",
+      "subkind": "directory",
+      "label": "include",
+      "qualifiedName": "include",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight/include",
+      "line": 1,
+      "endLine": 1,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.324,
+      "docstring": "",
+      "signature": "include/",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 0,
+        "externalInDegree": 4,
+        "externalOutDegree": 5
+      },
+      "children": [
+        {
+          "id": "mod:include_pid.hpp",
+          "parentId": "folder:include",
+          "kind": "module",
+          "subkind": null,
+          "label": "pid.hpp",
+          "qualifiedName": "include/pid.hpp",
+          "file": "<workspace-root>/tests/fixtures/cpp_flight/include/pid.hpp",
+          "line": 1,
+          "endLine": 24,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.535,
+          "docstring": "",
+          "signature": "include/pid.hpp",
+          "inputs": [],
+          "outputs": [],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [],
+          "unresolvedCalls": [],
+          "metrics": {
+            "loc": 24,
+            "complexity": 1,
+            "inDegree": 0,
+            "outDegree": 2,
+            "externalInDegree": 2,
+            "externalOutDegree": 2
+          },
+          "children": [
+            {
+              "id": "cls:flight_PIDController",
+              "parentId": "mod:include_pid.hpp",
+              "kind": "class",
+              "subkind": "class",
+              "label": "PIDController",
+              "qualifiedName": "flight::PIDController",
+              "file": "<workspace-root>/tests/fixtures/cpp_flight/include/pid.hpp",
+              "line": 6,
+              "endLine": 22,
+              "col": 0,
+              "depth": 2,
+              "importance": 0.293,
+              "docstring": "Closed-loop PID attitude controller with anti-windup clamping.",
+              "signature": "class PIDController",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 17,
+                "complexity": 1,
+                "inDegree": 0,
+                "outDegree": 0,
+                "externalInDegree": 2,
+                "externalOutDegree": 0
+              },
+              "children": [
+                {
+                  "id": "meth:flight_PIDController_PIDController",
+                  "parentId": "cls:flight_PIDController",
+                  "kind": "method",
+                  "subkind": "constructor",
+                  "label": "PIDController",
+                  "qualifiedName": "flight::PIDController::PIDController",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                  "line": 7,
+                  "endLine": 13,
+                  "col": 0,
+                  "depth": 3,
+                  "importance": 0.358,
+                  "docstring": "",
+                  "signature": "(double kp, double ki, double kd) -> void",
+                  "inputs": [
+                    {
+                      "name": "kp",
+                      "type": "double",
+                      "default": null
+                    },
+                    {
+                      "name": "ki",
+                      "type": "double",
+                      "default": null
+                    },
+                    {
+                      "name": "kd",
+                      "type": "double",
+                      "default": null
+                    }
+                  ],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [
+                    "this->m_integral",
+                    "this->m_kd",
+                    "this->m_ki",
+                    "this->m_kp",
+                    "this->m_prev_error"
+                  ],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 7,
+                    "complexity": 1,
+                    "inDegree": 0,
+                    "outDegree": 1,
+                    "externalInDegree": 0,
+                    "externalOutDegree": 1
+                  },
+                  "children": [
+                    {
+                      "id": "step:flight_PIDController_PIDController:state_update_1",
+                      "parentId": "meth:flight_PIDController_PIDController",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "this->m_kp = kp",
+                      "qualifiedName": "flight::PIDController::PIDController.step_1",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 8,
+                      "endLine": 8,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.245,
+                      "docstring": "",
+                      "signature": "this->m_kp = kp",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 0,
+                        "outDegree": 1,
+                        "externalInDegree": 0,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_PIDController_PIDController:state_update_2",
+                      "parentId": "meth:flight_PIDController_PIDController",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "this->m_ki = ki",
+                      "qualifiedName": "flight::PIDController::PIDController.step_2",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 9,
+                      "endLine": 9,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.355,
+                      "docstring": "",
+                      "signature": "this->m_ki = ki",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_PIDController_PIDController:state_update_3",
+                      "parentId": "meth:flight_PIDController_PIDController",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "this->m_kd = kd",
+                      "qualifiedName": "flight::PIDController::PIDController.step_3",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 10,
+                      "endLine": 10,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.355,
+                      "docstring": "",
+                      "signature": "this->m_kd = kd",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_PIDController_PIDController:state_update_4",
+                      "parentId": "meth:flight_PIDController_PIDController",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "this->m_integral = 0.0",
+                      "qualifiedName": "flight::PIDController::PIDController.step_4",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 11,
+                      "endLine": 11,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.355,
+                      "docstring": "",
+                      "signature": "this->m_integral = 0.0",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_PIDController_PIDController:state_update_5",
+                      "parentId": "meth:flight_PIDController_PIDController",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "this->m_prev_error = 0.0",
+                      "qualifiedName": "flight::PIDController::PIDController.step_5",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 12,
+                      "endLine": 12,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.245,
+                      "docstring": "",
+                      "signature": "this->m_prev_error = 0.0",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 0,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 0
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    }
+                  ],
+                  "usr": "c:@N@flight@S@PIDController@F@PIDController#double#double#double",
+                  "declarationFile": "<workspace-root>/tests/fixtures/cpp_flight/include/pid.hpp",
+                  "declarationLine": 8,
+                  "telemetry": {
+                    "git": {
+                      "commits": 14,
+                      "linesAdded": 220,
+                      "linesDeleted": 90,
+                      "churnScore": 0.61,
+                      "primaryAuthor": "Bob Patel",
+                      "lastModified": "2026-12-18T09:10:00Z",
+                      "authorCount": 2
+                    }
+                  }
+                },
+                {
+                  "id": "meth:flight_PIDController_compute",
+                  "parentId": "cls:flight_PIDController",
+                  "kind": "method",
+                  "subkind": null,
+                  "label": "compute",
+                  "qualifiedName": "flight::PIDController::compute",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                  "line": 15,
+                  "endLine": 22,
+                  "col": 0,
+                  "depth": 3,
+                  "importance": 0.798,
+                  "docstring": "Compute actuator torque command for the current time step.",
+                  "signature": "(double setpoint, double measured, double dt = 0.01) -> double",
+                  "inputs": [
+                    {
+                      "name": "setpoint",
+                      "type": "double",
+                      "default": null
+                    },
+                    {
+                      "name": "measured",
+                      "type": "double",
+                      "default": null
+                    },
+                    {
+                      "name": "dt",
+                      "type": "double",
+                      "default": "0.01"
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "name": "return",
+                      "type": "double",
+                      "expr": null
+                    }
+                  ],
+                  "stateReads": [
+                    "this->m_integral",
+                    "this->m_kd",
+                    "this->m_ki",
+                    "this->m_kp",
+                    "this->m_prev_error"
+                  ],
+                  "stateWrites": [
+                    "this->m_integral",
+                    "this->m_prev_error"
+                  ],
+                  "calls": [
+                    "std::clamp"
+                  ],
+                  "unresolvedCalls": [
+                    "std::clamp"
+                  ],
+                  "metrics": {
+                    "loc": 8,
+                    "complexity": 1,
+                    "inDegree": 4,
+                    "outDegree": 1,
+                    "externalInDegree": 3,
+                    "externalOutDegree": 0
+                  },
+                  "children": [
+                    {
+                      "id": "step:flight_PIDController_compute:compute_group_1",
+                      "parentId": "meth:flight_PIDController_compute",
+                      "kind": "logic_step",
+                      "subkind": "compute_group",
+                      "label": "double error = setpoint - measured",
+                      "qualifiedName": "flight::PIDController::compute.step_1",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 16,
+                      "endLine": 16,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.245,
+                      "docstring": "",
+                      "signature": "double error = setpoint - measured",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 0,
+                        "outDegree": 1,
+                        "externalInDegree": 0,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_PIDController_compute:state_update_2",
+                      "parentId": "meth:flight_PIDController_compute",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "this->m_integral = std::clamp(this->m_integral + error *",
+                      "qualifiedName": "flight::PIDController::compute.step_2",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 17,
+                      "endLine": 17,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.355,
+                      "docstring": "",
+                      "signature": "this->m_integral = std::clamp(this->m_integral + error *",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_PIDController_compute:state_update_3",
+                      "parentId": "meth:flight_PIDController_compute",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "double derivative = (dt > 0.0) ? (error - this->m_prev_e",
+                      "qualifiedName": "flight::PIDController::compute.step_3",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 18,
+                      "endLine": 18,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.355,
+                      "docstring": "",
+                      "signature": "double derivative = (dt > 0.0) ? (error - this->m_prev_e",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_PIDController_compute:state_update_4",
+                      "parentId": "meth:flight_PIDController_compute",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "this->m_prev_error = error",
+                      "qualifiedName": "flight::PIDController::compute.step_4",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 19,
+                      "endLine": 19,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.355,
+                      "docstring": "",
+                      "signature": "this->m_prev_error = error",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_PIDController_compute:state_update_5",
+                      "parentId": "meth:flight_PIDController_compute",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "double output = this->m_kp * error + this->m_ki * this->",
+                      "qualifiedName": "flight::PIDController::compute.step_5",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 20,
+                      "endLine": 20,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.355,
+                      "docstring": "",
+                      "signature": "double output = this->m_kp * error + this->m_ki * this->",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_PIDController_compute:return_step_6",
+                      "parentId": "meth:flight_PIDController_compute",
+                      "kind": "logic_step",
+                      "subkind": "return_step",
+                      "label": "return output",
+                      "qualifiedName": "flight::PIDController::compute.step_6",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 21,
+                      "endLine": 21,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.245,
+                      "docstring": "",
+                      "signature": "return output",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 0,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 0
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    }
+                  ],
+                  "usr": "c:@N@flight@S@PIDController@F@compute#double#double#double",
+                  "declarationFile": "<workspace-root>/tests/fixtures/cpp_flight/include/pid.hpp",
+                  "declarationLine": 11,
+                  "telemetry": {
+                    "runtime": {
+                      "hitCount": 1000,
+                      "totalMs": 4.8,
+                      "avgMs": 0.0048,
+                      "heatScore": 1.0
+                    },
+                    "git": {
+                      "commits": 14,
+                      "linesAdded": 220,
+                      "linesDeleted": 90,
+                      "churnScore": 0.61,
+                      "primaryAuthor": "Bob Patel",
+                      "lastModified": "2026-12-18T09:10:00Z",
+                      "authorCount": 2
+                    }
+                  }
+                },
+                {
+                  "id": "meth:flight_PIDController_reset",
+                  "parentId": "cls:flight_PIDController",
+                  "kind": "method",
+                  "subkind": null,
+                  "label": "reset",
+                  "qualifiedName": "flight::PIDController::reset",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                  "line": 24,
+                  "endLine": 27,
+                  "col": 0,
+                  "depth": 3,
+                  "importance": 0.468,
+                  "docstring": "Reset accumulated integral and previous error state.",
+                  "signature": "() -> void",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [
+                    "this->m_integral",
+                    "this->m_prev_error"
+                  ],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 4,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 1,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 1
+                  },
+                  "children": [
+                    {
+                      "id": "step:flight_PIDController_reset:state_update_1",
+                      "parentId": "meth:flight_PIDController_reset",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "this->m_integral = 0.0",
+                      "qualifiedName": "flight::PIDController::reset.step_1",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 25,
+                      "endLine": 25,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.245,
+                      "docstring": "",
+                      "signature": "this->m_integral = 0.0",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 0,
+                        "outDegree": 1,
+                        "externalInDegree": 0,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_PIDController_reset:state_update_2",
+                      "parentId": "meth:flight_PIDController_reset",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "this->m_prev_error = 0.0",
+                      "qualifiedName": "flight::PIDController::reset.step_2",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+                      "line": 26,
+                      "endLine": 26,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.245,
+                      "docstring": "",
+                      "signature": "this->m_prev_error = 0.0",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 0,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 0
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 14,
+                          "linesAdded": 220,
+                          "linesDeleted": 90,
+                          "churnScore": 0.61,
+                          "primaryAuthor": "Bob Patel",
+                          "lastModified": "2026-12-18T09:10:00Z",
+                          "authorCount": 2
+                        }
+                      }
+                    }
+                  ],
+                  "usr": "c:@N@flight@S@PIDController@F@reset#",
+                  "declarationFile": "<workspace-root>/tests/fixtures/cpp_flight/include/pid.hpp",
+                  "declarationLine": 14,
+                  "telemetry": {
+                    "runtime": {
+                      "hitCount": 12,
+                      "totalMs": 0.05,
+                      "avgMs": 0.0042,
+                      "heatScore": 0.012
+                    },
+                    "git": {
+                      "commits": 14,
+                      "linesAdded": 220,
+                      "linesDeleted": 90,
+                      "churnScore": 0.61,
+                      "primaryAuthor": "Bob Patel",
+                      "lastModified": "2026-12-18T09:10:00Z",
+                      "authorCount": 2
+                    }
+                  }
+                }
+              ],
+              "usr": "c:@N@flight@S@PIDController",
+              "telemetry": {
+                "git": {
+                  "commits": 9,
+                  "linesAdded": 88,
+                  "linesDeleted": 24,
+                  "churnScore": 0.35,
+                  "primaryAuthor": "Bob Patel",
+                  "lastModified": "2026-12-18T09:10:00Z",
+                  "authorCount": 2
+                }
+              }
+            }
+          ],
+          "telemetry": {
+            "git": {
+              "commits": 9,
+              "linesAdded": 88,
+              "linesDeleted": 24,
+              "churnScore": 0.35,
+              "primaryAuthor": "Bob Patel",
+              "lastModified": "2026-12-18T09:10:00Z",
+              "authorCount": 2
+            }
+          }
+        },
+        {
+          "id": "mod:include_telemetry_db.hpp",
+          "parentId": "folder:include",
+          "kind": "module",
+          "subkind": null,
+          "label": "telemetry_db.hpp",
+          "qualifiedName": "include/telemetry_db.hpp",
+          "file": "<workspace-root>/tests/fixtures/cpp_flight/include/telemetry_db.hpp",
+          "line": 1,
+          "endLine": 18,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.645,
+          "docstring": "",
+          "signature": "include/telemetry_db.hpp",
+          "inputs": [],
+          "outputs": [],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [],
+          "unresolvedCalls": [],
+          "metrics": {
+            "loc": 18,
+            "complexity": 1,
+            "inDegree": 1,
+            "outDegree": 2,
+            "externalInDegree": 2,
+            "externalOutDegree": 3
+          },
+          "children": [
+            {
+              "id": "cls:flight_TelemetryDB",
+              "parentId": "mod:include_telemetry_db.hpp",
+              "kind": "class",
+              "subkind": "class",
+              "label": "TelemetryDB",
+              "qualifiedName": "flight::TelemetryDB",
+              "file": "<workspace-root>/tests/fixtures/cpp_flight/include/telemetry_db.hpp",
+              "line": 7,
+              "endLine": 16,
+              "col": 0,
+              "depth": 2,
+              "importance": 0.293,
+              "docstring": "Persistent flight telemetry database sink.",
+              "signature": "class TelemetryDB",
+              "inputs": [],
+              "outputs": [],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 10,
+                "complexity": 1,
+                "inDegree": 0,
+                "outDegree": 0,
+                "externalInDegree": 1,
+                "externalOutDegree": 1
+              },
+              "children": [
+                {
+                  "id": "meth:flight_TelemetryDB_TelemetryDB",
+                  "parentId": "cls:flight_TelemetryDB",
+                  "kind": "method",
+                  "subkind": "constructor",
+                  "label": "TelemetryDB",
+                  "qualifiedName": "flight::TelemetryDB::TelemetryDB",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp",
+                  "line": 7,
+                  "endLine": 9,
+                  "col": 0,
+                  "depth": 3,
+                  "importance": 0.358,
+                  "docstring": "",
+                  "signature": "(const std::string& path) -> void",
+                  "inputs": [
+                    {
+                      "name": "path",
+                      "type": "const std::string&",
+                      "default": null
+                    }
+                  ],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [
+                    "this->m_path"
+                  ],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 3,
+                    "complexity": 1,
+                    "inDegree": 0,
+                    "outDegree": 1,
+                    "externalInDegree": 0,
+                    "externalOutDegree": 1
+                  },
+                  "children": [
+                    {
+                      "id": "step:flight_TelemetryDB_TelemetryDB:state_update_1",
+                      "parentId": "meth:flight_TelemetryDB_TelemetryDB",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "this->m_path = path",
+                      "qualifiedName": "flight::TelemetryDB::TelemetryDB.step_1",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp",
+                      "line": 8,
+                      "endLine": 8,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.135,
+                      "docstring": "",
+                      "signature": "this->m_path = path",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 0,
+                        "outDegree": 0,
+                        "externalInDegree": 0,
+                        "externalOutDegree": 0
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 6,
+                          "linesAdded": 110,
+                          "linesDeleted": 32,
+                          "churnScore": 0.28,
+                          "primaryAuthor": "Dana Kim",
+                          "lastModified": "2026-12-11T16:45:00Z",
+                          "authorCount": 1
+                        }
+                      }
+                    }
+                  ],
+                  "usr": "c:@N@flight@S@TelemetryDB@F@TelemetryDB#c_std__stringR",
+                  "declarationFile": "<workspace-root>/tests/fixtures/cpp_flight/include/telemetry_db.hpp",
+                  "declarationLine": 9,
+                  "telemetry": {
+                    "git": {
+                      "commits": 6,
+                      "linesAdded": 110,
+                      "linesDeleted": 32,
+                      "churnScore": 0.28,
+                      "primaryAuthor": "Dana Kim",
+                      "lastModified": "2026-12-11T16:45:00Z",
+                      "authorCount": 1
+                    }
+                  }
+                },
+                {
+                  "id": "meth:flight_TelemetryDB_record_sample",
+                  "parentId": "cls:flight_TelemetryDB",
+                  "kind": "method",
+                  "subkind": null,
+                  "label": "record_sample",
+                  "qualifiedName": "flight::TelemetryDB::record_sample",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp",
+                  "line": 11,
+                  "endLine": 19,
+                  "col": 0,
+                  "depth": 3,
+                  "importance": 0.578,
+                  "docstring": "Append a single flight frame sample to storage.",
+                  "signature": "(double altitude, double torque) -> bool",
+                  "inputs": [
+                    {
+                      "name": "altitude",
+                      "type": "double",
+                      "default": null
+                    },
+                    {
+                      "name": "torque",
+                      "type": "double",
+                      "default": null
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "name": "return",
+                      "type": "bool",
+                      "expr": null
+                    }
+                  ],
+                  "stateReads": [
+                    "this->m_path"
+                  ],
+                  "stateWrites": [],
+                  "calls": [
+                    "out",
+                    "out.is_open",
+                    "std::cerr"
+                  ],
+                  "unresolvedCalls": [
+                    "out",
+                    "out.is_open"
+                  ],
+                  "metrics": {
+                    "loc": 9,
+                    "complexity": 2,
+                    "inDegree": 2,
+                    "outDegree": 1,
+                    "externalInDegree": 2,
+                    "externalOutDegree": 1
+                  },
+                  "children": [
+                    {
+                      "id": "step:flight_TelemetryDB_record_sample:state_update_1",
+                      "parentId": "meth:flight_TelemetryDB_record_sample",
+                      "kind": "logic_step",
+                      "subkind": "state_update",
+                      "label": "std::ofstream out(this->m_path, std::ios::app)",
+                      "qualifiedName": "flight::TelemetryDB::record_sample.step_1",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp",
+                      "line": 12,
+                      "endLine": 12,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.245,
+                      "docstring": "",
+                      "signature": "std::ofstream out(this->m_path, std::ios::app)",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 0,
+                        "outDegree": 1,
+                        "externalInDegree": 0,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 6,
+                          "linesAdded": 110,
+                          "linesDeleted": 32,
+                          "churnScore": 0.28,
+                          "primaryAuthor": "Dana Kim",
+                          "lastModified": "2026-12-11T16:45:00Z",
+                          "authorCount": 1
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_TelemetryDB_record_sample:decision_2",
+                      "parentId": "meth:flight_TelemetryDB_record_sample",
+                      "kind": "logic_step",
+                      "subkind": "decision",
+                      "label": "if (!out.is_open())",
+                      "qualifiedName": "flight::TelemetryDB::record_sample.step_2",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp",
+                      "line": 13,
+                      "endLine": 16,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.355,
+                      "docstring": "",
+                      "signature": "if (!out.is_open())",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 4,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 6,
+                          "linesAdded": 110,
+                          "linesDeleted": 32,
+                          "churnScore": 0.28,
+                          "primaryAuthor": "Dana Kim",
+                          "lastModified": "2026-12-11T16:45:00Z",
+                          "authorCount": 1
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_TelemetryDB_record_sample:compute_group_3",
+                      "parentId": "meth:flight_TelemetryDB_record_sample",
+                      "kind": "logic_step",
+                      "subkind": "compute_group",
+                      "label": "out << altitude << \",\" << torque << \"\\n\"",
+                      "qualifiedName": "flight::TelemetryDB::record_sample.step_3",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp",
+                      "line": 17,
+                      "endLine": 17,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.355,
+                      "docstring": "",
+                      "signature": "out << altitude << \",\" << torque << \"\\n\"",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 1,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 1
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 6,
+                          "linesAdded": 110,
+                          "linesDeleted": 32,
+                          "churnScore": 0.28,
+                          "primaryAuthor": "Dana Kim",
+                          "lastModified": "2026-12-11T16:45:00Z",
+                          "authorCount": 1
+                        }
+                      }
+                    },
+                    {
+                      "id": "step:flight_TelemetryDB_record_sample:return_step_4",
+                      "parentId": "meth:flight_TelemetryDB_record_sample",
+                      "kind": "logic_step",
+                      "subkind": "return_step",
+                      "label": "return true",
+                      "qualifiedName": "flight::TelemetryDB::record_sample.step_4",
+                      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp",
+                      "line": 18,
+                      "endLine": 18,
+                      "col": 4,
+                      "depth": 4,
+                      "importance": 0.245,
+                      "docstring": "",
+                      "signature": "return true",
+                      "inputs": [],
+                      "outputs": [],
+                      "stateReads": [],
+                      "stateWrites": [],
+                      "calls": [],
+                      "unresolvedCalls": [],
+                      "metrics": {
+                        "loc": 1,
+                        "complexity": 1,
+                        "inDegree": 1,
+                        "outDegree": 0,
+                        "externalInDegree": 1,
+                        "externalOutDegree": 0
+                      },
+                      "children": [],
+                      "telemetry": {
+                        "git": {
+                          "commits": 6,
+                          "linesAdded": 110,
+                          "linesDeleted": 32,
+                          "churnScore": 0.28,
+                          "primaryAuthor": "Dana Kim",
+                          "lastModified": "2026-12-11T16:45:00Z",
+                          "authorCount": 1
+                        }
+                      }
+                    }
+                  ],
+                  "usr": "c:@N@flight@S@TelemetryDB@F@record_sample#double#double",
+                  "declarationFile": "<workspace-root>/tests/fixtures/cpp_flight/include/telemetry_db.hpp",
+                  "declarationLine": 12,
+                  "telemetry": {
+                    "runtime": {
+                      "hitCount": 1000,
+                      "totalMs": 22.7,
+                      "avgMs": 0.0227,
+                      "heatScore": 1.0
+                    },
+                    "git": {
+                      "commits": 6,
+                      "linesAdded": 110,
+                      "linesDeleted": 32,
+                      "churnScore": 0.28,
+                      "primaryAuthor": "Dana Kim",
+                      "lastModified": "2026-12-11T16:45:00Z",
+                      "authorCount": 1
+                    }
+                  }
+                }
+              ],
+              "usr": "c:@N@flight@S@TelemetryDB",
+              "telemetry": {
+                "git": {
+                  "commits": 4,
+                  "linesAdded": 45,
+                  "linesDeleted": 12,
+                  "churnScore": 0.18,
+                  "primaryAuthor": "Dana Kim",
+                  "lastModified": "2026-12-11T16:45:00Z",
+                  "authorCount": 1
+                }
+              }
+            }
+          ],
+          "telemetry": {
+            "git": {
+              "commits": 4,
+              "linesAdded": 45,
+              "linesDeleted": 12,
+              "churnScore": 0.18,
+              "primaryAuthor": "Dana Kim",
+              "lastModified": "2026-12-11T16:45:00Z",
+              "authorCount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "folder:src",
+      "parentId": null,
+      "kind": "folder",
+      "subkind": "directory",
+      "label": "src",
+      "qualifiedName": "src",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight/src",
+      "line": 1,
+      "endLine": 1,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.324,
+      "docstring": "",
+      "signature": "src/",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 0,
+        "externalInDegree": 9,
+        "externalOutDegree": 4
+      },
+      "children": [
+        {
+          "id": "mod:src_flight_loop.cpp",
+          "parentId": "folder:src",
+          "kind": "module",
+          "subkind": null,
+          "label": "flight_loop.cpp",
+          "qualifiedName": "src/flight_loop.cpp",
+          "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+          "line": 1,
+          "endLine": 26,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.645,
+          "docstring": "",
+          "signature": "src/flight_loop.cpp",
+          "inputs": [],
+          "outputs": [],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [],
+          "unresolvedCalls": [],
+          "metrics": {
+            "loc": 26,
+            "complexity": 1,
+            "inDegree": 3,
+            "outDegree": 0,
+            "externalInDegree": 3,
+            "externalOutDegree": 4
+          },
+          "children": [
+            {
+              "id": "fn:flight_run_tick",
+              "parentId": "mod:src_flight_loop.cpp",
+              "kind": "function",
+              "subkind": null,
+              "label": "run_tick",
+              "qualifiedName": "flight::run_tick",
+              "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+              "line": 8,
+              "endLine": 14,
+              "col": 0,
+              "depth": 2,
+              "importance": 0.701,
+              "docstring": "Run a single real-time flight control tick.",
+              "signature": "(PIDController& pid, TelemetryDB& db, double target_alt, double current_alt) -> double",
+              "inputs": [
+                {
+                  "name": "pid",
+                  "type": "PIDController&",
+                  "default": null
+                },
+                {
+                  "name": "db",
+                  "type": "TelemetryDB&",
+                  "default": null
+                },
+                {
+                  "name": "target_alt",
+                  "type": "double",
+                  "default": null
+                },
+                {
+                  "name": "current_alt",
+                  "type": "double",
+                  "default": null
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "return",
+                  "type": "double",
+                  "expr": null
+                }
+              ],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "pid.compute",
+                "db.record_sample",
+                "std::cout"
+              ],
+              "unresolvedCalls": [],
+              "metrics": {
+                "loc": 7,
+                "complexity": 1,
+                "inDegree": 1,
+                "outDegree": 3,
+                "externalInDegree": 1,
+                "externalOutDegree": 3
+              },
+              "children": [
+                {
+                  "id": "step:flight_run_tick:call_step_1",
+                  "parentId": "fn:flight_run_tick",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "double torque = pid.compute(target_alt, current_alt, 0.0",
+                  "qualifiedName": "flight::run_tick.step_1",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+                  "line": 9,
+                  "endLine": 9,
+                  "col": 4,
+                  "depth": 3,
+                  "importance": 0.245,
+                  "docstring": "",
+                  "signature": "double torque = pid.compute(target_alt, current_alt, 0.0",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 0,
+                    "outDegree": 1,
+                    "externalInDegree": 0,
+                    "externalOutDegree": 1
+                  },
+                  "children": [],
+                  "telemetry": {
+                    "git": {
+                      "commits": 24,
+                      "linesAdded": 410,
+                      "linesDeleted": 185,
+                      "churnScore": 0.92,
+                      "primaryAuthor": "Alice Chen",
+                      "lastModified": "2026-12-20T14:22:00Z",
+                      "authorCount": 3
+                    }
+                  }
+                },
+                {
+                  "id": "step:flight_run_tick:call_step_2",
+                  "parentId": "fn:flight_run_tick",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "db.record_sample(current_alt, torque)",
+                  "qualifiedName": "flight::run_tick.step_2",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+                  "line": 11,
+                  "endLine": 11,
+                  "col": 4,
+                  "depth": 3,
+                  "importance": 0.355,
+                  "docstring": "",
+                  "signature": "db.record_sample(current_alt, torque)",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 1,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 1
+                  },
+                  "children": [],
+                  "telemetry": {
+                    "git": {
+                      "commits": 24,
+                      "linesAdded": 410,
+                      "linesDeleted": 185,
+                      "churnScore": 0.92,
+                      "primaryAuthor": "Alice Chen",
+                      "lastModified": "2026-12-20T14:22:00Z",
+                      "authorCount": 3
+                    }
+                  }
+                },
+                {
+                  "id": "step:flight_run_tick:call_step_3",
+                  "parentId": "fn:flight_run_tick",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "std::cout << \"torque=\" << torque << std::endl",
+                  "qualifiedName": "flight::run_tick.step_3",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+                  "line": 12,
+                  "endLine": 12,
+                  "col": 4,
+                  "depth": 3,
+                  "importance": 0.355,
+                  "docstring": "",
+                  "signature": "std::cout << \"torque=\" << torque << std::endl",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 1,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 1
+                  },
+                  "children": [],
+                  "telemetry": {
+                    "git": {
+                      "commits": 24,
+                      "linesAdded": 410,
+                      "linesDeleted": 185,
+                      "churnScore": 0.92,
+                      "primaryAuthor": "Alice Chen",
+                      "lastModified": "2026-12-20T14:22:00Z",
+                      "authorCount": 3
+                    }
+                  }
+                },
+                {
+                  "id": "step:flight_run_tick:return_step_4",
+                  "parentId": "fn:flight_run_tick",
+                  "kind": "logic_step",
+                  "subkind": "return_step",
+                  "label": "return torque",
+                  "qualifiedName": "flight::run_tick.step_4",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+                  "line": 13,
+                  "endLine": 13,
+                  "col": 4,
+                  "depth": 3,
+                  "importance": 0.245,
+                  "docstring": "",
+                  "signature": "return torque",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 0,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 0
+                  },
+                  "children": [],
+                  "telemetry": {
+                    "git": {
+                      "commits": 24,
+                      "linesAdded": 410,
+                      "linesDeleted": 185,
+                      "churnScore": 0.92,
+                      "primaryAuthor": "Alice Chen",
+                      "lastModified": "2026-12-20T14:22:00Z",
+                      "authorCount": 3
+                    }
+                  }
+                }
+              ],
+              "usr": "c:@N@flight@F@run_tick#PIDControllerR#TelemetryDBR#double#double",
+              "telemetry": {
+                "runtime": {
+                  "hitCount": 1000,
+                  "totalMs": 31.2,
+                  "avgMs": 0.0312,
+                  "heatScore": 1.0
+                },
+                "git": {
+                  "commits": 24,
+                  "linesAdded": 410,
+                  "linesDeleted": 185,
+                  "churnScore": 0.92,
+                  "primaryAuthor": "Alice Chen",
+                  "lastModified": "2026-12-20T14:22:00Z",
+                  "authorCount": 3
+                }
+              }
+            },
+            {
+              "id": "fn:main",
+              "parentId": "mod:src_flight_loop.cpp",
+              "kind": "function",
+              "subkind": null,
+              "label": "main",
+              "qualifiedName": "main",
+              "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+              "line": 18,
+              "endLine": 26,
+              "col": 0,
+              "depth": 2,
+              "importance": 0.481,
+              "docstring": "",
+              "signature": "() -> int",
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "return",
+                  "type": "int",
+                  "expr": null
+                }
+              ],
+              "stateReads": [],
+              "stateWrites": [],
+              "calls": [
+                "pid",
+                "db",
+                "flight::run_tick",
+                "pid.reset"
+              ],
+              "unresolvedCalls": [
+                "pid",
+                "db"
+              ],
+              "metrics": {
+                "loc": 9,
+                "complexity": 2,
+                "inDegree": 0,
+                "outDegree": 2,
+                "externalInDegree": 0,
+                "externalOutDegree": 2
+              },
+              "children": [
+                {
+                  "id": "step:main:call_step_1",
+                  "parentId": "fn:main",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "flight::PIDController pid(1.2, 0.05, 0.3)",
+                  "qualifiedName": "main.step_1",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+                  "line": 19,
+                  "endLine": 19,
+                  "col": 4,
+                  "depth": 3,
+                  "importance": 0.245,
+                  "docstring": "",
+                  "signature": "flight::PIDController pid(1.2, 0.05, 0.3)",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 0,
+                    "outDegree": 1,
+                    "externalInDegree": 0,
+                    "externalOutDegree": 1
+                  },
+                  "children": [],
+                  "telemetry": {
+                    "git": {
+                      "commits": 24,
+                      "linesAdded": 410,
+                      "linesDeleted": 185,
+                      "churnScore": 0.92,
+                      "primaryAuthor": "Alice Chen",
+                      "lastModified": "2026-12-20T14:22:00Z",
+                      "authorCount": 3
+                    }
+                  }
+                },
+                {
+                  "id": "step:main:call_step_2",
+                  "parentId": "fn:main",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "flight::TelemetryDB db(\"flight.log\")",
+                  "qualifiedName": "main.step_2",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+                  "line": 20,
+                  "endLine": 20,
+                  "col": 4,
+                  "depth": 3,
+                  "importance": 0.355,
+                  "docstring": "",
+                  "signature": "flight::TelemetryDB db(\"flight.log\")",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 1,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 1
+                  },
+                  "children": [],
+                  "telemetry": {
+                    "git": {
+                      "commits": 24,
+                      "linesAdded": 410,
+                      "linesDeleted": 185,
+                      "churnScore": 0.92,
+                      "primaryAuthor": "Alice Chen",
+                      "lastModified": "2026-12-20T14:22:00Z",
+                      "authorCount": 3
+                    }
+                  }
+                },
+                {
+                  "id": "step:main:call_step_3",
+                  "parentId": "fn:main",
+                  "kind": "logic_step",
+                  "subkind": "call_step",
+                  "label": "double cmd = flight::run_tick(pid, db, 120.0, 118.4)",
+                  "qualifiedName": "main.step_3",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+                  "line": 21,
+                  "endLine": 21,
+                  "col": 4,
+                  "depth": 3,
+                  "importance": 0.355,
+                  "docstring": "",
+                  "signature": "double cmd = flight::run_tick(pid, db, 120.0, 118.4)",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 1,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 1
+                  },
+                  "children": [],
+                  "telemetry": {
+                    "git": {
+                      "commits": 24,
+                      "linesAdded": 410,
+                      "linesDeleted": 185,
+                      "churnScore": 0.92,
+                      "primaryAuthor": "Alice Chen",
+                      "lastModified": "2026-12-20T14:22:00Z",
+                      "authorCount": 3
+                    }
+                  }
+                },
+                {
+                  "id": "step:main:decision_4",
+                  "parentId": "fn:main",
+                  "kind": "logic_step",
+                  "subkind": "decision",
+                  "label": "if (cmd < 0.0)",
+                  "qualifiedName": "main.step_4",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+                  "line": 22,
+                  "endLine": 24,
+                  "col": 4,
+                  "depth": 3,
+                  "importance": 0.355,
+                  "docstring": "",
+                  "signature": "if (cmd < 0.0)",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 3,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 1,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 1
+                  },
+                  "children": [],
+                  "telemetry": {
+                    "git": {
+                      "commits": 24,
+                      "linesAdded": 410,
+                      "linesDeleted": 185,
+                      "churnScore": 0.92,
+                      "primaryAuthor": "Alice Chen",
+                      "lastModified": "2026-12-20T14:22:00Z",
+                      "authorCount": 3
+                    }
+                  }
+                },
+                {
+                  "id": "step:main:return_step_5",
+                  "parentId": "fn:main",
+                  "kind": "logic_step",
+                  "subkind": "return_step",
+                  "label": "return 0",
+                  "qualifiedName": "main.step_5",
+                  "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+                  "line": 25,
+                  "endLine": 25,
+                  "col": 4,
+                  "depth": 3,
+                  "importance": 0.245,
+                  "docstring": "",
+                  "signature": "return 0",
+                  "inputs": [],
+                  "outputs": [],
+                  "stateReads": [],
+                  "stateWrites": [],
+                  "calls": [],
+                  "unresolvedCalls": [],
+                  "metrics": {
+                    "loc": 1,
+                    "complexity": 1,
+                    "inDegree": 1,
+                    "outDegree": 0,
+                    "externalInDegree": 1,
+                    "externalOutDegree": 0
+                  },
+                  "children": [],
+                  "telemetry": {
+                    "git": {
+                      "commits": 24,
+                      "linesAdded": 410,
+                      "linesDeleted": 185,
+                      "churnScore": 0.92,
+                      "primaryAuthor": "Alice Chen",
+                      "lastModified": "2026-12-20T14:22:00Z",
+                      "authorCount": 3
+                    }
+                  }
+                }
+              ],
+              "usr": "c:@F@main#",
+              "telemetry": {
+                "runtime": {
+                  "hitCount": 1,
+                  "totalMs": 42.5,
+                  "avgMs": 42.5,
+                  "heatScore": 0.001
+                },
+                "git": {
+                  "commits": 24,
+                  "linesAdded": 410,
+                  "linesDeleted": 185,
+                  "churnScore": 0.92,
+                  "primaryAuthor": "Alice Chen",
+                  "lastModified": "2026-12-20T14:22:00Z",
+                  "authorCount": 3
+                }
+              }
+            }
+          ],
+          "telemetry": {
+            "git": {
+              "commits": 24,
+              "linesAdded": 410,
+              "linesDeleted": 185,
+              "churnScore": 0.92,
+              "primaryAuthor": "Alice Chen",
+              "lastModified": "2026-12-20T14:22:00Z",
+              "authorCount": 3
+            }
+          }
+        },
+        {
+          "id": "mod:src_pid.cpp",
+          "parentId": "folder:src",
+          "kind": "module",
+          "subkind": null,
+          "label": "pid.cpp",
+          "qualifiedName": "src/pid.cpp",
+          "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+          "line": 1,
+          "endLine": 29,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.645,
+          "docstring": "",
+          "signature": "src/pid.cpp",
+          "inputs": [],
+          "outputs": [],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [],
+          "unresolvedCalls": [],
+          "metrics": {
+            "loc": 29,
+            "complexity": 1,
+            "inDegree": 3,
+            "outDegree": 0,
+            "externalInDegree": 3,
+            "externalOutDegree": 0
+          },
+          "children": [],
+          "telemetry": {
+            "git": {
+              "commits": 14,
+              "linesAdded": 220,
+              "linesDeleted": 90,
+              "churnScore": 0.61,
+              "primaryAuthor": "Bob Patel",
+              "lastModified": "2026-12-18T09:10:00Z",
+              "authorCount": 2
+            }
+          }
+        },
+        {
+          "id": "mod:src_telemetry_db.cpp",
+          "parentId": "folder:src",
+          "kind": "module",
+          "subkind": null,
+          "label": "telemetry_db.cpp",
+          "qualifiedName": "src/telemetry_db.cpp",
+          "file": "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp",
+          "line": 1,
+          "endLine": 21,
+          "col": 0,
+          "depth": 1,
+          "importance": 0.645,
+          "docstring": "",
+          "signature": "src/telemetry_db.cpp",
+          "inputs": [],
+          "outputs": [],
+          "stateReads": [],
+          "stateWrites": [],
+          "calls": [],
+          "unresolvedCalls": [],
+          "metrics": {
+            "loc": 21,
+            "complexity": 1,
+            "inDegree": 3,
+            "outDegree": 0,
+            "externalInDegree": 3,
+            "externalOutDegree": 0
+          },
+          "children": [],
+          "telemetry": {
+            "git": {
+              "commits": 6,
+              "linesAdded": 110,
+              "linesDeleted": 32,
+              "churnScore": 0.28,
+              "primaryAuthor": "Dana Kim",
+              "lastModified": "2026-12-11T16:45:00Z",
+              "authorCount": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lib:string",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "<string>",
+      "qualifiedName": "lib:string",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight/include/telemetry_db.hpp",
+      "line": 2,
+      "endLine": 2,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.299,
+      "docstring": "",
+      "signature": "#include <string>",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "lib:iostream",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "<iostream>",
+      "qualifiedName": "lib:iostream",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+      "line": 3,
+      "endLine": 3,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.409,
+      "docstring": "",
+      "signature": "#include <iostream>",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 2,
+        "externalInDegree": 0,
+        "externalOutDegree": 2
+      },
+      "children": []
+    },
+    {
+      "id": "lib:algorithm",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "<algorithm>",
+      "qualifiedName": "lib:algorithm",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+      "line": 2,
+      "endLine": 2,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.299,
+      "docstring": "",
+      "signature": "#include <algorithm>",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "lib:cmath",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "<cmath>",
+      "qualifiedName": "lib:cmath",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/pid.cpp",
+      "line": 3,
+      "endLine": 3,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.299,
+      "docstring": "",
+      "signature": "#include <cmath>",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "lib:fstream",
+      "parentId": null,
+      "kind": "library",
+      "subkind": "stdlib",
+      "label": "<fstream>",
+      "qualifiedName": "lib:fstream",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp",
+      "line": 2,
+      "endLine": 2,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.299,
+      "docstring": "",
+      "signature": "#include <fstream>",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 0,
+        "outDegree": 1,
+        "externalInDegree": 0,
+        "externalOutDegree": 1
+      },
+      "children": []
+    },
+    {
+      "id": "ext_out:std_cerr",
+      "parentId": null,
+      "kind": "ext_output",
+      "subkind": "io",
+      "label": "std::cerr",
+      "qualifiedName": "ext_output:std::cerr",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/telemetry_db.cpp",
+      "line": 13,
+      "endLine": 13,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.335,
+      "docstring": "",
+      "signature": "std::cerr",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 1,
+        "outDegree": 0,
+        "externalInDegree": 1,
+        "externalOutDegree": 0
+      },
+      "children": []
+    },
+    {
+      "id": "ext_out:std_cout",
+      "parentId": null,
+      "kind": "ext_output",
+      "subkind": "io",
+      "label": "std::cout",
+      "qualifiedName": "ext_output:std::cout",
+      "file": "<workspace-root>/tests/fixtures/cpp_flight/src/flight_loop.cpp",
+      "line": 12,
+      "endLine": 12,
+      "col": 0,
+      "depth": 0,
+      "importance": 0.335,
+      "docstring": "",
+      "signature": "std::cout",
+      "inputs": [],
+      "outputs": [],
+      "stateReads": [],
+      "stateWrites": [],
+      "calls": [],
+      "unresolvedCalls": [],
+      "metrics": {
+        "loc": 1,
+        "complexity": 1,
+        "inDegree": 1,
+        "outDegree": 0,
+        "externalInDegree": 1,
+        "externalOutDegree": 0
+      },
+      "children": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "e:control_flow:1",
+      "source": "step:flight_PIDController_PIDController:state_update_1",
+      "target": "step:flight_PIDController_PIDController:state_update_2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:2",
+      "source": "step:flight_PIDController_PIDController:state_update_2",
+      "target": "step:flight_PIDController_PIDController:state_update_3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:3",
+      "source": "step:flight_PIDController_PIDController:state_update_3",
+      "target": "step:flight_PIDController_PIDController:state_update_4",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:4",
+      "source": "step:flight_PIDController_PIDController:state_update_4",
+      "target": "step:flight_PIDController_PIDController:state_update_5",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:5",
+      "source": "step:flight_PIDController_compute:compute_group_1",
+      "target": "step:flight_PIDController_compute:state_update_2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:6",
+      "source": "step:flight_PIDController_compute:state_update_2",
+      "target": "step:flight_PIDController_compute:state_update_3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:7",
+      "source": "step:flight_PIDController_compute:state_update_3",
+      "target": "step:flight_PIDController_compute:state_update_4",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:8",
+      "source": "step:flight_PIDController_compute:state_update_4",
+      "target": "step:flight_PIDController_compute:state_update_5",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:9",
+      "source": "step:flight_PIDController_compute:state_update_5",
+      "target": "step:flight_PIDController_compute:return_step_6",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:10",
+      "source": "step:flight_PIDController_reset:state_update_1",
+      "target": "step:flight_PIDController_reset:state_update_2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:11",
+      "source": "step:flight_TelemetryDB_record_sample:state_update_1",
+      "target": "step:flight_TelemetryDB_record_sample:decision_2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:12",
+      "source": "step:flight_TelemetryDB_record_sample:decision_2",
+      "target": "step:flight_TelemetryDB_record_sample:compute_group_3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:13",
+      "source": "step:flight_TelemetryDB_record_sample:compute_group_3",
+      "target": "step:flight_TelemetryDB_record_sample:return_step_4",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:14",
+      "source": "step:flight_run_tick:call_step_1",
+      "target": "step:flight_run_tick:call_step_2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:15",
+      "source": "step:flight_run_tick:call_step_2",
+      "target": "step:flight_run_tick:call_step_3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:16",
+      "source": "step:flight_run_tick:call_step_3",
+      "target": "step:flight_run_tick:return_step_4",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:17",
+      "source": "step:main:call_step_1",
+      "target": "step:main:call_step_2",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:18",
+      "source": "step:main:call_step_2",
+      "target": "step:main:call_step_3",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:19",
+      "source": "step:main:call_step_3",
+      "target": "step:main:decision_4",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:control_flow:20",
+      "source": "step:main:decision_4",
+      "target": "step:main:return_step_5",
+      "kind": "control_flow",
+      "label": "next",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {}
+    },
+    {
+      "id": "e:library_feed:21",
+      "source": "lib:string",
+      "target": "mod:include_telemetry_db.hpp",
+      "kind": "library_feed",
+      "label": "<string>",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 2,
+        "include": "string"
+      }
+    },
+    {
+      "id": "e:library_feed:22",
+      "source": "mod:include_pid.hpp",
+      "target": "mod:src_flight_loop.cpp",
+      "kind": "library_feed",
+      "label": "#include \"pid.hpp\"",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 1,
+        "include": "pid.hpp"
+      }
+    },
+    {
+      "id": "e:library_feed:23",
+      "source": "mod:include_telemetry_db.hpp",
+      "target": "mod:src_flight_loop.cpp",
+      "kind": "library_feed",
+      "label": "#include \"telemetry_db.hpp\"",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 2,
+        "include": "telemetry_db.hpp"
+      }
+    },
+    {
+      "id": "e:library_feed:24",
+      "source": "lib:iostream",
+      "target": "mod:src_flight_loop.cpp",
+      "kind": "library_feed",
+      "label": "<iostream>",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 3,
+        "include": "iostream"
+      }
+    },
+    {
+      "id": "e:library_feed:25",
+      "source": "mod:include_pid.hpp",
+      "target": "mod:src_pid.cpp",
+      "kind": "library_feed",
+      "label": "#include \"pid.hpp\"",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 1,
+        "include": "pid.hpp"
+      }
+    },
+    {
+      "id": "e:library_feed:26",
+      "source": "lib:algorithm",
+      "target": "mod:src_pid.cpp",
+      "kind": "library_feed",
+      "label": "<algorithm>",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 2,
+        "include": "algorithm"
+      }
+    },
+    {
+      "id": "e:library_feed:27",
+      "source": "lib:cmath",
+      "target": "mod:src_pid.cpp",
+      "kind": "library_feed",
+      "label": "<cmath>",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 3,
+        "include": "cmath"
+      }
+    },
+    {
+      "id": "e:library_feed:28",
+      "source": "mod:include_telemetry_db.hpp",
+      "target": "mod:src_telemetry_db.cpp",
+      "kind": "library_feed",
+      "label": "#include \"telemetry_db.hpp\"",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 1,
+        "include": "telemetry_db.hpp"
+      }
+    },
+    {
+      "id": "e:library_feed:29",
+      "source": "lib:fstream",
+      "target": "mod:src_telemetry_db.cpp",
+      "kind": "library_feed",
+      "label": "<fstream>",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 2,
+        "include": "fstream"
+      }
+    },
+    {
+      "id": "e:library_feed:30",
+      "source": "lib:iostream",
+      "target": "mod:src_telemetry_db.cpp",
+      "kind": "library_feed",
+      "label": "<iostream>",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 3,
+        "include": "iostream"
+      }
+    },
+    {
+      "id": "e:io_sink:31",
+      "source": "meth:flight_TelemetryDB_record_sample",
+      "target": "ext_out:std_cerr",
+      "kind": "io_sink",
+      "label": "std::cerr",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 13
+      }
+    },
+    {
+      "id": "e:call_flow:32",
+      "source": "fn:flight_run_tick",
+      "target": "meth:flight_PIDController_compute",
+      "kind": "call_flow",
+      "label": "pid.compute()",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 9,
+        "receiver": "pid"
+      },
+      "runtimeCount": 1000
+    },
+    {
+      "id": "e:call_flow:33",
+      "source": "fn:flight_run_tick",
+      "target": "meth:flight_TelemetryDB_record_sample",
+      "kind": "call_flow",
+      "label": "db.record_sample()",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 11,
+        "receiver": "db"
+      },
+      "violation": {
+        "ruleId": "no-db-in-flight-loop",
+        "severity": "error",
+        "message": "Real-time flight loop must not call TelemetryDB directly; publish to ring buffer.",
+        "fromPattern": "**/flight_loop.cpp",
+        "toPattern": "**/*telemetry_db*"
+      },
+      "runtimeCount": 1000
+    },
+    {
+      "id": "e:io_sink:34",
+      "source": "fn:flight_run_tick",
+      "target": "ext_out:std_cout",
+      "kind": "io_sink",
+      "label": "std::cout",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 12
+      }
+    },
+    {
+      "id": "e:call_flow:35",
+      "source": "fn:main",
+      "target": "fn:flight_run_tick",
+      "kind": "call_flow",
+      "label": "flight::run_tick()",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 21,
+        "receiver": null
+      },
+      "runtimeCount": 1000
+    },
+    {
+      "id": "e:call_flow:36",
+      "source": "fn:main",
+      "target": "meth:flight_PIDController_reset",
+      "kind": "call_flow",
+      "label": "pid.reset()",
+      "is_feedback": false,
+      "weight": 1,
+      "metadata": {
+        "line": 22,
+        "receiver": "pid"
+      },
+      "runtimeCount": 12
+    },
+    {
+      "id": "e:state_feedback:37",
+      "source": "meth:flight_PIDController_PIDController",
+      "target": "meth:flight_PIDController_compute",
+      "kind": "state_feedback",
+      "label": "this->m_integral",
+      "is_feedback": true,
+      "weight": 5,
+      "metadata": {
+        "stateField": "this->m_integral"
+      }
+    },
+    {
+      "id": "e:state_feedback:38",
+      "source": "meth:flight_PIDController_compute",
+      "target": "meth:flight_PIDController_compute",
+      "kind": "state_feedback",
+      "label": "this->m_integral",
+      "is_feedback": true,
+      "weight": 2,
+      "metadata": {
+        "stateField": "this->m_integral"
+      }
+    },
+    {
+      "id": "e:state_feedback:39",
+      "source": "meth:flight_PIDController_reset",
+      "target": "meth:flight_PIDController_compute",
+      "kind": "state_feedback",
+      "label": "this->m_integral",
+      "is_feedback": true,
+      "weight": 2,
+      "metadata": {
+        "stateField": "this->m_integral"
+      }
+    },
+    {
+      "id": "e:state_feedback:40",
+      "source": "meth:flight_TelemetryDB_TelemetryDB",
+      "target": "meth:flight_TelemetryDB_record_sample",
+      "kind": "state_feedback",
+      "label": "this->m_path",
+      "is_feedback": true,
+      "weight": 1,
+      "metadata": {
+        "stateField": "this->m_path"
+      }
+    }
+  ],
+  "summary": {
+    "totalFiles": 5,
+    "totalNodes": 50,
+    "totalEdges": 40,
+    "maxDepthObserved": 4,
+    "feedbackEdgeCount": 4,
+    "kindCounts": {
+      "module": 5,
+      "class": 2,
+      "method": 5,
+      "logic_step": 27,
+      "function": 2,
+      "library": 5,
+      "ext_output": 2,
+      "folder": 2
+    }
+  },
+  "guardrails": {
+    "ruleCount": 1,
+    "violationCount": 1,
+    "errorCount": 1,
+    "warningCount": 0,
+    "rulesFile": ".blockdive.rules.json"
+  },
+  "telemetrySummary": {
+    "runtime": {
+      "source": "demo_flight_bench",
+      "totalCalls": 3013,
+      "matchedNodes": 5,
+      "maxHitCount": 1000
+    },
+    "git": {
+      "commitsScanned": 57,
+      "filesWithHistory": 5,
+      "topAuthors": [
+        "Alice Chen",
+        "Bob Patel",
+        "Dana Kim"
+      ]
+    }
+  }
+}

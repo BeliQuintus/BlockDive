@@ -127,6 +127,11 @@ export interface FlowNodeBase {
   isGhostDeleted?: boolean;
   originalBeforeId?: string;
   diff?: NodeDiff;
+  /** Optional v0.4 C/C++ USR pairing & telemetry extensions */
+  usr?: string;
+  declarationFile?: string;
+  declarationLine?: number;
+  telemetry?: NodeTelemetry;
 }
 
 export interface FolderFlowNode extends FlowNodeBase {
@@ -166,6 +171,9 @@ export interface FlowEdge {
   metadata: Record<string, unknown>;
   /** Optional v0.2 diff extension */
   diffStatus?: EdgeDiffStatus;
+  /** Optional v0.4 guardrail violation & runtime telemetry extensions */
+  violation?: RuleViolation;
+  runtimeCount?: number;
 }
 
 export interface FlowGraphSummary {
@@ -189,6 +197,69 @@ export interface DiffSummary {
   hasChanges: boolean;
 }
 
+export interface RuleViolation {
+  ruleId: string;
+  severity: 'error' | 'warning';
+  message: string;
+  fromPattern: string;
+  toPattern: string;
+}
+
+export interface GitChurnTelemetry {
+  commits: number;
+  linesAdded: number;
+  linesDeleted: number;
+  churnScore: number;
+  primaryAuthor: string;
+  lastModified: string;
+  authorCount: number;
+}
+
+export interface RuntimeTelemetry {
+  hitCount: number;
+  totalMs: number;
+  avgMs: number;
+  heatScore: number;
+}
+
+export interface NodeTelemetry {
+  git?: GitChurnTelemetry;
+  runtime?: RuntimeTelemetry;
+}
+
+export interface GuardrailsSummary {
+  ruleCount: number;
+  violationCount: number;
+  errorCount: number;
+  warningCount: number;
+  rulesFile: string;
+}
+
+export interface GitTelemetrySummary {
+  commitsScanned: number;
+  filesWithHistory: number;
+  topAuthors: string[];
+}
+
+export interface RuntimeTelemetrySummary {
+  source: string;
+  totalCalls: number;
+  matchedNodes: number;
+  maxHitCount: number;
+}
+
+export interface TelemetrySummary {
+  git?: GitTelemetrySummary;
+  runtime?: RuntimeTelemetrySummary;
+}
+
+export interface PrDiffMeta {
+  baseRef: string;
+  headRef: string;
+  repoRoot: string;
+  generatedAt: string;
+}
+
 export interface FlowGraph {
   schemaVersion: '1.0';
   language: FlowGraphLanguage;
@@ -202,6 +273,10 @@ export interface FlowGraph {
   diffMode?: DiffMode;
   strictContracts?: boolean;
   diffSummary?: DiffSummary;
+  /** Optional v0.4 guardrails, telemetry & PR diff extensions */
+  guardrails?: GuardrailsSummary;
+  telemetrySummary?: TelemetrySummary;
+  prDiffMeta?: PrDiffMeta;
   nodes: FlowNode[];
   edges: FlowEdge[];
   summary: FlowGraphSummary;

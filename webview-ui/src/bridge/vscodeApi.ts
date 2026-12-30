@@ -1,27 +1,33 @@
 import type {
   AgentSuggestion,
+  ArchRulesConfig,
   BlockDiveBlueprint,
   BlockDiveLayoutFile,
   BlueprintVerificationReport,
   DiffSourceMode,
   DiffViewMode,
+  EdgeRouteStyle,
   FlowGraph,
+  LayoutDirection,
   Patch,
   ThemeMode,
   ViewportState,
 } from '../types';
 
-export interface VsCodeWebviewApi<TState = unknown> {
+interface VsCodeWebviewApi<TState = unknown> {
   postMessage(message: unknown): void;
   getState(): TState | undefined;
   setState(newState: TState): void;
 }
 
-export interface PersistedWebviewState {
+interface PersistedWebviewState {
   layerPath?: string[];
   viewportHistory?: Record<string, ViewportState>;
   theme?: ThemeMode;
   diffViewMode?: DiffViewMode;
+  layoutDirection?: LayoutDirection;
+  layoutSpacing?: number;
+  edgeStyle?: EdgeRouteStyle;
 }
 
 declare global {
@@ -38,7 +44,7 @@ let cachedApi: VsCodeWebviewApi | null | undefined;
  * Returns the VS Code Webview API when embedded inside VS Code,
  * or `null` when running standalone in a local browser.
  */
-export function getVsCodeApi(): VsCodeWebviewApi | null {
+function getVsCodeApi(): VsCodeWebviewApi | null {
   if (cachedApi !== undefined) {
     return cachedApi;
   }
@@ -48,13 +54,6 @@ export function getVsCodeApi(): VsCodeWebviewApi | null {
     cachedApi = null;
   }
   return cachedApi;
-}
-
-/**
- * Resets cached VS Code API handle (intended for unit tests).
- */
-export function resetVsCodeApiCache(): void {
-  cachedApi = undefined;
 }
 
 export function isEmbeddedInVsCode(): boolean {
@@ -146,8 +145,8 @@ export function requestOpenVscodeDiff(file?: string): void {
   postHostMessage({ type: 'openVscodeDiff', file });
 }
 
-export function requestJumpToSource(file: string, line?: number, endLine?: number): void {
-  postHostMessage({ type: 'jumpToSource', file, line, endLine });
+export function requestJumpToSource(filePath: string, line?: number, endLine?: number): void {
+  postHostMessage({ type: 'jumpToSource', filePath, file: filePath, line, endLine });
 }
 
 export function requestSaveLayoutFile(payload: BlockDiveLayoutFile): void {
@@ -165,16 +164,13 @@ export function requestSaveLayoutFile(payload: BlockDiveLayoutFile): void {
   }
 }
 
-export function requestToggleFollowImports(followImports: boolean): void {
-  postHostMessage({ type: 'toggleFollowImports', followImports });
+export function requestOpenFolder(): void {
+  postHostMessage({ type: 'openFolder' });
 }
 
-export function requestPickFile(): void {
-  postHostMessage({ type: 'pickFile' });
-}
-
-export function requestRefresh(): void {
-  postHostMessage({ type: 'refresh' });
+export function requestFileSource(file: string): void {
+  if (!file) return;
+  postHostMessage({ type: 'requestFileSource', file });
 }
 
 export async function requestSaveBlueprint(blueprint: BlockDiveBlueprint): Promise<boolean> {
@@ -236,6 +232,105 @@ export async function requestVerifyBlueprint(
       throw new Error(`Blueprint verification failed (${resp.status})`);
     }
     return (await resp.json()) as BlueprintVerificationReport;
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// v0.4 Guardrails, Telemetry Lenses & PR Diff Host Helpers
+// ---------------------------------------------------------------------------
+
+export async function requestSaveGuardrailRules(
+  config: ArchRulesConfig,
+  graph?: FlowGraph | null
+): Promise<{ config: ArchRulesConfig; graph?: FlowGraph } | null> {
+  if (isEmbeddedInVsCode()) {
+    postHostMessage({ type: 'saveGuardrailRules', config });
+    return null;
+  }
+  const apiBase = getDevApiBase();
+  if (apiBase !== null && typeof fetch === 'function') {
+    const resp = await fetch(`${apiBase}/api/rules`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ config, graph: graph ?? undefined }),
+    });
+    if (!resp.ok) {
+      throw new Error(`Saving rules failed (${resp.status})`);
+    }
+    return (await resp.json()) as { config: ArchRulesConfig; graph?: FlowGraph };
+  }
+  return null;
+}
+
+export async function requestGitTelemetry(
+  graph?: FlowGraph | null,
+  maxCommits = 200
+): Promise<FlowGraph | null> {
+  if (isEmbeddedInVsCode()) {
+    postHostMessage({ type: 'collectGitTelemetry', maxCommits });
+    return null;
+  }
+  const apiBase = getDevApiBase();
+  if (apiBase !== null && typeof fetch === 'function') {
+    const resp = await fetch(`${apiBase}/api/telemetry/git`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ graph: graph ?? undefined, maxCommits }),
+    });
+    if (!resp.ok) {
+      throw new Error(`Git telemetry failed (${resp.status})`);
+    }
+    return (await resp.json()) as FlowGraph;
+  }
+  return null;
+}
+
+export async function requestApplyRuntimeTrace(
+  trace: Record<string, unknown>,
+  graph?: FlowGraph | null
+): Promise<FlowGraph | null> {
+  if (isEmbeddedInVsCode()) {
+    postHostMessage({ type: 'applyRuntimeTrace', trace });
+    return null;
+  }
+  const apiBase = getDevApiBase();
+  if (apiBase !== null && typeof fetch === 'function') {
+    const resp = await fetch(`${apiBase}/api/telemetry/trace`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ trace, graph: graph ?? undefined }),
+    });
+    if (!resp.ok) {
+      throw new Error(`Applying runtime trace failed (${resp.status})`);
+    }
+    return (await resp.json()) as FlowGraph;
+  }
+  return null;
+}
+
+export async function requestPrDiff(options: {
+  baseRef: string;
+  headRef: string;
+  target?: string;
+  strictContracts?: boolean;
+  htmlOut?: string;
+}): Promise<FlowGraph | null> {
+  if (isEmbeddedInVsCode()) {
+    postHostMessage({ type: 'runPrDiff', ...options });
+    return null;
+  }
+  const apiBase = getDevApiBase();
+  if (apiBase !== null && typeof fetch === 'function') {
+    const resp = await fetch(`${apiBase}/api/pr-diff`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(options),
+    });
+    if (!resp.ok) {
+      throw new Error(`PR diff failed (${resp.status})`);
+    }
+    return (await resp.json()) as FlowGraph;
   }
   return null;
 }

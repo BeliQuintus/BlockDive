@@ -12,6 +12,23 @@ const PYTHON_PROBE_CODE =
 
 const SANDBOX_STATE_KEY = "codeFlowExplorer.sandbox.v1";
 const SNAPSHOT_STATE_KEY = "codeFlowExplorer.snapshots.v1";
+const SUPPORTED_LANG_IDS = new Set(["python", "c", "cpp"]);
+const CPP_EXTS = new Set([".c", ".cc", ".cpp", ".cxx", ".c++", ".h", ".hpp", ".hh", ".hxx", ".h++"]);
+
+function isCppPath(filePath) {
+  if (!filePath) return false;
+  const base = path.basename(filePath).toLowerCase();
+  if (base === "compile_commands.json") return true;
+  if (CPP_EXTS.has(path.extname(filePath).toLowerCase())) return true;
+  try {
+    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+      if (fs.existsSync(path.join(filePath, "compile_commands.json"))) return true;
+      const entries = fs.readdirSync(filePath);
+      if (entries.some((e) => CPP_EXTS.has(path.extname(e).toLowerCase()))) return true;
+    }
+  } catch (_) {}
+  return false;
+}
 
 /**
  * Normalize a file path for reliable cross-platform (POSIX/Windows) comparison.
@@ -38,6 +55,20 @@ function isWindowsAppsStub(filePath) {
   );
 }
 
+function formatStderrDetails(stderr, fallbackMessage) {
+  const raw = String(stderr || "").trim();
+  if (!raw) {
+    return String(fallbackMessage || "");
+  }
+  const lines = raw.split(/\r?\n/).map((l) => l.trimEnd()).filter(Boolean);
+  if (lines.length === 0) {
+    return String(fallbackMessage || "");
+  }
+  const lastLine = lines[lines.length - 1];
+  const tail = lines.slice(-15).join("\n");
+  return lines.length > 1 ? `${lastLine}\n${tail}` : lastLine;
+}
+
 function execFileAsync(command, args, options) {
   return new Promise((resolve, reject) => {
     execFile(command, args, options, (err, stdout, stderr) => {
@@ -52,8 +83,34 @@ function execFileAsync(command, args, options) {
   });
 }
 
-function escapeJsonForHtmlScript(jsonText) {
-  return String(jsonText).replace(/<\//g, "<\\/");
+function isWorkspaceTrusted(vscodeApi = vscode) {
+  return !vscodeApi || !vscodeApi.workspace || vscodeApi.workspace.isTrusted !== false;
+}
+
+function resolveJumpTarget(rawMsg, activeTarget, allowedRoots) {
+  const rawFile =
+    (rawMsg && typeof rawMsg.filePath === "string" && rawMsg.filePath) ||
+    (rawMsg && typeof rawMsg.file === "string" && rawMsg.file) ||
+    (typeof activeTarget === "string" ? activeTarget : "");
+  if (!rawFile || rawFile.includes("\0")) {
+    return { ok: false, reason: "outside_workspace" };
+  }
+  if (!isPathWithinAllowedRoots(rawFile, allowedRoots)) {
+    return { ok: false, reason: "outside_workspace" };
+  }
+  const resolvedFile = path.resolve(rawFile);
+  try {
+    if (!fs.existsSync(resolvedFile) || !fs.statSync(resolvedFile).isFile()) {
+      return { ok: false, reason: "not_found", filePath: resolvedFile };
+    }
+  } catch (_) {
+    return { ok: false, reason: "not_found", filePath: resolvedFile };
+  }
+  const rawLine = Number(rawMsg && rawMsg.line);
+  const line = Number.isFinite(rawLine) && rawLine >= 1 ? Math.floor(rawLine) : 1;
+  const rawEnd = Number(rawMsg && rawMsg.endLine);
+  const endLine = Number.isFinite(rawEnd) && rawEnd >= line ? Math.floor(rawEnd) : line;
+  return { ok: true, filePath: resolvedFile, line, endLine };
 }
 
 function substituteTokens(template, replacements) {
@@ -66,6 +123,87 @@ function substituteTokens(template, replacements) {
         : match;
     }
   );
+}
+
+const MAX_SOURCE_PREVIEW_BYTES = 512 * 1024;
+
+function isPathWithinAllowedRoots(candidatePath, allowedRoots) {
+  if (!candidatePath || typeof candidatePath !== "string" || candidatePath.includes("\0")) {
+    return false;
+  }
+  const roots = (Array.isArray(allowedRoots) ? allowedRoots : [])
+    .filter((r) => typeof r === "string" && r.length > 0);
+  if (roots.length === 0) {
+    return false;
+  }
+  const resolvedCandidate = path.resolve(candidatePath);
+  let targetReal = resolvedCandidate;
+  try {
+    if (fs.existsSync(resolvedCandidate)) {
+      targetReal = fs.realpathSync(resolvedCandidate);
+    }
+  } catch (_) {
+    return false;
+  }
+  for (const root of roots) {
+    const resolvedRoot = path.resolve(root);
+    let rootReal = resolvedRoot;
+    try {
+      if (fs.existsSync(resolvedRoot)) {
+        rootReal = fs.realpathSync(resolvedRoot);
+      }
+    } catch (_) {
+      continue;
+    }
+    const rel = path.relative(rootReal, targetReal);
+    if (rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function readSafeFileSource(requestedFile, allowedRoots, maxBytes = MAX_SOURCE_PREVIEW_BYTES) {
+  if (!requestedFile || typeof requestedFile !== "string" || requestedFile.includes("\0")) {
+    return { ok: false, error: "Invalid file path." };
+  }
+  if (!isPathWithinAllowedRoots(requestedFile, allowedRoots)) {
+    return { ok: false, error: "Access denied: path is outside the active workspace." };
+  }
+  const resolved = path.resolve(requestedFile);
+  if (!fs.existsSync(resolved)) {
+    return { ok: false, error: "File not found." };
+  }
+  let stat;
+  try {
+    stat = fs.statSync(resolved);
+  } catch (err) {
+    return { ok: false, error: String(err && err.message ? err.message : err) };
+  }
+  if (!stat.isFile()) {
+    return { ok: false, error: "Target is not a regular file." };
+  }
+  try {
+    const buf = Buffer.alloc(Math.min(stat.size, maxBytes));
+    const fd = fs.openSync(resolved, "r");
+    let bytesRead = 0;
+    try {
+      bytesRead = fs.readSync(fd, buf, 0, buf.length, 0);
+    } finally {
+      fs.closeSync(fd);
+    }
+    const content = buf.subarray(0, bytesRead).toString("utf8");
+    const lineCount = content.length === 0 ? 0 : content.split(/\r?\n/).length;
+    return {
+      ok: true,
+      file: requestedFile,
+      content,
+      lineCount,
+      truncated: stat.size > maxBytes
+    };
+  } catch (err) {
+    return { ok: false, error: String(err && err.message ? err.message : err) };
+  }
 }
 
 function removeDirQuietly(dirPath) {
@@ -137,8 +275,14 @@ function activate(context) {
   }
 
   function saveLayoutFilePayload(targetPath, layoutPayload) {
+    if (!isWorkspaceTrusted()) {
+      return false;
+    }
     const layoutPath = getLayoutFilePath(targetPath);
     if (!layoutPath || !layoutPayload || typeof layoutPayload !== "object") {
+      return false;
+    }
+    if (!isPathWithinAllowedRoots(layoutPath, getAllowedSourceRoots(targetPath || activeFile))) {
       return false;
     }
     try {
@@ -171,8 +315,14 @@ function activate(context) {
   }
 
   function saveBlueprintForWorkspace(targetPath, blueprintPayload) {
+    if (!isWorkspaceTrusted()) {
+      return null;
+    }
     const bpPath = getBlueprintFilePath(targetPath);
     if (!bpPath || !blueprintPayload || typeof blueprintPayload !== "object") {
+      return null;
+    }
+    if (!isPathWithinAllowedRoots(bpPath, getAllowedSourceRoots(targetPath || activeFile))) {
       return null;
     }
     try {
@@ -187,6 +337,14 @@ function activate(context) {
   }
 
   async function runBlueprintCommand(subcommand, targetPath, blueprintPayload) {
+    if (!isWorkspaceTrusted()) {
+      postMessageSafe({
+        type: "analysisError",
+        message: "Workspace is untrusted.",
+        details: "Trust this workspace in VS Code to enable BlockDive blueprint checks."
+      });
+      return;
+    }
     const resolvedTarget = path.resolve(targetPath || activeFile || "");
     if (!resolvedTarget || !fs.existsSync(resolvedTarget)) {
       return;
@@ -250,7 +408,7 @@ function activate(context) {
         type: "analysisError",
         message: `Blueprint ${subcommand} failed.`,
         file: resolvedTarget,
-        details: [err && err.stderr, err && err.message].filter(Boolean).join("\n")
+        details: formatStderrDetails(err && err.stderr, err && err.message)
       });
     }
   }
@@ -687,41 +845,85 @@ function activate(context) {
     return viewColumn;
   }
 
-  async function jumpToSource(filePath, line, endLine, useGreenHighlight) {
-    if (!filePath) {
-      return;
+  function getAllowedSourceRoots(referenceFile) {
+    const roots = [];
+    const ws = getWorkspaceRoot(referenceFile || activeFile);
+    if (ws) roots.push(ws);
+    if (activeFile) {
+      try {
+        if (fs.existsSync(activeFile) && fs.statSync(activeFile).isDirectory()) {
+          roots.push(activeFile);
+        } else {
+          roots.push(path.dirname(activeFile));
+        }
+      } catch (_) {}
     }
-    const targetUri = vscode.Uri.file(path.resolve(filePath));
-    const doc = await vscode.workspace.openTextDocument(targetUri);
-    const viewColumn = pickEditorColumnForFile(normalizePathKey(targetUri.fsPath));
+    return roots;
+  }
 
-    const editor = await vscode.window.showTextDocument(doc, {
-      viewColumn,
-      preserveFocus: false
-    });
-
-    const maxLineIdx = Math.max(0, doc.lineCount - 1);
-    const startLineIdx = Math.min(maxLineIdx, Math.max(0, (Number(line) || 1) - 1));
-    const endLineIdx = Math.min(
-      maxLineIdx,
-      Math.max(startLineIdx, (Number(endLine) || Number(line) || 1) - 1)
+  async function jumpToSource(filePath, line, endLine, useGreenHighlight) {
+    const target = resolveJumpTarget(
+      { filePath, line, endLine },
+      activeFile,
+      getAllowedSourceRoots(activeFile || filePath)
     );
-    const startPos = new vscode.Position(startLineIdx, 0);
-    const endLineLen = doc.lineAt(endLineIdx).text.length;
-    const endPos = new vscode.Position(endLineIdx, endLineLen);
-    const range = new vscode.Range(startPos, endPos);
+    if (!target.ok) {
+      const msg =
+        target.reason === "outside_workspace"
+          ? "Blocked path outside workspace"
+          : "Source file not found";
+      if (vscode.window && typeof vscode.window.setStatusBarMessage === "function") {
+        vscode.window.setStatusBarMessage(`BlockDive: ${msg}`, 4000);
+      }
+      return false;
+    }
+    try {
+      const targetUri = vscode.Uri.file(target.filePath);
+      const doc = await vscode.workspace.openTextDocument(targetUri);
+      const viewColumn = pickEditorColumnForFile(normalizePathKey(targetUri.fsPath));
 
-    editor.selection = new vscode.Selection(startPos, startPos);
-    editor.revealRange(range, vscode.TextEditorRevealType.InCenterIfOutsideViewport);
-    editor.setDecorations(
-      useGreenHighlight ? restoredDecoration : highlightDecoration,
-      [range]
-    );
-    clearHighlightSoon(editor);
+      const editor = await vscode.window.showTextDocument(doc, {
+        viewColumn,
+        preserveFocus: false
+      });
+
+      const maxLineIdx = Math.max(0, doc.lineCount - 1);
+      const startLineIdx = Math.min(maxLineIdx, Math.max(0, target.line - 1));
+      const endLineIdx = Math.min(maxLineIdx, Math.max(startLineIdx, target.endLine - 1));
+      const startPos = new vscode.Position(startLineIdx, 0);
+      const endLineLen = doc.lineAt(endLineIdx).text.length;
+      const endPos = new vscode.Position(endLineIdx, endLineLen);
+      const range = new vscode.Range(startPos, endPos);
+
+      editor.selection = new vscode.Selection(startPos, startPos);
+      editor.revealRange(range, vscode.TextEditorRevealType.InCenter);
+      editor.setDecorations(
+        useGreenHighlight ? restoredDecoration : highlightDecoration,
+        [range]
+      );
+      clearHighlightSoon(editor);
+      return true;
+    } catch (err) {
+      if (vscode.window && typeof vscode.window.setStatusBarMessage === "function") {
+        vscode.window.setStatusBarMessage(
+          `BlockDive: Unable to open editor (${err && err.message ? err.message : String(err)})`,
+          4000
+        );
+      }
+      return false;
+    }
   }
 
   async function applyDiffPatchAction(patch) {
+    if (!isWorkspaceTrusted()) {
+      vscode.window.showWarningMessage("Trust this workspace in VS Code before applying patches.");
+      return;
+    }
     if (!patch || typeof patch !== "object" || !patch.targetFile) {
+      return;
+    }
+    if (!isPathWithinAllowedRoots(patch.targetFile, getAllowedSourceRoots(activeFile || patch.targetFile))) {
+      vscode.window.showErrorMessage("Blocked diff patch outside active workspace.");
       return;
     }
     const resolvedTarget = path.resolve(patch.targetFile);
@@ -846,6 +1048,10 @@ function activate(context) {
   async function openNativeVscodeDiff(targetFile) {
     const resolvedTarget = path.resolve(targetFile || activeFile || "");
     if (!resolvedTarget || !fs.existsSync(resolvedTarget)) return;
+    if (!isPathWithinAllowedRoots(resolvedTarget, getAllowedSourceRoots(activeFile || resolvedTarget))) {
+      vscode.window.showErrorMessage("Blocked diff outside active workspace.");
+      return;
+    }
 
     let stage = null;
     try {
@@ -888,57 +1094,6 @@ function activate(context) {
     );
   }
 
-  async function exportStandalonePreview() {
-    if (!latestGraph) {
-      vscode.window.showInformationMessage(
-        "No analyzed flow graph is currently loaded to export."
-      );
-      return;
-    }
-    const baseName = activeFile
-      ? path.basename(activeFile, path.extname(activeFile))
-      : "flow";
-    const defaultUri = vscode.Uri.file(
-      path.join(
-        activeFile ? path.dirname(activeFile) : getWorkspaceRoot(activeFile),
-        `preview_${baseName}.html`
-      )
-    );
-    const saveUri = await vscode.window.showSaveDialog({
-      defaultUri,
-      filters: { "HTML Preview": ["html"] },
-      saveLabel: "Export Standalone Flow Preview"
-    });
-    if (!saveUri) {
-      return;
-    }
-
-    const mediaDir = path.join(context.extensionPath, "media");
-    const htmlTpl = fs.readFileSync(path.join(mediaDir, "webview.html"), "utf8");
-    const cssText = fs.readFileSync(path.join(mediaDir, "webview.css"), "utf8");
-    const jsText = fs.readFileSync(path.join(mediaDir, "webview.js"), "utf8");
-
-    const safeJson = escapeJsonForHtmlScript(JSON.stringify(latestGraph));
-    const initialScript =
-      `<script nonce="preview">` +
-      `window.__CODE_FLOW_MOCK_API__ = { postMessage(m) { (window.__CODE_FLOW_POSTED_MESSAGES__ = window.__CODE_FLOW_POSTED_MESSAGES__ || []).push(m); } };` +
-      `window.__INITIAL_FLOW_GRAPH__ = ${safeJson};` +
-      `</script>`;
-
-    const rendered = substituteTokens(htmlTpl, {
-      "{{CSP_META}}": "",
-      "{{NONCE}}": "preview",
-      "{{STYLE_URI}}": `<style>\n${cssText}\n</style>`,
-      "{{INITIAL_DATA_SCRIPT}}": initialScript,
-      "{{SCRIPT_URI}}": `<script nonce="preview">\n${jsText}\n</script>`
-    });
-
-    fs.writeFileSync(saveUri.fsPath, rendered, "utf8");
-    vscode.window.showInformationMessage(
-      `Exported standalone preview to ${saveUri.fsPath}`
-    );
-  }
-
   function buildWebviewStatePayload(resolvedTarget, interpDisplayPath) {
     const snap = getSnapshotForFile(resolvedTarget);
     return {
@@ -966,7 +1121,16 @@ function activate(context) {
     latestDiffNotice = "";
 
     if (panel) {
-      panel.title = `Code Flow: ${path.basename(resolvedTarget)}`;
+      panel.title = `BlockDive: ${path.basename(resolvedTarget)}`;
+    }
+    if (!isWorkspaceTrusted()) {
+      postMessageSafe({
+        type: "analysisError",
+        message: "Workspace is untrusted.",
+        file: resolvedTarget,
+        details: "Trust this workspace in VS Code to enable BlockDive local code analysis."
+      });
+      return;
     }
     postMessageSafe({ type: "loading", file: resolvedTarget });
 
@@ -995,11 +1159,27 @@ function activate(context) {
       "python",
       "ast_analyzer.py"
     );
+    const cppAnalyzerScript = path.join(
+      context.extensionPath,
+      "python",
+      "cpp_analyzer.py"
+    );
+    const lensesScript = path.join(
+      context.extensionPath,
+      "python",
+      "telemetry_lenses.py"
+    );
     const differScript = path.join(
       context.extensionPath,
       "python",
       "graph_diff.py"
     );
+    const useCppAnalyzer = isCppPath(resolvedTarget) && fs.existsSync(cppAnalyzerScript);
+    const clangPath = String(
+      vscode.workspace
+        .getConfiguration("codeFlowExplorer")
+        .get("clangPath", "") || ""
+    ).trim();
 
     if (!fs.existsSync(analyzerScript)) {
       postMessageSafe({
@@ -1058,7 +1238,14 @@ function activate(context) {
           "--diff-mode",
           diffMode
         ]
-      : [...interp.argsPrefix, analyzerScript, "--file", resolvedTarget];
+      : useCppAnalyzer
+        ? [
+            ...interp.argsPrefix,
+            cppAnalyzerScript,
+            resolvedTarget,
+            ...(clangPath ? ["--clang-path", clangPath] : [])
+          ]
+        : [...interp.argsPrefix, analyzerScript, "--file", resolvedTarget];
 
     if (useDiff && strictContracts) {
       args.push("--strict-contracts");
@@ -1087,9 +1274,34 @@ function activate(context) {
           type: "analysisError",
           message: "Failed to parse FlowGraph JSON.",
           file: resolvedTarget,
-          details: `${parseErr.message}\n${stderr || stdout.slice(0, 600)}`
+          details: formatStderrDetails(stderr, `${parseErr.message}\n${stdout.slice(0, 600)}`)
         });
         return;
+      }
+
+      const wsRoot = getWorkspaceRoot(resolvedTarget) || path.dirname(resolvedTarget);
+      const hasRulesFile = fs.existsSync(path.join(wsRoot, ".blockdive.rules.json"));
+      const hasTraceFile = fs.existsSync(path.join(wsRoot, ".blockdive.trace.json"));
+      if ((hasRulesFile || hasTraceFile) && fs.existsSync(lensesScript)) {
+        const tmpGraph = path.join(os.tmpdir(), `blockdive_graph_${Date.now()}.json`);
+        try {
+          fs.writeFileSync(tmpGraph, JSON.stringify(graph), "utf8");
+          const { stdout: enrichedOut } = await execFileAsync(
+            interp.command,
+            [...interp.argsPrefix, lensesScript, "enrich", "--graph", tmpGraph, "--root", wsRoot],
+            { maxBuffer: 20 * 1024 * 1024, timeout: 15000, windowsHide: true }
+          );
+          const enriched = JSON.parse(enrichedOut);
+          if (enriched && Array.isArray(enriched.nodes)) {
+            graph = enriched;
+          }
+        } catch (_) {
+          // Non-fatal enrichment failure
+        } finally {
+          try {
+            fs.unlinkSync(tmpGraph);
+          } catch (_) {}
+        }
       }
 
       const nextAnalyzed = new Set([normalizePathKey(resolvedTarget)]);
@@ -1135,9 +1347,7 @@ function activate(context) {
       if (reqId !== analysisRequestId) {
         return;
       }
-      const details = [err && err.stderr, err && err.message]
-        .filter(Boolean)
-        .join("\n");
+      const details = formatStderrDetails(err && err.stderr, err && err.message);
       postMessageSafe({
         type: "analysisError",
         message: "Python AST analysis failed.",
@@ -1153,8 +1363,8 @@ function activate(context) {
 
   function ensurePanel(targetFile) {
     const title = targetFile
-      ? `Code Flow: ${path.basename(targetFile)}`
-      : "Code Flow Explorer";
+      ? `BlockDive: ${path.basename(targetFile)}`
+      : "BlockDive";
 
     if (panel) {
       panel.title = title;
@@ -1278,6 +1488,174 @@ function activate(context) {
           );
           break;
 
+        case "saveGuardrailRules": {
+          const target = msg.rootFile || activeFile;
+          const wsRoot = getWorkspaceRoot(target) || (target ? path.dirname(target) : "");
+          if (!isWorkspaceTrusted()) {
+            vscode.window.showWarningMessage("Trust this workspace in VS Code before saving rules.");
+            break;
+          }
+          if (wsRoot && msg.config && typeof msg.config === "object") {
+            const rulesPath = path.join(wsRoot, ".blockdive.rules.json");
+            if (!isPathWithinAllowedRoots(rulesPath, getAllowedSourceRoots(target || activeFile))) {
+              vscode.window.showErrorMessage("Blocked guardrail rules write outside workspace.");
+              break;
+            }
+            try {
+              fs.writeFileSync(rulesPath, `${JSON.stringify(msg.config, null, 2)}\n`, "utf8");
+              if (activeFile) {
+                await runAnalysis(activeFile);
+              }
+            } catch (err) {
+              vscode.window.showErrorMessage(`Failed to save .blockdive.rules.json: ${err.message}`);
+            }
+          }
+          break;
+        }
+
+        case "collectGitTelemetry": {
+          if (!isWorkspaceTrusted()) {
+            postMessageSafe({
+              type: "analysisError",
+              message: "Workspace is untrusted.",
+              details: "Trust this workspace in VS Code to collect Git telemetry."
+            });
+            break;
+          }
+          const target = msg.rootFile || activeFile;
+          const wsRoot = getWorkspaceRoot(target) || (target ? path.dirname(target) : "");
+          const lensesScript = path.join(context.extensionPath, "python", "telemetry_lenses.py");
+          if (wsRoot && latestGraph && fs.existsSync(lensesScript)) {
+            const tmpGraph = path.join(os.tmpdir(), `blockdive_git_${Date.now()}.json`);
+            try {
+              const interp = await discoverPythonInterpreter(target);
+              fs.writeFileSync(tmpGraph, JSON.stringify(latestGraph), "utf8");
+              const { stdout } = await execFileAsync(
+                interp.command,
+                [...interp.argsPrefix, lensesScript, "enrich", "--graph", tmpGraph, "--root", wsRoot, "--git"],
+                { maxBuffer: 20 * 1024 * 1024, timeout: 20000, windowsHide: true }
+              );
+              const enriched = JSON.parse(stdout);
+              latestGraph = enriched;
+              postMessageSafe({
+                type: "graphData",
+                payload: enriched,
+                state: buildWebviewStatePayload(activeFile || target, interp.displayPath)
+              });
+            } catch (err) {
+              postMessageSafe({
+                type: "analysisError",
+                message: "Git telemetry collection failed.",
+                file: target,
+                details: String(err && err.message ? err.message : err)
+              });
+            } finally {
+              try {
+                fs.unlinkSync(tmpGraph);
+              } catch (_) {}
+            }
+          }
+          break;
+        }
+
+        case "applyRuntimeTrace": {
+          if (!isWorkspaceTrusted()) {
+            postMessageSafe({
+              type: "analysisError",
+              message: "Workspace is untrusted.",
+              details: "Trust this workspace in VS Code to apply runtime traces."
+            });
+            break;
+          }
+          const target = msg.rootFile || activeFile;
+          const wsRoot = getWorkspaceRoot(target) || (target ? path.dirname(target) : "");
+          const lensesScript = path.join(context.extensionPath, "python", "telemetry_lenses.py");
+          if (wsRoot && latestGraph && msg.trace && fs.existsSync(lensesScript)) {
+            const tmpGraph = path.join(os.tmpdir(), `blockdive_tg_${Date.now()}.json`);
+            const tmpTrace = path.join(os.tmpdir(), `blockdive_tr_${Date.now()}.json`);
+            try {
+              const interp = await discoverPythonInterpreter(target);
+              fs.writeFileSync(tmpGraph, JSON.stringify(latestGraph), "utf8");
+              fs.writeFileSync(tmpTrace, JSON.stringify(msg.trace), "utf8");
+              const { stdout } = await execFileAsync(
+                interp.command,
+                [...interp.argsPrefix, lensesScript, "enrich", "--graph", tmpGraph, "--root", wsRoot, "--trace", tmpTrace],
+                { maxBuffer: 20 * 1024 * 1024, timeout: 20000, windowsHide: true }
+              );
+              const enriched = JSON.parse(stdout);
+              latestGraph = enriched;
+              postMessageSafe({
+                type: "graphData",
+                payload: enriched,
+                state: buildWebviewStatePayload(activeFile || target, interp.displayPath)
+              });
+            } catch (err) {
+              postMessageSafe({
+                type: "analysisError",
+                message: "Applying runtime trace failed.",
+                file: target,
+                details: String(err && err.message ? err.message : err)
+              });
+            } finally {
+              try { fs.unlinkSync(tmpGraph); } catch (_) {}
+              try { fs.unlinkSync(tmpTrace); } catch (_) {}
+            }
+          }
+          break;
+        }
+
+        case "runPrDiff": {
+          if (!isWorkspaceTrusted()) {
+            postMessageSafe({
+              type: "analysisError",
+              message: "Workspace is untrusted.",
+              details: "Trust this workspace in VS Code to run PR diff snapshots."
+            });
+            break;
+          }
+          const target = msg.rootFile || activeFile;
+          const wsRoot = getWorkspaceRoot(target) || (target ? path.dirname(target) : "");
+          const lensesScript = path.join(context.extensionPath, "python", "telemetry_lenses.py");
+          if (wsRoot && fs.existsSync(lensesScript)) {
+            try {
+              const interp = await discoverPythonInterpreter(target);
+              const prArgs = [
+                ...interp.argsPrefix,
+                lensesScript,
+                "pr-diff",
+                "--repo",
+                wsRoot,
+                "--base",
+                String(msg.baseRef || "HEAD~1"),
+                "--head",
+                String(msg.headRef || "HEAD"),
+                "--target",
+                "."
+              ];
+              const { stdout } = await execFileAsync(
+                interp.command,
+                prArgs,
+                { maxBuffer: 25 * 1024 * 1024, timeout: 30000, windowsHide: true }
+              );
+              const diffGraph = JSON.parse(stdout);
+              latestGraph = diffGraph;
+              postMessageSafe({
+                type: "graphData",
+                payload: diffGraph,
+                state: buildWebviewStatePayload(activeFile || target, interp.displayPath)
+              });
+            } catch (err) {
+              postMessageSafe({
+                type: "analysisError",
+                message: "PR diff snapshot failed.",
+                file: target,
+                details: formatStderrDetails(err && err.stderr, err && err.message)
+              });
+            }
+          }
+          break;
+        }
+
         case "applyDiffAction":
           await applyDiffPatchAction(msg.patch);
           break;
@@ -1291,8 +1669,22 @@ function activate(context) {
           break;
 
         case "jumpToSource":
-          await jumpToSource(msg.file || activeFile, msg.line, msg.endLine, false);
+          await jumpToSource(msg.filePath || msg.file || activeFile, msg.line, msg.endLine, false);
           break;
+
+        case "requestFileSource": {
+          const requestedFile = typeof msg.file === "string" ? msg.file : "";
+          const result = readSafeFileSource(requestedFile, getAllowedSourceRoots(activeFile));
+          if (result.ok) {
+            postMessageSafe({ type: "fileSourceLoaded", payload: result });
+          } else {
+            postMessageSafe({
+              type: "fileSourceError",
+              payload: { file: requestedFile, error: result.error }
+            });
+          }
+          break;
+        }
 
         case "refresh":
           if (activeFile) {
@@ -1300,21 +1692,21 @@ function activate(context) {
           }
           break;
 
+        case "openFolder":
+          await vscode.commands.executeCommand("codeFlowExplorer.openFolder");
+          break;
+
         case "pickFile": {
           const picked = await vscode.window.showOpenDialog({
             canSelectMany: false,
-            filters: { "Python Files": ["py"] },
-            openLabel: "Analyze Python File"
+            filters: { "Supported Source Files": ["py", "c", "cc", "cpp", "cxx", "h", "hpp", "hxx"] },
+            openLabel: "Analyze Source File"
           });
           if (picked && picked.length > 0 && picked[0].fsPath) {
             await runAnalysis(picked[0].fsPath);
           }
           break;
         }
-
-        case "exportPreview":
-          await exportStandalonePreview();
-          break;
 
         default:
           break;
@@ -1332,7 +1724,7 @@ function activate(context) {
   async function pickPythonFileDialog() {
     const picked = await vscode.window.showOpenDialog({
       canSelectMany: false,
-      filters: { "Python Files": ["py"] },
+      filters: { "Supported Source Files": ["py", "c", "cc", "cpp", "cxx", "h", "hpp", "hxx"] },
       openLabel: "Open in Code Flow Explorer"
     });
     return picked && picked.length > 0 ? picked[0].fsPath : undefined;
@@ -1346,7 +1738,7 @@ function activate(context) {
         targetFile = uri.fsPath;
       } else {
         const editor = vscode.window.activeTextEditor;
-        if (editor && editor.document && editor.document.languageId === "python") {
+        if (editor && editor.document && SUPPORTED_LANG_IDS.has(editor.document.languageId)) {
           targetFile = editor.document.uri.fsPath;
         } else if (activeFile) {
           targetFile = activeFile;
@@ -1404,13 +1796,13 @@ function activate(context) {
       let targetFile = activeFile;
       if (!targetFile) {
         const editor = vscode.window.activeTextEditor;
-        if (editor && editor.document && editor.document.languageId === "python") {
+        if (editor && editor.document && SUPPORTED_LANG_IDS.has(editor.document.languageId)) {
           targetFile = editor.document.uri.fsPath;
         }
       }
       if (!targetFile) {
         vscode.window.showInformationMessage(
-          "No active Python file to refresh in Code Flow Explorer."
+          "No active Python or C/C++ file to refresh in Code Flow Explorer."
         );
         return;
       }
@@ -1425,13 +1817,13 @@ function activate(context) {
       let targetFile = activeFile;
       if (!targetFile) {
         const editor = vscode.window.activeTextEditor;
-        if (editor && editor.document && editor.document.languageId === "python") {
+        if (editor && editor.document && SUPPORTED_LANG_IDS.has(editor.document.languageId)) {
           targetFile = editor.document.uri.fsPath;
         }
       }
       if (!targetFile) {
         vscode.window.showInformationMessage(
-          "Open a Python (.py) file first to pin a Baseline Snapshot."
+          "Open a Python or C/C++ file first to pin a Baseline Snapshot."
         );
         return;
       }
@@ -1478,7 +1870,7 @@ function activate(context) {
       if (!editor || !panel) {
         return;
       }
-      if (!editor.document || editor.document.languageId !== "python") {
+      if (!editor.document || !SUPPORTED_LANG_IDS.has(editor.document.languageId)) {
         return;
       }
       const nextFile = editor.document.uri.fsPath;
@@ -1495,6 +1887,15 @@ function activate(context) {
     }
   });
 
+  const trustWatcher =
+    typeof vscode.workspace.onDidGrantWorkspaceTrust === "function"
+      ? vscode.workspace.onDidGrantWorkspaceTrust(() => {
+          if (activeFile && panel) {
+            void runAnalysis(activeFile);
+          }
+        })
+      : { dispose: () => {} };
+
   context.subscriptions.push(
     openPanelCmd,
     openFolderCmd,
@@ -1503,6 +1904,7 @@ function activate(context) {
     saveWatcher,
     editorWatcher,
     configWatcher,
+    trustWatcher,
     {
       dispose: () => {
         if (saveDebounceTimer) {
@@ -1522,5 +1924,9 @@ function deactivate() {}
 
 module.exports = {
   activate,
-  deactivate
+  deactivate,
+  isPathWithinAllowedRoots,
+  isWorkspaceTrusted,
+  readSafeFileSource,
+  resolveJumpTarget
 };

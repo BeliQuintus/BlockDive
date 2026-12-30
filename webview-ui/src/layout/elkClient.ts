@@ -125,9 +125,16 @@ function runWorkerLayout(requestId: number, graph: ElkNode, worker: Worker): Pro
 /**
  * Cancels any currently pending ELK layout requests.
  */
-export function cancelPendingElkLayout(): void {
+function cancelPendingElkLayout(): void {
   const nextId = ++latestRequestId;
   rejectSupersededRequests(nextId);
+}
+
+/**
+ * Returns the monotonic ID of the most recently dispatched ELK layout request.
+ */
+export function getLatestLayoutRequestId(): number {
+  return latestRequestId;
 }
 
 /**
@@ -168,7 +175,7 @@ export async function computeElkLayoutAsync(
     return result;
   }
 
-  const elkGraph = buildElkGraph(projected, sizeOverrides);
+  const elkGraph = buildElkGraph(projected, sizeOverrides, options);
   try {
     const laidOut = await runWorkerLayout(requestId, elkGraph, worker);
     if (requestId < latestRequestId) {

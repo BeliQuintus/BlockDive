@@ -1,5 +1,17 @@
 import type { BlockDiveBlueprint } from './blueprint';
 import type { EdgeKind } from './flowgraph';
+import type { LayoutDirection } from '../layout/layoutModes';
+import type { EdgeOffset, EdgeRouteStyle } from '../utils/edgeRouting';
+
+export type { EdgeOffset, EdgeRouteStyle, LayoutDirection };
+
+export interface FileSourcePayload {
+  ok: true;
+  file: string;
+  content: string;
+  lineCount: number;
+  truncated?: boolean;
+}
 
 export const ROOT_LAYER_KEY = '__root__';
 

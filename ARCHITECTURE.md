@@ -2,7 +2,7 @@
 
 **Version:** 1.0  
 **Status:** Authoritative Implementation Architecture  
-**Target Workspace:** `C:\Users\rasmu\teamwork_projects\code_flow_explorer`
+**Target Workspace:** `<workspace-root>`
 
 ---
 
@@ -19,7 +19,7 @@ Code Flow Explorer is a zero-build-chain VS Code / Antigravity extension that pa
 3. **Arbitrary Nesting Depth (`N`):**
    - No hardcoded depth cap of 4 exists anywhere in `python/ast_analyzer.py`, the `FlowGraph` v1.0 schema, or `media/webview.js`. Nested classes, nested functions, and nested control-flow constructs (`if`, `for`/`while`, `try/except`, `with`) recurse and render to arbitrary depth `N`.
 4. **Workspace Isolation:**
-   - All extension source code, Python analysis scripts, fixtures, tests, `.vsix` bundles, and standalone HTML previews remain strictly isolated under `C:\Users\rasmu\teamwork_projects\code_flow_explorer`.
+   - All extension source code, Python analysis scripts, fixtures, tests, `.vsix` bundles, and standalone HTML previews remain strictly isolated under `<workspace-root>`.
 
 ---
 
@@ -289,3 +289,32 @@ With `--previews`, it runs `python/ast_analyzer.py` on fixtures in `tests/fixtur
 - Local standalone mode mirrors the engine via `webview-ui/src/utils/blueprintLocal.ts`; `python/dev_server.py` adds `GET/POST /api/blueprint`, `POST /api/blueprint/review`, and `POST /api/blueprint/verify`; `extension.js` adds `saveBlueprint`, `reviewBlueprint`, and `verifyBlueprint` handlers plus workspace auto-load.
 
 - Container offsets propagate top-down during `flattenAbs()`, followed by bottom-up parent bounding auto-fit so dragged/resized child blocks always remain enclosed inside expanded parent containers while `routeEdges()` re-routes wires live.
+
+---
+
+## 10. BlockDive v0.4 — C & C++ Analyzer Plugin, Architectural Guardrails & Telemetry Lenses
+
+### 10.1 C & C++ Analyzer Plugin (`python/cpp_analyzer.py`)
+- **Zero-dependency dual backend:**
+  - Automatically discovers `clang++` / `clang` (`--clang-path`, `CLANG_PATH`, `PATH`, standard LLVM install paths) and `LIBCLANG_PATH`. Provides `parse_clang_ast_json()` to convert real Clang `-ast-dump=json` output directly into canonical FlowGraph v1.0 IR.
+  - Includes a complete pure-stdlib C/C++ fallback parser that runs 100% offline when Clang is unavailable, with comment/string-safe scanning, `#include` resolution, and sibling `.c`/`.cpp` discovery.
+- **`compile_commands.json` Discovery:** Auto-discovers JSON compilation databases in `.`, `build/`, and parent directories, parsing `-I`, `-isystem`, `-iquote`, `-D`, and `-std=` flags.
+- **Clang USRs & Header/Source Pairing:** Generates Clang-compatible Unified Symbol Resolutions (`c:@F@...`, `c:@S@...`, `c:@N@...`) and pairs `.h`/`.hpp` declarations with `.c`/`.cpp` definitions, merging docstrings and default parameter values while recording `declarationFile` and `declarationLine` alongside the implementation `file`/`line`.
+- **Flow Extraction:** Emits recursive `folder` → `module` → `class`/`struct` → `method`/`function` → `logic_step` trees, `this->` and member `state_feedback` loops (for both header-declared and source-defined classes), recursive call cycle flags, typed local/parameter/member method resolution (`std::unique_ptr`, pointers, references), boundary I/O (`ext_input`/`ext_output`), external `<header>` `library` nodes, `--max-depth` truncation with ancestor edge lifting, and exact degree/importance metrics.
+
+### 10.2 C/C++ Structural Diffing (`python/graph_diff.py`)
+- `FlowGraphDiffer` auto-dispatches `CppFlowAnalyzer` via `is_cpp_target()`.
+- Matches named C/C++ symbols by Clang `usr` before falling back to primary/secondary qualified-name keys.
+- Uses brace-delimited node spans directly instead of Python `ast.parse` and always sets `replaceWithPass: false` on C/C++ `removePatch` payloads.
+
+### 10.3 Guardrails & Telemetry Lenses Engine (`python/telemetry_lenses.py`)
+- **Architectural No-Go Rules (`.blockdive.rules.json`):** `load_rules`, `save_rules`, and `evaluate_guardrails` match POSIX globs (`*`, `**`, `?`) across relative module paths, `qualifiedName`, folder prefixes, and `lib:<label>` keys (excluding `file` paths of `library`/`ext_input`/`ext_output` nodes to prevent false attributions). Annotates `edge.violation`, `graph.guardrails`, and idempotent `ARCH_RULE_VIOLATION` diagnostics.
+- **Git Churn & Ownership Heatmaps:** `collect_git_telemetry` parses `git log -n <max_commits> --numstat --format=COMMIT|%H|%an|%aI` (graceful no-op without a git repo) and computes `commits`, `linesAdded`, `linesDeleted`, normalized `churnScore`, `primaryAuthor`, `lastModified`, and `authorCount`.
+- **Runtime Execution Pulse (`.blockdive.trace.json`):** Captures Python traces via `sys.setprofile` (`run_python_with_trace`) and imports both native BlockDive trace JSON and Chrome Trace Event / Clang `-ftime-trace` payloads (`parse_trace_payload`, `apply_runtime_trace`), populating `node.telemetry.runtime` and `edge.runtimeCount`.
+- **PR Visual Diff Snapshots:** `generate_pr_diff` archives `base_ref` and `head_ref` via `git archive` and diffs them with `FlowGraphDiffer`; `export_pr_snapshot_html` renders a standalone self-contained HTML report summarizing added/modified/deleted nodes, breaking contracts, and guardrail violations.
+
+### 10.4 Frontend Lenses, C/C++ Pairing UI & Host Wiring
+- **Schema & Types:** Extended `flowgraph.schema.json` and `webview-ui/src/types/flowgraph.ts` with optional `RuleViolation`, `GitChurnTelemetry`, `RuntimeTelemetry`, `NodeTelemetry`, `GuardrailsSummary`, `TelemetrySummary`, `PrDiffMeta`, plus node `usr`/`declarationFile`/`declarationLine`/`telemetry` and edge `violation`/`runtimeCount`. Added `webview-ui/src/types/lenses.ts`.
+- **Standalone & Live UI:** Added `webview-ui/src/components/LensesDrawer.tsx` (`G` shortcut, tabs for **No-Go Guardrails**, **Telemetry Overlays**, and **PR Diff Snapshot**), `webview-ui/src/utils/guardrailsLocal.ts`, lens selector and violation count badge in `ToolbarControls.tsx`, and the schema-validated **`Flight Controller (C++)`** fixture (`tests/fixtures/cpp_flight/` → `webview-ui/src/fixtures/cpp_flight_controller.flowgraph.json`).
+- **Node/Edge Overlays:** `FlowBlockNode.tsx` displays `H↔CPP` pairing badges (`data-cpp-paired="true"`) and deterministic heat tints/badges for `git-churn`, `ownership`, and `runtime-pulse`; `FlowEdge.tsx` renders `⛔ NO-GO` violation markers (`data-rule-violation="true"`) and `⚡ <count>×` runtime pulse badges; `elkLayout.ts` preserves lifted `violation` flags (preferring `error`) and sums lifted `runtimeCount`; `HoverDetailCard.tsx` and `CodePreviewDrawer.tsx` surface declaration paths, USRs, telemetry metrics, rule violations, and **Jump to Header**.
+- **Host Bridges:** `python/dev_server.py` adds C/C++ dispatch, auto-enrichment for rules/trace files, and `GET/POST /api/rules`, `POST /api/telemetry/git`, `POST /api/telemetry/trace`, and `POST /api/pr-diff`; `python/mcp_server.py` preserves its exact 7-tool contract while dispatching C/C++ targets and adding optional `include_guardrails`/`include_git_telemetry` flags to `blockdive_get_overview`; `package.json` keeps `"version": "0.1.0"` with zero dependencies while adding C/C++ activation events, menu rules, and `codeFlowExplorer.clangPath`; `extension.js` dispatches `python/cpp_analyzer.py`, auto-runs `python/telemetry_lenses.py enrich`, accepts C/C++ editors/files, and handles `saveGuardrailRules`, `collectGitTelemetry`, `applyRuntimeTrace`, and `runPrDiff`.

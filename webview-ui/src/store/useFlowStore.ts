@@ -1,13 +1,18 @@
 import { create } from 'zustand';
 import {
   getPersistedWebviewState,
+  hasLiveBridge,
   isEmbeddedInVsCode,
+  requestSaveBlueprint,
   savePersistedWebviewState,
 } from '../bridge/vscodeApi';
 import {
   ROOT_LAYER_KEY,
   createEmptyBlueprint,
+  type ActiveLens,
   type AgentSuggestion,
+  type ArchRule,
+  type ArchRulesConfig,
   type BlockDiveBlueprint,
   type BlockDiveLayoutFile,
   type BlueprintDrawerTab,
@@ -15,6 +20,9 @@ import {
   type CustomGroup,
   type DiffViewMode,
   type EdgeKind,
+  type EdgeOffset,
+  type EdgeRouteStyle,
+  type FileSourcePayload,
   type FlowGraph,
   type FlowNode,
   type GhostBlock,
@@ -24,11 +32,28 @@ import {
   type IsolationMode,
   type IsolationState,
   type LayerLayoutOverrides,
+  type LayoutDirection,
   type NoiseFilters,
   type ThemeMode,
   type UndoableSnapshot,
   type ViewportState,
 } from '../types';
+import {
+  DEFAULT_LAYOUT_DIRECTION,
+  DEFAULT_LAYOUT_SPACING,
+  clampLayoutSpacing,
+  isValidLayoutDirection,
+} from '../layout/layoutModes';
+import {
+  DEFAULT_EDGE_STYLE,
+  isValidEdgeRouteStyle,
+} from '../utils/edgeRouting';
+import {
+  createDefaultKindVisibility,
+  type KindGroupKey,
+  type KindVisibilityMap,
+} from '../utils/kindVisibility';
+import { evaluateGuardrailsLocally } from '../utils/guardrailsLocal';
 
 const MAX_UNDO_HISTORY = 50;
 const MIN_DEPTH_HORIZON = 1;
@@ -55,6 +80,17 @@ export function createDefaultNoiseFilters(): NoiseFilters {
     },
     minImportance: 0,
     hiddenNodeIds: [],
+  };
+}
+
+/**
+ * Clean UI initial filter state: hides stdlib and third-party libraries by default.
+ */
+export function createInitialUiNoiseFilters(): NoiseFilters {
+  return {
+    ...createDefaultNoiseFilters(),
+    hideStdlib: true,
+    hideThirdParty: true,
   };
 }
 
@@ -114,8 +150,63 @@ function sanitizeDiffSliderValue(value: unknown, fallback = 100): number {
   return Math.min(100, Math.max(0, Math.round(value)));
 }
 
+const STANDALONE_PREFS_KEY = 'blockdive.uiPrefs.v1';
+
+function readStandalonePrefs(): {
+  layoutDirection?: LayoutDirection;
+  layoutSpacing?: number;
+  edgeStyle?: EdgeRouteStyle;
+} {
+  try {
+    if (typeof localStorage === 'undefined') return {};
+    const raw = localStorage.getItem(STANDALONE_PREFS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    return {
+      layoutDirection: isValidLayoutDirection(parsed.layoutDirection) ? parsed.layoutDirection : undefined,
+      layoutSpacing: typeof parsed.layoutSpacing === 'number' ? clampLayoutSpacing(parsed.layoutSpacing) : undefined,
+      edgeStyle: isValidEdgeRouteStyle(parsed.edgeStyle) ? parsed.edgeStyle : undefined,
+    };
+  } catch {
+    return {};
+  }
+}
+
+function saveStandalonePrefs(prefs: {
+  layoutDirection: LayoutDirection;
+  layoutSpacing: number;
+  edgeStyle: EdgeRouteStyle;
+}): void {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(STANDALONE_PREFS_KEY, JSON.stringify(prefs));
+    }
+  } catch {
+    // Ignore storage quota/access errors
+  }
+}
+
+function isMultiModuleGraph(graph: FlowGraph): boolean {
+  let modCount = 0;
+  function walk(nodes: FlowNode[]): void {
+    for (const n of nodes) {
+      if (n.kind === 'module') {
+        modCount += 1;
+        if (modCount > 1) return;
+      }
+      if (n.children.length > 0) {
+        walk(n.children);
+        if (modCount > 1) return;
+      }
+    }
+  }
+  walk(graph.nodes);
+  return modCount > 1;
+}
+
 function loadInitialPersistedState() {
   const persisted = getPersistedWebviewState();
+  const standalone = isEmbeddedInVsCode() ? {} : readStandalonePrefs();
   const layerPath = Array.isArray(persisted?.layerPath)
     ? persisted.layerPath.filter((id): id is string => typeof id === 'string' && id.length > 0)
     : [];
@@ -136,8 +227,27 @@ function loadInitialPersistedState() {
     persisted?.diffViewMode === 'overlay'
       ? persisted.diffViewMode
       : 'overlay';
+  const layoutDirection: LayoutDirection = isValidLayoutDirection(persisted?.layoutDirection)
+    ? persisted.layoutDirection
+    : (standalone.layoutDirection ?? DEFAULT_LAYOUT_DIRECTION);
+  const layoutSpacing: number = clampLayoutSpacing(
+    persisted?.layoutSpacing ?? standalone.layoutSpacing,
+    DEFAULT_LAYOUT_SPACING
+  );
+  const edgeStyle: EdgeRouteStyle = isValidEdgeRouteStyle(persisted?.edgeStyle)
+    ? persisted.edgeStyle
+    : (standalone.edgeStyle ?? DEFAULT_EDGE_STYLE);
 
-  return { layerPath, activeLayerId, viewportHistory, theme, diffViewMode };
+  return {
+    layerPath,
+    activeLayerId,
+    viewportHistory,
+    theme,
+    diffViewMode,
+    layoutDirection,
+    layoutSpacing,
+    edgeStyle,
+  };
 }
 
 function cloneCustomGroups(
@@ -331,6 +441,54 @@ export interface FlowStoreState {
   blueprintDrawerOpen: boolean;
   blueprintDrawerTab: BlueprintDrawerTab;
 
+  // v0.4 Guardrails & Telemetry Lenses state
+  activeLens: ActiveLens;
+  guardrailRules: ArchRulesConfig;
+  lensesDrawerOpen: boolean;
+  lensesDrawerTab: 'guardrails' | 'telemetry' | 'pr-diff';
+
+  // UI/UX Polish: Layout modes, spacing multiplier & per-kind visibility
+  layoutDirection: LayoutDirection;
+  layoutSpacing: number;
+  visibleKinds: KindVisibilityMap;
+
+  // Release Polish: Edge routing, level-nav epoch & code viewer cache
+  edgeStyle: EdgeRouteStyle;
+  edgeOffsets: Record<string, EdgeOffset>;
+  selectedEdgeId: string | null;
+  navigationEpoch: number;
+  fileSourceCache: Record<string, FileSourcePayload>;
+  fileSourceErrors: Record<string, string>;
+  fileSourceLoading: string | null;
+
+  // Actions — v0.4 Guardrails & Telemetry Lenses
+  setActiveLens: (lens: ActiveLens) => void;
+  setGuardrailRules: (config: ArchRulesConfig, reevaluate?: boolean) => void;
+  addGuardrailRule: (rule: ArchRule) => void;
+  removeGuardrailRule: (ruleId: string) => void;
+  toggleGuardrailRule: (ruleId: string) => void;
+  setLensesDrawerOpen: (open: boolean) => void;
+  setLensesDrawerTab: (tab: 'guardrails' | 'telemetry' | 'pr-diff') => void;
+
+  // Actions — Layout modes, spacing & per-kind visibility
+  setLayoutDirection: (direction: LayoutDirection) => void;
+  setLayoutSpacing: (spacing: number) => void;
+  toggleKindVisibility: (key: KindGroupKey) => void;
+  setVisibleKinds: (map: Partial<KindVisibilityMap>) => void;
+  resetKindVisibility: () => void;
+
+  // Actions — Edge routing & offsets
+  setEdgeStyle: (style: EdgeRouteStyle) => void;
+  setEdgeOffset: (edgeId: string, offset: EdgeOffset) => void;
+  resetEdgeOffset: (edgeId: string) => void;
+  clearAllEdgeOffsets: () => void;
+  selectEdge: (edgeId: string | null) => void;
+
+  // Actions — Code viewer source cache
+  setFileSourceLoaded: (payload: FileSourcePayload) => void;
+  setFileSourceError: (file: string, error: string) => void;
+  setFileSourceLoading: (file: string | null) => void;
+
   // Undo / redo history
   undoStack: UndoableSnapshot[];
   redoStack: UndoableSnapshot[];
@@ -472,14 +630,14 @@ export const useFlowStore = create<FlowStoreState>((set, get) => ({
   viewportHistory: initialPersisted.viewportHistory,
   layoutOverrides: {},
 
-  depthHorizon: 1,
+  depthHorizon: 2,
   customGroups: {},
   flattenedFolderIds: [],
 
   isolation: createDefaultIsolationState(),
   isolationMode: 'dim',
   isolationFullChain: false,
-  noiseFilters: createDefaultNoiseFilters(),
+  noiseFilters: createInitialUiNoiseFilters(),
 
   selectedNodeId: null,
   hoveredNodeId: null,
@@ -503,6 +661,23 @@ export const useFlowStore = create<FlowStoreState>((set, get) => ({
   blueprintVerification: null,
   blueprintDrawerOpen: false,
   blueprintDrawerTab: 'suggestions',
+
+  activeLens: 'none',
+  guardrailRules: { version: '1.0', rules: [] },
+  lensesDrawerOpen: false,
+  lensesDrawerTab: 'guardrails',
+
+  layoutDirection: initialPersisted.layoutDirection,
+  layoutSpacing: initialPersisted.layoutSpacing,
+  visibleKinds: createDefaultKindVisibility(),
+
+  edgeStyle: initialPersisted.edgeStyle,
+  edgeOffsets: {},
+  selectedEdgeId: null,
+  navigationEpoch: 0,
+  fileSourceCache: {},
+  fileSourceErrors: {},
+  fileSourceLoading: null,
 
   undoStack: [],
   redoStack: [],
@@ -529,15 +704,42 @@ export const useFlowStore = create<FlowStoreState>((set, get) => ({
           ? createDefaultIsolationState()
           : state.isolation;
 
+      const isNewRoot = state.graph?.rootFile !== graph.rootFile;
+      const isMultiMod = isMultiModuleGraph(graph);
+      const hasTopFolders = graph.nodes.some((n) => n.kind === 'folder');
+      const nextDepthHorizon =
+        isNewRoot && validPath.length === 0
+          ? isMultiMod
+            ? (hasTopFolders ? 2 : 1)
+            : 2
+          : state.depthHorizon;
+      const nextNoiseFilters =
+        isNewRoot && isMultiMod && validPath.length === 0
+          ? {
+              ...state.noiseFilters,
+              hideStdlib: true,
+              hideThirdParty: true,
+            }
+          : state.noiseFilters;
+      const nextDiagnosticsOpen =
+        isNewRoot && graph.diagnostics.length === 0 ? false : state.diagnosticsOpen;
+
+      const layerChanged = activeLayerId !== state.activeLayerId;
       return {
         graph,
         nodeById,
         layerPath: validPath,
         activeLayerId,
+        depthHorizon: nextDepthHorizon,
+        noiseFilters: nextNoiseFilters,
+        diagnosticsOpen: nextDiagnosticsOpen,
         selectedNodeId,
         hoveredNodeId,
         hoveredEdgeId: null,
         isolation,
+        navigationEpoch: isNewRoot || layerChanged ? state.navigationEpoch + 1 : state.navigationEpoch,
+        fileSourceCache: isNewRoot ? {} : state.fileSourceCache,
+        fileSourceErrors: isNewRoot ? {} : state.fileSourceErrors,
       };
     }),
 
@@ -567,12 +769,20 @@ export const useFlowStore = create<FlowStoreState>((set, get) => ({
         nextPath = [];
       }
       const nextActive = nextPath.length > 0 ? (nextPath[nextPath.length - 1] ?? null) : null;
+      const targetNode = state.nodeById[nodeId];
+      const nextDepthHorizon =
+        targetNode && (targetNode.kind === 'module' || targetNode.kind === 'class')
+          ? Math.max(2, state.depthHorizon)
+          : state.depthHorizon;
 
       return {
         layerPath: nextPath,
         activeLayerId: nextActive,
+        depthHorizon: nextDepthHorizon,
         viewportHistory,
         selectedNodeId: null,
+        selectedEdgeId: null,
+        navigationEpoch: state.navigationEpoch + 1,
       };
     }),
 
@@ -591,18 +801,28 @@ export const useFlowStore = create<FlowStoreState>((set, get) => ({
           activeLayerId: null,
           viewportHistory,
           selectedNodeId: null,
+          selectedEdgeId: null,
+          navigationEpoch: state.navigationEpoch + 1,
         };
       }
 
       const clamped = Math.min(index, state.layerPath.length - 1);
       const nextPath = state.layerPath.slice(0, clamped + 1);
       const nextActive = nextPath.length > 0 ? (nextPath[nextPath.length - 1] ?? null) : null;
+      const targetNode = nextActive ? state.nodeById[nextActive] : undefined;
+      const nextDepthHorizon =
+        targetNode && (targetNode.kind === 'module' || targetNode.kind === 'class')
+          ? Math.max(2, state.depthHorizon)
+          : state.depthHorizon;
 
       return {
         layerPath: nextPath,
         activeLayerId: nextActive,
+        depthHorizon: nextDepthHorizon,
         viewportHistory,
         selectedNodeId: null,
+        selectedEdgeId: null,
+        navigationEpoch: state.navigationEpoch + 1,
       };
     }),
 
@@ -650,12 +870,15 @@ export const useFlowStore = create<FlowStoreState>((set, get) => ({
         activeLayerId: nextActive,
         viewportHistory,
         selectedNodeId: nodeId,
+        selectedEdgeId: null,
+        navigationEpoch: state.navigationEpoch + 1,
       };
     }),
 
   setDepthHorizon: (depth) =>
     set((state) => ({
       depthHorizon: sanitizeDepthHorizon(depth, state.depthHorizon),
+      navigationEpoch: state.navigationEpoch + 1,
     })),
 
   wrapNodesInGroup: (nodeIds, label) => {
@@ -1209,21 +1432,74 @@ export const useFlowStore = create<FlowStoreState>((set, get) => ({
       const exists = state.blueprint.ghostBlocks.some((g) => g.id === id);
       if (!exists) return state;
       const snapshot = captureSnapshot(state);
+
+      // Cascade to any transitive child ghost blocks whose parentId is being removed
+      const removedIds = new Set<string>([id]);
+      let added = true;
+      while (added) {
+        added = false;
+        for (const g of state.blueprint.ghostBlocks) {
+          if (!removedIds.has(g.id) && g.parentId && removedIds.has(g.parentId)) {
+            removedIds.add(g.id);
+            added = true;
+          }
+        }
+      }
+
       const nextNotes = { ...state.blueprint.intentNotes };
-      delete nextNotes[id];
-      return {
-        blueprint: {
-          ...state.blueprint,
-          ghostBlocks: state.blueprint.ghostBlocks.filter((g) => g.id !== id),
-          plannedEdges: state.blueprint.plannedEdges.filter(
-            (e) => e.source !== id && e.target !== id
-          ),
-          intentNotes: nextNotes,
-          suggestions: state.blueprint.suggestions.filter(
-            (s) => !s.targetNodeIds.includes(id)
-          ),
+      for (const rid of removedIds) {
+        delete nextNotes[rid];
+      }
+
+      const nextOverrides = cloneLayoutOverrides(state.layoutOverrides);
+      for (const layerKey of Object.keys(nextOverrides)) {
+        const layerMap = nextOverrides[layerKey];
+        if (!layerMap) continue;
+        for (const rid of removedIds) {
+          delete layerMap[rid];
+        }
+        if (Object.keys(layerMap).length === 0) {
+          delete nextOverrides[layerKey];
+        }
+      }
+
+      const nextSuggestions = state.blueprint.suggestions
+        .map((s) => ({
+          ...s,
+          targetNodeIds: s.targetNodeIds.filter((tid) => !removedIds.has(tid)),
+          relatedNodeIds: s.relatedNodeIds.filter((rid) => !removedIds.has(rid)),
+        }))
+        .filter((s) => s.targetNodeIds.length > 0 || !state.blueprint.suggestions.some((orig) => orig.id === s.id && orig.targetNodeIds.some((tid) => removedIds.has(tid))));
+
+      const nextBlueprint: BlockDiveBlueprint = {
+        ...state.blueprint,
+        ghostBlocks: state.blueprint.ghostBlocks.filter((g) => !removedIds.has(g.id)),
+        plannedEdges: state.blueprint.plannedEdges.filter(
+          (e) => !removedIds.has(e.source) && !removedIds.has(e.target)
+        ),
+        removalMarks: {
+          ...state.blueprint.removalMarks,
+          nodeIds: state.blueprint.removalMarks.nodeIds.filter((nid) => !removedIds.has(nid)),
         },
-        selectedNodeId: state.selectedNodeId === id ? null : state.selectedNodeId,
+        intentNotes: nextNotes,
+        suggestions: nextSuggestions,
+      };
+
+      if (hasLiveBridge()) {
+        void requestSaveBlueprint(nextBlueprint).catch(() => {});
+      }
+
+      return {
+        blueprint: nextBlueprint,
+        layoutOverrides: nextOverrides,
+        selectedNodeId:
+          state.selectedNodeId && removedIds.has(state.selectedNodeId)
+            ? null
+            : state.selectedNodeId,
+        hoveredNodeId:
+          state.hoveredNodeId && removedIds.has(state.hoveredNodeId)
+            ? null
+            : state.hoveredNodeId,
         undoStack: pushUndoStack(state.undoStack, snapshot),
         redoStack: [],
       };
@@ -1307,11 +1583,15 @@ export const useFlowStore = create<FlowStoreState>((set, get) => ({
     set((state) => {
       if (!state.blueprint.plannedEdges.some((e) => e.id === edgeId)) return state;
       const snapshot = captureSnapshot(state);
+      const nextBlueprint: BlockDiveBlueprint = {
+        ...state.blueprint,
+        plannedEdges: state.blueprint.plannedEdges.filter((e) => e.id !== edgeId),
+      };
+      if (hasLiveBridge()) {
+        void requestSaveBlueprint(nextBlueprint).catch(() => {});
+      }
       return {
-        blueprint: {
-          ...state.blueprint,
-          plannedEdges: state.blueprint.plannedEdges.filter((e) => e.id !== edgeId),
-        },
+        blueprint: nextBlueprint,
         undoStack: pushUndoStack(state.undoStack, snapshot),
         redoStack: [],
       };
@@ -1535,10 +1815,190 @@ export const useFlowStore = create<FlowStoreState>((set, get) => ({
   canRedo: () => get().redoStack.length > 0,
 
   clearHistory: () => set({ undoStack: [], redoStack: [] }),
+
+  setActiveLens: (lens) => set({ activeLens: lens }),
+
+  setGuardrailRules: (config, reevaluate = true) =>
+    set((state) => {
+      const normalized: ArchRulesConfig = {
+        version: '1.0',
+        rules: Array.isArray(config.rules) ? [...config.rules] : [],
+      };
+      if (reevaluate && state.graph) {
+        const nextGraph = evaluateGuardrailsLocally(state.graph, normalized);
+        return {
+          guardrailRules: normalized,
+          graph: nextGraph,
+          nodeById: indexNodes(nextGraph.nodes),
+        };
+      }
+      return { guardrailRules: normalized };
+    }),
+
+  addGuardrailRule: (rule) =>
+    set((state) => {
+      const nextConfig: ArchRulesConfig = {
+        version: '1.0',
+        rules: [...state.guardrailRules.rules, rule],
+      };
+      if (state.graph) {
+        const nextGraph = evaluateGuardrailsLocally(state.graph, nextConfig);
+        return {
+          guardrailRules: nextConfig,
+          graph: nextGraph,
+          nodeById: indexNodes(nextGraph.nodes),
+        };
+      }
+      return { guardrailRules: nextConfig };
+    }),
+
+  removeGuardrailRule: (ruleId) =>
+    set((state) => {
+      const nextConfig: ArchRulesConfig = {
+        version: '1.0',
+        rules: state.guardrailRules.rules.filter((r) => r.id !== ruleId),
+      };
+      if (state.graph) {
+        const nextGraph = evaluateGuardrailsLocally(state.graph, nextConfig);
+        return {
+          guardrailRules: nextConfig,
+          graph: nextGraph,
+          nodeById: indexNodes(nextGraph.nodes),
+        };
+      }
+      return { guardrailRules: nextConfig };
+    }),
+
+  toggleGuardrailRule: (ruleId) =>
+    set((state) => {
+      const nextConfig: ArchRulesConfig = {
+        version: '1.0',
+        rules: state.guardrailRules.rules.map((r) =>
+          r.id === ruleId ? { ...r, enabled: r.enabled === false ? true : false } : r
+        ),
+      };
+      if (state.graph) {
+        const nextGraph = evaluateGuardrailsLocally(state.graph, nextConfig);
+        return {
+          guardrailRules: nextConfig,
+          graph: nextGraph,
+          nodeById: indexNodes(nextGraph.nodes),
+        };
+      }
+      return { guardrailRules: nextConfig };
+    }),
+
+  setLensesDrawerOpen: (open) => set({ lensesDrawerOpen: open }),
+
+  setLensesDrawerTab: (tab) => set({ lensesDrawerTab: tab }),
+
+  setLayoutDirection: (direction) =>
+    set(() => ({
+      layoutDirection: isValidLayoutDirection(direction) ? direction : DEFAULT_LAYOUT_DIRECTION,
+    })),
+
+  setLayoutSpacing: (spacing) =>
+    set(() => ({
+      layoutSpacing: clampLayoutSpacing(spacing, DEFAULT_LAYOUT_SPACING),
+    })),
+
+  toggleKindVisibility: (key) =>
+    set((state) => ({
+      visibleKinds: {
+        ...state.visibleKinds,
+        [key]: !state.visibleKinds[key],
+      },
+    })),
+
+  setVisibleKinds: (map) =>
+    set((state) => ({
+      visibleKinds: {
+        ...state.visibleKinds,
+        ...map,
+      },
+    })),
+
+  resetKindVisibility: () => set({ visibleKinds: createDefaultKindVisibility() }),
+
+  setEdgeStyle: (style) =>
+    set(() => ({
+      edgeStyle: isValidEdgeRouteStyle(style) ? style : DEFAULT_EDGE_STYLE,
+    })),
+
+  setEdgeOffset: (edgeId, offset) =>
+    set((state) => {
+      if (!edgeId || !Number.isFinite(offset.dx) || !Number.isFinite(offset.dy)) {
+        return state;
+      }
+      return {
+        edgeOffsets: {
+          ...state.edgeOffsets,
+          [edgeId]: {
+            dx: Math.round(offset.dx),
+            dy: Math.round(offset.dy),
+          },
+        },
+      };
+    }),
+
+  resetEdgeOffset: (edgeId) =>
+    set((state) => {
+      if (!(edgeId in state.edgeOffsets)) return state;
+      const next = { ...state.edgeOffsets };
+      delete next[edgeId];
+      return { edgeOffsets: next };
+    }),
+
+  clearAllEdgeOffsets: () => set({ edgeOffsets: {} }),
+
+  selectEdge: (edgeId) =>
+    set((state) => ({
+      selectedEdgeId: edgeId,
+      selectedNodeId: edgeId ? null : state.selectedNodeId,
+    })),
+
+  setFileSourceLoaded: (payload) =>
+    set((state) => {
+      const nextErrors = { ...state.fileSourceErrors };
+      delete nextErrors[payload.file];
+      return {
+        fileSourceCache: {
+          ...state.fileSourceCache,
+          [payload.file]: payload,
+        },
+        fileSourceErrors: nextErrors,
+        fileSourceLoading:
+          state.fileSourceLoading === payload.file ? null : state.fileSourceLoading,
+      };
+    }),
+
+  setFileSourceError: (file, error) =>
+    set((state) => ({
+      fileSourceErrors: {
+        ...state.fileSourceErrors,
+        [file]: error,
+      },
+      fileSourceLoading: state.fileSourceLoading === file ? null : state.fileSourceLoading,
+    })),
+
+  setFileSourceLoading: (file) => set({ fileSourceLoading: file }),
 }));
 
-// Persist key navigation & view preferences to VS Code Webview state when embedded
+// Persist key navigation & view preferences (VS Code Webview state or localStorage)
 useFlowStore.subscribe((state, prev) => {
+  if (
+    state.layoutDirection !== prev.layoutDirection ||
+    state.layoutSpacing !== prev.layoutSpacing ||
+    state.edgeStyle !== prev.edgeStyle
+  ) {
+    if (!isEmbeddedInVsCode()) {
+      saveStandalonePrefs({
+        layoutDirection: state.layoutDirection,
+        layoutSpacing: state.layoutSpacing,
+        edgeStyle: state.edgeStyle,
+      });
+    }
+  }
   if (!isEmbeddedInVsCode()) {
     return;
   }
@@ -1546,13 +2006,19 @@ useFlowStore.subscribe((state, prev) => {
     state.layerPath !== prev.layerPath ||
     state.viewportHistory !== prev.viewportHistory ||
     state.theme !== prev.theme ||
-    state.diffViewMode !== prev.diffViewMode
+    state.diffViewMode !== prev.diffViewMode ||
+    state.layoutDirection !== prev.layoutDirection ||
+    state.layoutSpacing !== prev.layoutSpacing ||
+    state.edgeStyle !== prev.edgeStyle
   ) {
     savePersistedWebviewState({
       layerPath: state.layerPath,
       viewportHistory: state.viewportHistory,
       theme: state.theme,
       diffViewMode: state.diffViewMode,
+      layoutDirection: state.layoutDirection,
+      layoutSpacing: state.layoutSpacing,
+      edgeStyle: state.edgeStyle,
     });
   }
 });
